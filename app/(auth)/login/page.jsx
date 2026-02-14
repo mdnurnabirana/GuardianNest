@@ -1,7 +1,7 @@
 /**
  * Login Page
  *
- * Professional user login page with modern design.
+ * Professional user login page with modern design and demo credentials autofill.
  */
 
 "use client"
@@ -48,7 +48,6 @@ function LoginForm() {
         toast.error("Invalid email or password")
       } else {
         toast.success("Login successful!")
-        // Small delay to allow toast to show before navigation
         setTimeout(() => {
           router.push(callbackUrl)
         }, 500)
@@ -84,6 +83,28 @@ function LoginForm() {
             <p className="text-gray-600 dark:text-gray-400">
               Login to access your GuardianNest account
             </p>
+          </div>
+
+          {/* Demo Credentials */}
+          <div className="flex justify-between mb-4">
+            <button
+              type="button"
+              onClick={() =>
+                setFormData({ email: "adminone@gmail.com", password: "User#1" })
+              }
+              className="bg-[#C92C5C] text-white px-3 py-1 rounded hover:bg-[#A82349] text-sm"
+            >
+              Autofill Admin Credentials
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setFormData({ email: "userone@gmail.com", password: "User#1" })
+              }
+              className="bg-[#1E40AF] text-white px-3 py-1 rounded hover:bg-[#1E3A8A] text-sm"
+            >
+              Autofill User Credentials
+            </button>
           </div>
 
           {/* Login Form */}
@@ -145,7 +166,7 @@ function LoginForm() {
               </div>
             </div>
 
-            {/* Submit Button - Burgundy */}
+            {/* Submit Button */}
             <button
               type="submit"
               className="w-full bg-[#C92C5C] hover:bg-[#A82349] text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#C92C5C] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
