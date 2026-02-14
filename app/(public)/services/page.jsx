@@ -9,7 +9,7 @@ import ServiceCard from "@/components/ServiceCard"
 import servicesData from "@/data/services.json"
 
 export const metadata = {
-  title: "Our Services - Care.xyz",
+  title: "Our Services - GuardianNest",
   description:
     "Browse our professional caregiving services including baby care, elderly care, and sick people care across Bangladesh.",
 }

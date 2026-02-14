@@ -1,16 +1,16 @@
 /**
  * About Us Page
  *
- * Information about Care.xyz platform, mission, and values.
+ * Information about GuardianNest platform, mission, and values.
  * Inspired by Welleden design.
  */
 
 import { FiClock, FiHeart, FiShield, FiUsers } from "react-icons/fi"
 
 export const metadata = {
-  title: "About Us - Care.xyz",
+  title: "About Us - GuardianNest",
   description:
-    "Learn about Care.xyz - Bangladesh's trusted caregiving service platform connecting families with professional caregivers.",
+    "Learn about GuardianNest - Bangladesh's trusted caregiving service platform connecting families with professional caregivers.",
 }
 
 export default function AboutPage() {
@@ -46,7 +46,7 @@ export default function AboutPage() {
       {/* Hero Section */}
       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-          About Care.xyz
+          About GuardianNest
         </h1>
         <p className="text-lg opacity-80 max-w-3xl mx-auto">
           Professional and Compassionate Senior Assistance
@@ -60,7 +60,7 @@ export default function AboutPage() {
             Our Mission
           </h2>
           <p className="text-lg opacity-80 leading-relaxed text-center">
-            At Care.xyz, our mission is to provide families across Bangladesh
+            At GuardianNest, our mission is to provide families across Bangladesh
             with access to professional, compassionate, and reliable caregiving
             services. We understand that finding the right care for your loved
             ones is crucial, which is why we connect you with verified,
@@ -163,7 +163,7 @@ export default function AboutPage() {
               Ready to Get Started?
             </h2>
             <p className="mb-6 max-w-xl">
-              Join hundreds of families who trust Care.xyz for their caregiving
+              Join hundreds of families who trust GuardianNest for their caregiving
               needs. Book your first service today!
             </p>
             <a

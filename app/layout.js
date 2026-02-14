@@ -18,7 +18,7 @@ import { Toaster } from "react-hot-toast"
 import "./globals.css"
 
 export const metadata = {
-  title: "Care.xyz - Trusted Caregiving Services in Bangladesh",
+  title: "GuardianNest - Trusted Caregiving Services in Bangladesh",
   description:
     "Professional and compassionate caregiving services for babies, elderly, and sick people. Book verified care services easily across Bangladesh.",
   keywords: "caregiving, baby care, elderly care, sick care, Bangladesh, Dhaka",

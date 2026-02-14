@@ -182,7 +182,7 @@ export default function RegisterPage() {
               Create Account
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Join Care.xyz to book professional caregiving services
+              Join GuardianNest to book professional caregiving services
             </p>
           </div>
 

@@ -178,7 +178,7 @@ export default function Navbar() {
 
           {/* Logo - Burgundy */}
           <Link href="/" className="btn btn-ghost text-xl font-bold">
-            <span className="text-[#C92C5C]">Care</span>.xyz
+            <span className="text-[#C92C5C]">Guardian</span>Nest
           </Link>
         </div>
 

@@ -1,7 +1,7 @@
 /**
  * User Model
  *
- * This model defines the schema for users in the Care.xyz platform.
+ * This model defines the schema for users in the GuardianNest platform.
  * Users can register with their NID, email, and password, and can have
  * different roles (user or admin).
  *

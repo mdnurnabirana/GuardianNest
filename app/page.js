@@ -1,7 +1,7 @@
 /**
  * Homepage
  *
- * Main landing page for Care.xyz platform.
+ * Main landing page for GuardianNest platform.
  *
  * Sections:
  * - Hero carousel with CTA
@@ -21,11 +21,11 @@ import Link from "next/link"
 import { FiArrowRight, FiStar } from "react-icons/fi"
 
 export const metadata = {
-  title: "Care.xyz - Professional Caregiving Services in Bangladesh",
+  title: "GuardianNest - Professional Caregiving Services in Bangladesh",
   description:
     "Find trusted caregivers for babies, elderly, and sick family members. Book verified care services with flexible pricing across Bangladesh.",
   openGraph: {
-    title: "Care.xyz - Trusted Caregiving Platform",
+    title: "GuardianNest - Trusted Caregiving Platform",
     description: "Professional care services for your loved ones",
   },
 }
@@ -44,7 +44,7 @@ export default function HomePage() {
               Dedicated Care for Aging Adults
             </h2>
             <p className="text-lg mb-8 text-gray-700 dark:text-gray-300">
-              At Care.xyz, we understand that your loved ones deserve the best
+              At GuardianNest, we understand that your loved ones deserve the best
               care possible. Our platform connects you with verified,
               experienced caregivers who provide compassionate and professional
               services. Whether you need baby care, elderly support, or
@@ -122,7 +122,7 @@ export default function HomePage() {
               Hear From Our Happy Families
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
-              Real stories from families who trust Care.xyz
+              Real stories from families who trust GuardianNest
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export default function HomePage() {
             Ready to Find the Perfect Caregiver?
           </h2>
           <p className="text-lg mb-8 max-w-2xl mx-auto text-gray-700 dark:text-gray-200">
-            Join hundreds of families who trust Care.xyz for their caregiving
+            Join hundreds of families who trust GuardianNest for their caregiving
             needs. Start your booking today!
           </p>
           <Link

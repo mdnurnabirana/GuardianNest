@@ -36,7 +36,7 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="text-left">
             <h3 className="font-bold text-xl mb-3 font-serif">
-              <span className="text-[#C92C5C]">Care</span>.xyz
+              <span className="text-[#C92C5C]">Guardian</span>Nest
             </h3>
             <p className="text-sm">
               Professional and compassionate caregiving services for your loved
@@ -127,10 +127,10 @@ export default function Footer() {
               <li className="flex items-center gap-2 text-gray-300">
                 <FiMail className="text-[#C92C5C]" />
                 <a
-                  href="mailto:info@care.xyz"
+                  href="mailto:info@GuardianNest"
                   className="hover:text-[#C92C5C] transition-colors"
                 >
-                  info@care.xyz
+                  info@GuardianNest
                 </a>
               </li>
               <li className="flex items-center gap-2 text-gray-300">
@@ -179,7 +179,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="border-t border-gray-700 dark:border-gray-800 w-full mt-8 pt-6 text-center">
           <p className="text-sm text-gray-300">
-            © {currentYear} Care.xyz. All rights reserved. | Providing trusted
+            © {currentYear} GuardianNest. All rights reserved. | Providing trusted
             care services across Bangladesh.
           </p>
         </div>

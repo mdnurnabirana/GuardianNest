@@ -28,12 +28,12 @@ export async function generateMetadata({ params }) {
 
   if (!service) {
     return {
-      title: "Service Not Found - Care.xyz",
+      title: "Service Not Found - GuardianNest",
     }
   }
 
   return {
-    title: `${service.name} - Care.xyz`,
+    title: `${service.name} - GuardianNest`,
     description: service.description,
     openGraph: {
       title: service.name,

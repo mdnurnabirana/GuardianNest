@@ -1,7 +1,7 @@
 /**
  * Registration API Route
  *
- * Handles user registration for the Care.xyz platform.
+ * Handles user registration for the GuardianNest platform.
  *
  * Flow:
  * 1. Validate input data

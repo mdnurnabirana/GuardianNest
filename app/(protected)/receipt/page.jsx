@@ -70,7 +70,7 @@ function ReceiptContent() {
               <div className="flex justify-between items-start">
                 <div>
                   <h1 className="text-3xl font-bold font-serif mb-2">
-                    Care.xyz
+                    GuardianNest
                   </h1>
                   <p className="text-white/90">
                     Professional Caregiving Services
@@ -170,13 +170,13 @@ function ReceiptContent() {
               {/* Footer Note */}
               <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                 <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
-                  Thank you for choosing Care.xyz! For any questions or
+                  Thank you for choosing GuardianNest! For any questions or
                   concerns, please contact us at{" "}
                   <a
-                    href="mailto:support@care.xyz"
+                    href="mailto:support@GuardianNest"
                     className="text-[#C92C5C] hover:underline"
                   >
-                    support@care.xyz
+                    support@GuardianNest
                   </a>
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-500 text-center mt-4">
