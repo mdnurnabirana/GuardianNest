@@ -32,7 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 .env.local
+
+# local planning notes (never committed; the working plan lives outside this repo)
+/plan/
 
 # vercel
 .vercel
