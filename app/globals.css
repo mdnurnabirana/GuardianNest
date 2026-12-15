@@ -2,75 +2,160 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-primary: #0ea5e9;
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
-  --color-secondary: #8b5cf6;
-  --color-secondary-500: #a855f7;
-  --color-secondary-600: #9333ea;
-  --color-secondary-700: #7e22ce;
-  --color-secondary-900: #581c87;
-  --color-secondary-100: #f3e8ff;
-  --color-secondary-200: #e9d5ff;
-  --color-secondary-300: #d8b4fe;
-  --color-secondary-400: #c084fc;
-  --color-secondary-800: #6b21a8;
-}
-
+/* Design tokens — GuardianNest trust navy + teal (Step 02).
+   Light is the default; `.dark` tokens are defined here and toggled in Step 07.
+   Consume via Tailwind utilities (bg-background, text-ink, bg-primary, ...)
+   or CSS vars in showcase/custom CSS. No ad-hoc hex in components. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f9f7;
+  --surface: #ffffff;
+  --ink: #0c2436;
+  --ink-muted: #5a6b78;
+  --primary: #0e7c7b;
+  --primary-hover: #0b6665;
+  --primary-foreground: #ffffff;
+  --accent-soft: #e3f2f0;
+  --warm: #f3e9dc;
+  --border: #dfe8e6;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #171717;
+.dark {
+  --background: #0b1b29;
+  --surface: #102635;
+  --ink: #e8f1f2;
+  --ink-muted: #9db4be;
+  /* Dark-mode primary is warm amber (user choice, non-green);
+     dark navy foreground keeps text contrast on amber buttons. */
+  --primary: #f59e0b;
+  --primary-hover: #fbbf24;
+  --primary-foreground: #0b1b29;
+  --accent-soft: #143a3c;
+  --warm: #2a2118;
+  --border: #1e3a4a;
+  --success: #4ade80;
+  --success-soft: #14532d;
+  --warning: #fbbf24;
+  --warning-soft: #451a03;
+  --danger: #f87171;
+  --danger-soft: #450a0a;
+  --info: #60a5fa;
+  --info-soft: #172554;
 }
 
-[data-theme="dark"] {
-  --background: #1a1a1a;
-  --foreground: #ededed;
+@theme {
+  --color-primary-50: #eef7f6;
+  --color-primary-100: #d7ecea;
+  --color-primary-200: #b5dcd9;
+  --color-primary-300: #84c2bf;
+  --color-primary-400: #4aa39e;
+  --color-primary-500: #0e7c7b;
+  --color-primary-600: #0b6665;
+  --color-primary-700: #095252;
+  --color-primary-800: #073f40;
+  --color-primary-900: #052e2f;
+
+  --color-secondary-100: #dbe7ef;
+  --color-secondary-200: #b9d0df;
+  --color-secondary-300: #8fb0c4;
+  --color-secondary-400: #5f87a1;
+  --color-secondary-500: #33566e;
+  --color-secondary-600: #1d4159;
+  --color-secondary-700: #14384f;
+  --color-secondary-800: #102c3f;
+  --color-secondary-900: #0c2436;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--surface);
+  --color-foreground: var(--ink);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-warm: var(--warm);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
+  body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
-}
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink-muted);
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* Legacy component classes (pre-DaisyUI-removal custom styles).
@@ -140,7 +225,7 @@ html {
 }
 
 .menu li a.active {
-  background-color: #c92c5c !important;
+  background-color: var(--primary) !important;
   color: white !important;
   font-weight: 600;
 }
