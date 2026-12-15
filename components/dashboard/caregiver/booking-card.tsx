@@ -2,6 +2,8 @@ import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaregiverBooking } from "@/lib/caregiver/data";
 import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
+import { BookingStub } from "@/components/ui/booking-stub";
+import { CareTimeline } from "@/components/ui/care-timeline";
 import { StatusPill } from "@/components/ui/status-pill";
 
 export function CaregiverBookingCard({
@@ -12,21 +14,16 @@ export function CaregiverBookingCard({
   children?: ReactNode;
 }) {
   return (
-    <article className="rounded-lg border border-border bg-surface p-5">
+    <BookingStub
+      reference={booking._id.slice(-8).toUpperCase()}
+      status={booking.status}
+      dateLabel={`Booked ${formatDate(booking.createdAt)}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-semibold text-ink">
-            {booking.serviceName}
-          </h3>
-          <p className="text-xs text-ink-muted tabular-nums">
-            Ref #{booking._id.slice(-8).toUpperCase()} · Booked {formatDate(booking.createdAt)}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <StatusPill status={booking.status} />
-          <StatusPill status={booking.paymentStatus} />
-        </div>
+        <h3 className="text-lg font-semibold text-ink">{booking.serviceName}</h3>
+        <StatusPill status={booking.paymentStatus} />
       </div>
+      <CareTimeline status={booking.status} className="mt-4" />
 
       <dl className="mt-4 space-y-1.5 text-sm text-ink-muted">
         <p>
@@ -65,6 +62,6 @@ export function CaregiverBookingCard({
       {children ? (
         <div className="mt-4 border-t border-border pt-4">{children}</div>
       ) : null}
-    </article>
+    </BookingStub>
   );
 }

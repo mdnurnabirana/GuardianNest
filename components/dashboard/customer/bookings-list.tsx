@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { DataGrid, toColumnDefs, type GridColumn } from "@/components/ui/data-grid";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/empty-state";
+import { BookingStub } from "@/components/ui/booking-stub";
+import { CareTimeline } from "@/components/ui/care-timeline";
 import { StatusPill } from "@/components/ui/status-pill";
 
 import { cn } from "@/lib/utils";
@@ -174,22 +176,14 @@ export function BookingsList({
       ) : view === "cards" ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((booking) => (
-            <article
+            <BookingStub
               key={booking._id}
-              className="flex flex-col rounded-lg border border-border bg-surface p-5"
+              reference={booking._id.slice(-8).toUpperCase()}
+              status={booking.status}
+              dateLabel={`Booked ${formatDate(booking.createdAt)}`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    {booking.serviceName}
-                  </h3>
-                  <p className="text-xs text-ink-muted">
-                    Ref #{booking._id.slice(-8).toUpperCase()} · Booked{" "}
-                    {formatDate(booking.createdAt)}
-                  </p>
-                </div>
-                <StatusPill status={booking.status} />
-              </div>
+              <h3 className="text-lg font-semibold text-ink">{booking.serviceName}</h3>
+              <CareTimeline status={booking.status} className="mt-4" />
 
               <dl className="mt-4 space-y-1.5 text-sm text-ink-muted">
                 <p className="flex items-center gap-2">
@@ -230,7 +224,7 @@ export function BookingsList({
                   <Link href={`/booking/${booking.serviceId}`}>Book again</Link>
                 </Button>
               </div>
-            </article>
+            </BookingStub>
           ))}
         </div>
       ) : (
