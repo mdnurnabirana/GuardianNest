@@ -41,6 +41,7 @@ export interface IBooking {
   paymentIntentId?: string | null;
   stripeSessionId?: string | null;
   paidAt?: Date | null;
+  cancelReason?: string | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -124,6 +125,10 @@ const BookingSchema = new mongoose.Schema<IBooking>(
     },
     paidAt: {
       type: Date,
+      default: null,
+    },
+    cancelReason: {
+      type: String,
       default: null,
     },
   },

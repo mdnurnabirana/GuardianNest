@@ -2,13 +2,15 @@
  * Get Single Booking by ID
  *
  * GET /api/bookings/[id]
- * PUT /api/bookings/[id] - Update booking status
+ * PUT /api/bookings/[id] - Customer cancellation only
+ *   (status transitions to Confirmed/Completed remain admin/system actions)
  */
 
-import { auth } from "@/lib/auth"
-import connectDB from "@/lib/mongodb"
-import Booking from "@/models/Booking"
-import { NextResponse, type NextRequest } from "next/server"
+import { auth } from "@/lib/auth";
+import connectDB from "@/lib/mongodb";
+import { customerBookingUpdateSchema } from "@/lib/validations/customer";
+import Booking from "@/models/Booking";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function GET(
   _req: NextRequest,
@@ -16,31 +18,36 @@ export async function GET(
 ) {
   const { id } = await params;
   try {
-    const session = await auth()
+    const session = await auth();
     if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    await connectDB()
+    await connectDB();
 
-    const booking = await Booking.findById(id)
+    const booking = await Booking.findById(id).populate(
+      "caregiverId",
+      "name email",
+    );
 
     if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 })
+      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
 
-    // Check if booking belongs to user
-    if (booking.userId.toString() !== session.user.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 })
+    if (
+      String(booking.userId) !== session.user.id &&
+      session.user.role !== "admin"
+    ) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
-    return NextResponse.json({ success: true, booking })
+    return NextResponse.json({ success: true, booking });
   } catch (error) {
-    console.error("Get booking error:", error)
+    console.error("Get booking error:", error);
     return NextResponse.json(
       { error: "Failed to fetch booking" },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }
 
@@ -50,36 +57,48 @@ export async function PUT(
 ) {
   const { id } = await params;
   try {
-    const session = await auth()
+    const session = await auth();
     if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { status } = await req.json()
+    const parsed = customerBookingUpdateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid input" },
+        { status: 400 },
+      );
+    }
 
-    await connectDB()
+    await connectDB();
 
-    const booking = await Booking.findById(id)
+    const booking = await Booking.findById(id);
 
     if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 })
+      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
 
-    // Check if booking belongs to user
-    if (booking.userId.toString() !== session.user.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 })
+    if (String(booking.userId) !== session.user.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
-    // Update booking status
-    booking.status = status
-    await booking.save()
+    if (!["Pending", "Confirmed"].includes(booking.status)) {
+      return NextResponse.json(
+        { error: "This booking can no longer be cancelled" },
+        { status: 400 },
+      );
+    }
 
-    return NextResponse.json({ success: true, booking })
+    booking.status = "Cancelled";
+    booking.cancelReason = parsed.data.reason ?? null;
+    await booking.save();
+
+    return NextResponse.json({ success: true, booking });
   } catch (error) {
-    console.error("Update booking error:", error)
+    console.error("Update booking error:", error);
     return NextResponse.json(
       { error: "Failed to update booking" },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }

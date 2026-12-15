@@ -28,6 +28,12 @@ export interface IUser {
   role: UserRole;
   profileImage?: string | null;
   isActive: boolean;
+  /** Featured-caregiver slugs saved by the customer (Step 09). */
+  favouriteCaregiverIds?: string[];
+  notificationPrefs?: {
+    emailBookings?: boolean;
+    emailPromotions?: boolean;
+  };
   resetTokenHash?: string | null;
   resetTokenExpires?: Date | null;
   createdAt?: Date;
@@ -91,6 +97,14 @@ const UserSchema = new mongoose.Schema<IUser>(
       type: Date,
       default: null,
       select: false,
+    },
+    favouriteCaregiverIds: {
+      type: [String],
+      default: [],
+    },
+    notificationPrefs: {
+      emailBookings: { type: Boolean, default: true },
+      emailPromotions: { type: Boolean, default: false },
     },
   },
   {

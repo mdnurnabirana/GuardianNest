@@ -78,5 +78,10 @@ export interface UserProfile {
   role: string;
   profileImage?: string | null;
   isActive?: boolean;
+  favouriteCaregiverIds?: string[];
+  notificationPrefs?: {
+    emailBookings?: boolean;
+    emailPromotions?: boolean;
+  };
   createdAt?: string;
 }

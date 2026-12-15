@@ -13,6 +13,6 @@ export function roleHomePath(role?: string | null): string {
     case "caregiver":
       return "/dashboard/caregiver";
     default:
-      return "/my-bookings";
+      return "/dashboard/customer";
   }
 }
