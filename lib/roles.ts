@@ -9,7 +9,7 @@ export function normalizeRole(role?: string | null): AppRole {
 export function roleHomePath(role?: string | null): string {
   switch (normalizeRole(role)) {
     case "admin":
-      return "/admin/bookings";
+      return "/dashboard/admin";
     case "caregiver":
       return "/dashboard/caregiver";
     default:

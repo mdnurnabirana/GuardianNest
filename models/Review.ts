@@ -6,6 +6,7 @@ export interface IReview {
   caregiverId?: mongoose.Types.ObjectId | null;
   rating: number;
   comment: string;
+  isHidden: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -30,6 +31,7 @@ const ReviewSchema = new mongoose.Schema<IReview>(
     },
     rating: { type: Number, required: true, min: 1, max: 5 },
     comment: { type: String, default: "" },
+    isHidden: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

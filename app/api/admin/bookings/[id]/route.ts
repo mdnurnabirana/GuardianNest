@@ -1,55 +1,63 @@
 /**
  * Admin Booking Management API
  *
- * PUT /api/admin/bookings/[id] - Update booking status (admin only)
+ * PUT /api/admin/bookings/[id] - Update booking status and/or
+ * assigned caregiver (admin only)
  */
 
-import { auth } from "@/lib/auth"
-import connectDB from "@/lib/mongodb"
-import Booking from "@/models/Booking"
-import { NextResponse, type NextRequest } from "next/server"
+import { apiError, requireRole } from "@/lib/auth-guard";
+import connectDB from "@/lib/mongodb";
+import { bookingUpdateSchema } from "@/lib/validations/admin";
+import Booking from "@/models/Booking";
+import User from "@/models/User";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const { response } = await requireRole(["admin"]);
+  if (response) return response;
   const { id } = await params;
+
+  const parsed = bookingUpdateSchema.safeParse(await req.json());
+  if (!parsed.success) {
+    return apiError(parsed.error.issues[0]?.message ?? "Invalid input", 400);
+  }
+  const { status, caregiverId } = parsed.data;
+  if (status === undefined && caregiverId === undefined) {
+    return apiError("Nothing to update", 400);
+  }
+
   try {
-    const session = await auth()
+    await connectDB();
 
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    if (caregiverId) {
+      const caregiver = await User.findById(caregiverId);
+      if (!caregiver || caregiver.role !== "caregiver") {
+        return apiError("Caregiver not found", 400);
+      }
     }
 
-    // Check if user is admin
-    if (session.user.role !== "admin") {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
-    }
-
-    const { status } = await req.json()
-
-    if (!["Pending", "Confirmed", "Completed", "Cancelled"].includes(status)) {
-      return NextResponse.json({ error: "Invalid status" }, { status: 400 })
-    }
-
-    await connectDB()
+    const update: Record<string, unknown> = {};
+    if (status !== undefined) update.status = status;
+    if (caregiverId !== undefined) update.caregiverId = caregiverId;
 
     const booking = await Booking.findByIdAndUpdate(
       id,
-      { status },
-      { new: true }
+      { $set: update },
+      { new: true },
     )
+      .populate("userId", "name email contact")
+      .populate("caregiverId", "name email");
 
     if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 })
+      return apiError("Booking not found", 404);
     }
 
-    return NextResponse.json({ success: true, booking })
+    return NextResponse.json({ success: true, booking });
   } catch (error) {
-    console.error("Admin update booking error:", error)
-    return NextResponse.json(
-      { error: "Failed to update booking" },
-      { status: 500 }
-    )
+    console.error("Admin update booking error:", error);
+    return apiError("Failed to update booking", 500);
   }
 }

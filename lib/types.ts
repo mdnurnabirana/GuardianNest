@@ -77,5 +77,6 @@ export interface UserProfile {
   contact?: string;
   role: string;
   profileImage?: string | null;
+  isActive?: boolean;
   createdAt?: string;
 }

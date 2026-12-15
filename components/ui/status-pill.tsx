@@ -12,10 +12,12 @@ const STATUS_CLASSES: Record<string, string> = {
 
 interface StatusPillProps {
   status: string;
+  /** Optional display label when it differs from the status key (e.g. Active). */
+  label?: string;
   className?: string;
 }
 
-export function StatusPill({ status, className }: StatusPillProps) {
+export function StatusPill({ status, label, className }: StatusPillProps) {
   return (
     <span
       className={cn(
@@ -25,7 +27,7 @@ export function StatusPill({ status, className }: StatusPillProps) {
       )}
     >
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-      {status}
+      {label ?? status}
     </span>
   );
 }

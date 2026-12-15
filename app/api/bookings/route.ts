@@ -9,6 +9,7 @@
  * Requires authentication via NextAuth
  */
 
+import { areBookingsEnabled } from "@/lib/admin/data"
 import { auth } from "@/lib/auth"
 import { sendBookingConfirmationEmail } from "@/lib/email"
 import connectDB from "@/lib/mongodb"
@@ -30,6 +31,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Unauthorized. Please login." },
         { status: 401 }
+      )
+    }
+
+    if (!(await areBookingsEnabled())) {
+      return NextResponse.json(
+        { error: "Bookings are temporarily paused. Please contact support." },
+        { status: 503 },
       )
     }
 
