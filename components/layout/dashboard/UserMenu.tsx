@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronsUpDown, LogOut, User } from "lucide-react";
-import { signOut } from "next-auth/react";
 import Link from "next/link";
+import { signOutToHome } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -76,7 +76,7 @@ export function UserMenu({ user }: { user: DashboardUser }) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => signOut({ callbackUrl: "/" })}>
+        <DropdownMenuItem onClick={signOutToHome}>
           <LogOut /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -78,9 +78,9 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Services">
-            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
+            <p className="text-sm font-semibold tracking-wide text-white uppercase">
               Services
-            </h3>
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
@@ -93,9 +93,9 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Company">
-            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
+            <p className="text-sm font-semibold tracking-wide text-white uppercase">
               Company
-            </h3>
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
@@ -108,9 +108,9 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
+            <p className="text-sm font-semibold tracking-wide text-white uppercase">
               Support
-            </h3>
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SUPPORT_LINKS.map((link) => (
                 <li key={link.href}>

@@ -1,10 +1,12 @@
 import { ShieldCheck, Star } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto grid min-h-screen w-full lg:grid-cols-2">
+      <Toaster position="top-center" />
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-2xl">{children}</div>
       </div>

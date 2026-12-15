@@ -36,5 +36,8 @@ const ReviewSchema = new mongoose.Schema<IReview>(
   { timestamps: true },
 );
 
+ReviewSchema.index({ caregiverId: 1, createdAt: -1 });
+ReviewSchema.index({ customerId: 1, createdAt: -1 });
+
 export default mongoose.models.Review ||
   mongoose.model("Review", ReviewSchema);

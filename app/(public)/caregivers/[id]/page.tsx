@@ -29,8 +29,14 @@ export async function generateMetadata({
   const caregiver = await getPublicCaregiver(id);
   if (!caregiver) return { title: "Caregiver Not Found — GuardianNest" };
   return {
+    alternates: { canonical: `/caregivers/${id}` },
     title: `${caregiver.name} — ${caregiver.role} | GuardianNest`,
     description: `${caregiver.name} is a ${caregiver.role.toLowerCase()} in ${caregiver.location} with ${caregiver.experienceYears} years of experience. Rated ${caregiver.rating}/5 by families.`,
+    openGraph: {
+      title: `${caregiver.name} — ${caregiver.role} | GuardianNest`,
+      description: caregiver.bio,
+      images: [{ url: caregiver.image, alt: `${caregiver.name}, ${caregiver.role}` }],
+    },
   };
 }
 
@@ -70,8 +76,34 @@ export default async function CaregiverProfilePage({
         .lean()
     : [];
 
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: caregiver.name,
+    jobTitle: caregiver.role,
+    image: caregiver.image.startsWith("http")
+      ? caregiver.image
+      : `${process.env.NEXTAUTH_URL?.replace(/\/$/, "") || "http://localhost:3000"}${caregiver.image}`,
+    address: caregiver.location,
+    ...(caregiver.reviews > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: caregiver.rating,
+            reviewCount: caregiver.reviews,
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link
         href="/caregivers"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-primary"

@@ -19,7 +19,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader"
 import Providers from "@/components/Providers"
 import type { Metadata } from "next"
 import { Fraunces, Inter } from "next/font/google"
-import { Toaster } from "react-hot-toast"
 import "./globals.css"
 
 const inter = Inter({
@@ -35,6 +34,12 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXTAUTH_URL?.replace(/\/$/, "") || "http://localhost:3000",
+  ),
+  icons: {
+    icon: "/icon.svg",
+  },
   title: "GuardianNest — Trusted Caregiver Booking",
   description:
     "Professional and compassionate caregiving services for babies, elderly, and sick people. Book verified care services easily across Bangladesh.",
@@ -45,12 +50,21 @@ export const metadata: Metadata = {
       "Professional and compassionate caregiving services for babies, elderly, and sick people. Book verified care services easily across Bangladesh.",
     type: "website",
     siteName: "GuardianNest",
+    images: [
+      {
+        url: "/images/hero-main.jpg",
+        width: 864,
+        height: 1152,
+        alt: "GuardianNest caregiver with an elderly woman at home",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "GuardianNest — Trusted Caregiver Booking",
     description:
       "Professional and compassionate caregiving services for babies, elderly, and sick people. Book verified care services easily across Bangladesh.",
+    images: ["/images/hero-main.jpg"],
   },
 }
 
@@ -62,8 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <ScrollProgress />
           <Cursor />
-          {/* Toast Notifications */}
-          <Toaster position="top-center" />
+          {/* Toasts: Sonner via Providers; legacy auth pages mount their own
+              react-hot-toast locally — no root-level hot-toast bundle. */}
 
           <a
             href="#main-content"

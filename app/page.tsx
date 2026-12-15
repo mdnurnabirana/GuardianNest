@@ -5,11 +5,13 @@ import { FeaturedCaregivers } from "@/components/home/featured-caregivers";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { ServicesSection } from "@/components/home/services-section";
-import { Testimonials } from "@/components/home/testimonials";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyUs } from "@/components/home/why-us";
 
+import { TestimonialsLazy } from "@/components/home/testimonials-lazy";
+
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "GuardianNest — Trusted Caregiver Booking in Bangladesh",
   description:
     "Book background-checked caregivers for babies, elderly parents, and sick family members. Hourly or daily care, secure payment, printable receipts — across Bangladesh.",
@@ -24,7 +26,9 @@ export default function HomePage() {
       <HowItWorks />
       <FeaturedCaregivers />
       <WhyUs />
-      <Testimonials />
+      <div className="min-h-[420px]">
+        <TestimonialsLazy />
+      </div>
       <Faq />
       <CtaSection />
     </>

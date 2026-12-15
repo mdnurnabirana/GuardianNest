@@ -65,7 +65,7 @@ export function Testimonials() {
                 {reviewsData.map((review) => (
                   <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/3">
                     <figure className="flex h-full flex-col rounded-xl border border-border bg-surface p-6 shadow-sm">
-                      <span className="flex gap-1 text-warning" aria-label={`Rated ${review.rating} out of 5`}>
+                      <span role="img" className="flex gap-1 text-warning" aria-label={`Rated ${review.rating} out of 5`}>
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
@@ -116,11 +116,16 @@ export function Testimonials() {
                   onClick={() => api?.scrollTo(i)}
                   aria-label={`Go to testimonial ${i + 1}`}
                   aria-current={i === index}
-                  className={cn(
-                    "h-2.5 rounded-full transition-all duration-300",
-                    i === index ? "w-8 bg-primary" : "w-2.5 bg-primary/30 hover:bg-primary/60",
-                  )}
-                />
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-2.5 rounded-full transition-all duration-300",
+                      i === index ? "w-8 bg-primary" : "w-2.5 bg-primary/30 hover:bg-primary/60",
+                    )}
+                  />
+                </button>
               ))}
             </div>
           </div>

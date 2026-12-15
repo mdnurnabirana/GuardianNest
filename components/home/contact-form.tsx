@@ -2,6 +2,7 @@
 
 import { CircleCheck, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,8 @@ export function ContactForm() {
 
   if (sent) {
     return (
+      <>
+      <Toaster position="top-center" />
       <div
         role="status"
         className="flex flex-col items-center rounded-xl border border-success-soft bg-success-soft/50 px-6 py-10 text-center"
@@ -40,10 +43,13 @@ export function ContactForm() {
           Send another message
         </Button>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+      <Toaster position="top-center" />
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="contact-name" label="Your name" required>
@@ -84,5 +90,6 @@ export function ContactForm() {
         Send message
       </Button>
     </form>
+    </>
   );
 }

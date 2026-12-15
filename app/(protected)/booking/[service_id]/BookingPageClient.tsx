@@ -13,6 +13,7 @@ import {
   calculateBookingTotal,
   type BookingFormInput,
 } from "@/lib/validations/booking";
+import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -161,6 +162,7 @@ export default function BookingPageClient({
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 md:py-14">
+      <Toaster position="top-center" />
       <p className="text-sm font-semibold tracking-wide text-primary uppercase">
         Book {service.name}
       </p>
