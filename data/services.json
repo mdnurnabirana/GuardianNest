@@ -14,7 +14,7 @@
     ],
     "chargePerHour": 200,
     "chargePerDay": 3000,
-    "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=600&fit=crop",
+    "image": "/images/service-baby.jpg",
     "category": "child",
     "isActive": true
   },
@@ -33,7 +33,7 @@
     ],
     "chargePerHour": 250,
     "chargePerDay": 3500,
-    "image": "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=600&fit=crop",
+    "image": "/images/service-elderly.jpg",
     "category": "elderly",
     "isActive": true
   },
@@ -52,7 +52,7 @@
     ],
     "chargePerHour": 300,
     "chargePerDay": 4000,
-    "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop",
+    "image": "/images/service-sick.jpg",
     "category": "sick",
     "isActive": true
   }

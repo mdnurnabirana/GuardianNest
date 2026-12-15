@@ -5,7 +5,7 @@
     "rating": 5.0,
     "review": "Excellent baby care service! The caregiver was professional, loving, and my baby felt comfortable immediately. Highly recommended!",
     "serviceType": "Baby Care",
-    "photoURL": "https://randomuser.me/api/portraits/women/32.jpg",
+    "photoURL": "/images/avatar-1.jpg",
     "date": "2024-11-15"
   },
   {
@@ -14,7 +14,7 @@
     "rating": 4.8,
     "review": "Very professional elderly care service. My mother is happy and well-cared for. The caregiver is patient and respectful.",
     "serviceType": "Elderly Care",
-    "photoURL": "https://randomuser.me/api/portraits/men/45.jpg",
+    "photoURL": "/images/avatar-2.jpg",
     "date": "2024-11-10"
   },
   {
@@ -23,7 +23,7 @@
     "rating": 5.0,
     "review": "Amazing sick care service! The caregiver helped my father recover faster with great medical monitoring and emotional support.",
     "serviceType": "Sick Care",
-    "photoURL": "https://randomuser.me/api/portraits/women/28.jpg",
+    "photoURL": "/images/avatar-3.jpg",
     "date": "2024-11-08"
   },
   {
@@ -32,7 +32,7 @@
     "rating": 4.5,
     "review": "Great baby care service! Professional and trustworthy. My daughter loves her caregiver.",
     "serviceType": "Baby Care",
-    "photoURL": "https://randomuser.me/api/portraits/men/22.jpg",
+    "photoURL": "/images/avatar-4.jpg",
     "date": "2024-11-05"
   },
   {
@@ -41,7 +41,7 @@
     "rating": 4.9,
     "review": "Wonderful elderly care! The caregiver is kind, patient, and my grandmother feels safe and happy.",
     "serviceType": "Elderly Care",
-    "photoURL": "https://randomuser.me/api/portraits/women/40.jpg",
+    "photoURL": "/images/avatar-5.jpg",
     "date": "2024-10-28"
   },
   {
@@ -50,7 +50,7 @@
     "rating": 4.7,
     "review": "Excellent care for my recovering wife. The caregiver was skilled and compassionate. Thank you GuardianNest!",
     "serviceType": "Sick Care",
-    "photoURL": "https://randomuser.me/api/portraits/men/35.jpg",
+    "photoURL": "/images/avatar-6.jpg",
     "date": "2024-10-20"
   }
 ]

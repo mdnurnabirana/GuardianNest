@@ -12,14 +12,8 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "i.ibb.co",
       },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "randomuser.me",
-      },
+      // Site imagery is local (/images, Step 12) — no stock hotlinks.
+      // Google (OAuth avatars) and imgBB (uploads) remain allowed.
     ],
   },
 };

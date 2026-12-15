@@ -1,5 +1,6 @@
 import { ArrowRight, Clock, Heart, Shield, Users } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Reveal } from "@/components/motion/reveal";
@@ -62,6 +63,18 @@ export default function AboutPage() {
               background-checked caregiver in minutes, pay securely, and get a
               clear written summary after every visit.
             </p>
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-12">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl shadow-lg">
+            <Image
+              src="/images/about-team.jpg"
+              alt="GuardianNest caregivers smiling together at home"
+              fill
+              sizes="(min-width: 1024px) 1200px, 100vw"
+              className="object-cover"
+            />
           </div>
         </Reveal>
 

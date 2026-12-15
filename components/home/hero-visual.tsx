@@ -19,8 +19,8 @@ export function HeroVisual() {
       <motion.div style={{ y }} className="relative">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-xl sm:aspect-[5/5]">
           <Image
-            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1200&h=1400&fit=crop&q=80"
-            alt="GuardianNest caregiver smiling outdoors"
+            src="/images/hero-main.jpg"
+            alt="GuardianNest caregiver smiling with an elderly woman at home"
             fill
             priority
             sizes="(min-width: 1024px) 560px, (min-width: 640px) 80vw, 100vw"
@@ -31,8 +31,8 @@ export function HeroVisual() {
         <div className="absolute -bottom-6 -left-3 hidden w-44 overflow-hidden rounded-lg border-4 border-surface shadow-lg sm:block lg:-left-10">
           <div className="relative aspect-[4/3]">
             <Image
-              src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&h=450&fit=crop&q=80"
-              alt="Caregiver playing with a baby"
+              src="/images/hero-secondary.jpg"
+              alt="Caregiver reading a picture book with a toddler"
               fill
               sizes="176px"
               className="object-cover"

@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
       <aside className="relative hidden overflow-hidden lg:block" aria-label="About GuardianNest">
         <Image
-          src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=1400&h=1600&fit=crop&q=80"
+          src="/images/auth-panel.jpg"
           alt="Caregiver holding a family member's hands"
           fill
           priority
