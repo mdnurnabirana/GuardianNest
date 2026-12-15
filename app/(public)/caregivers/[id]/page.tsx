@@ -49,14 +49,9 @@ export default async function CaregiverProfilePage({
   const caregiver = await getPublicCaregiver(id);
   if (!caregiver) notFound();
 
-  const isDbCaregiver = /^[0-9a-f]{24}$/i.test(id);
   const serviceId = CATEGORY_SERVICE[caregiver.category];
-  const bookingHref = isDbCaregiver
-    ? `/booking/${serviceId}?caregiverId=${id}`
-    : `/service/${serviceId}`;
-  const bookingLabel = isDbCaregiver
-    ? `Book ${caregiver.name.split(" ")[0]}`
-    : "Book this service";
+  const bookingHref = `/booking/${serviceId}?caregiverId=${id}`;
+  const bookingLabel = `Book ${caregiver.name.split(" ")[0]}`;
 
   const session = await auth();
   let isFavourite = false;
@@ -68,13 +63,12 @@ export default async function CaregiverProfilePage({
     isFavourite = (user?.favouriteCaregiverIds ?? []).includes(id);
   }
 
-  const reviews = isDbCaregiver
-    ? await Review.find({ caregiverId: id, isHidden: { $ne: true } })
-        .populate("customerId", "name")
-        .sort({ createdAt: -1 })
-        .limit(5)
-        .lean()
-    : [];
+  await connectDB();
+  const reviews = await Review.find({ caregiverId: id, isHidden: { $ne: true } })
+    .populate("customerId", "name")
+    .sort({ createdAt: -1 })
+    .limit(5)
+    .lean();
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -201,8 +195,7 @@ export default async function CaregiverProfilePage({
             </p>
           </div>
 
-          {isDbCaregiver ? (
-            <section aria-label="Family reviews" className="mt-10">
+          <section aria-label="Family reviews" className="mt-10">
               <h2 className="font-serif text-xl font-semibold text-ink">Family reviews</h2>
               {reviews.length === 0 ? (
                 <p className="mt-2 text-sm text-ink-muted">
@@ -244,8 +237,7 @@ export default async function CaregiverProfilePage({
                   })}
                 </ul>
               )}
-            </section>
-          ) : null}
+          </section>
         </Reveal>
       </div>
     </div>

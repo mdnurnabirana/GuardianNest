@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { apiError, requireSession } from "@/lib/auth-guard";
-import { featuredCaregivers } from "@/lib/constants/caregivers";
 import connectDB from "@/lib/mongodb";
 import { favouriteToggleSchema } from "@/lib/validations/customer";
 import User from "@/models/User";
@@ -32,19 +31,10 @@ export async function POST(req: NextRequest) {
   const { caregiverId, favourite } = parsed.data;
 
   await connectDB();
-  const isConstant = featuredCaregivers.some((c) => c.id === caregiverId);
-  if (!isConstant) {
-    // Real caregiver accounts (ObjectId) with an active profile are allowed.
-    const { default: CaregiverProfile } = await import(
-      "@/models/CaregiverProfile"
-    );
-    const profile = await CaregiverProfile.findOne({
-      userId: caregiverId,
-      isActive: true,
-    });
-    if (!profile) {
-      return apiError("Caregiver not found", 404);
-    }
+  const { default: CaregiverProfile } = await import("@/models/CaregiverProfile");
+  const profile = await CaregiverProfile.findOne({ userId: caregiverId, isActive: true });
+  if (!profile) {
+    return apiError("Caregiver not found", 404);
   }
 
   try {

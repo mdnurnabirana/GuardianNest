@@ -8,6 +8,7 @@ import { ServicesSection } from "@/components/home/services-section";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyUs } from "@/components/home/why-us";
 
+import { listPublicReviews } from "@/lib/caregivers/public";
 import { TestimonialsLazy } from "@/components/home/testimonials-lazy";
 
 export const metadata: Metadata = {
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
     "Book background-checked caregivers for babies, elderly parents, and sick family members. Hourly or daily care, secure payment, printable receipts — across Bangladesh.",
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const reviews = await listPublicReviews().catch(() => []);
   return (
     <>
       <Hero />
@@ -26,8 +28,8 @@ export default function HomePage() {
       <HowItWorks />
       <FeaturedCaregivers />
       <WhyUs />
-      <div className="min-h-[420px]">
-        <TestimonialsLazy />
+      <div className={reviews.length ? "min-h-[420px]" : undefined}>
+        <TestimonialsLazy reviews={reviews} />
       </div>
       <Faq />
       <CtaSection />

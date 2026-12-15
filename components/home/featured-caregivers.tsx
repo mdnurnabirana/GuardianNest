@@ -5,9 +5,9 @@ import { FavouriteButton } from "@/components/dashboard/customer/favourite-butto
 import { Reveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import {
-  featuredCaregivers,
   type FeaturedCaregiver,
 } from "@/lib/constants/caregivers";
+import { listPublicCaregivers } from "@/lib/caregivers/public";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -71,7 +71,11 @@ export function CaregiverCard({
   );
 }
 
-export function FeaturedCaregivers() {
+export async function FeaturedCaregivers() {
+  const caregivers = (await listPublicCaregivers().catch(() => []))
+    .sort((a, b) => b.rating - a.rating || b.reviews - a.reviews)
+    .slice(0, 3);
+  if (caregivers.length === 0) return null;
   return (
     <section id="caregivers" aria-label="Featured caregivers" className="scroll-mt-24 py-14 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -97,7 +101,7 @@ export function FeaturedCaregivers() {
         </Reveal>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredCaregivers.slice(0, 3).map((caregiver, i) => (
+          {caregivers.map((caregiver, i) => (
             <Reveal key={caregiver.id} delay={i * 0.1} className="h-full">
               <CaregiverCard caregiver={caregiver} />
             </Reveal>

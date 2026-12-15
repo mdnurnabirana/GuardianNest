@@ -12,6 +12,7 @@ import {
 import { requireCustomerPage } from "@/lib/customer/page-guard";
 import servicesData from "@/data/services.json";
 import { formatDate, formatPrice } from "@/lib/utils";
+import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
@@ -54,13 +55,16 @@ export default async function CustomerOverviewPage() {
         }
       />
 
-      {nextBooking ? (
+      <WidgetBoard
+        scope="customer-overview"
+        widgets={[
+    { id: "next", label: "Next booking", node: (
+      nextBooking ? (
         <section aria-label="Your next booking" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold text-ink">
-                Your next booking: 
-                {nextBooking.serviceName}
+                Next booking · {nextBooking.serviceName}
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
                 Booked {formatDate(nextBooking.createdAt)} · {nextBooking.duration.value}{" "}
@@ -107,8 +111,9 @@ export default async function CustomerOverviewPage() {
             </Button>
           }
         />
-      )}
-
+      )
+    ) },
+    { id: "stats", label: "Key figures", node: (
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
           label="Upcoming bookings"
@@ -129,7 +134,8 @@ export default async function CustomerOverviewPage() {
           icon={Heart}
         />
       </div>
-
+    ) },
+    { id: "activity", label: "Activity", node: (
       <div className="grid gap-6 xl:grid-cols-2">
         <section aria-label="Open requests" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-center justify-between gap-3">
@@ -209,7 +215,8 @@ export default async function CustomerOverviewPage() {
           )}
         </section>
       </div>
-
+    ) },
+    { id: "favourites", label: "Favourite caregivers", node: (
       <section aria-label="Favourite caregivers">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-xl font-semibold text-ink">
@@ -249,6 +256,9 @@ export default async function CustomerOverviewPage() {
           </ul>
         )}
       </section>
+    ) },
+        ]}
+      />
     </div>
   );
 }

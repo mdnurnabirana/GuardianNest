@@ -1,10 +1,10 @@
-import {
-  featuredCaregivers,
-  type FeaturedCaregiver,
-} from "@/lib/constants/caregivers";
+import type { FeaturedCaregiver } from "@/lib/constants/caregivers";
 import connectDB from "@/lib/mongodb";
 import Booking from "@/models/Booking";
+import Review from "@/models/Review";
 import CaregiverProfile from "@/models/CaregiverProfile";
+
+const FALLBACK_IMAGE = "/images/avatar-1.jpg";
 
 const CATEGORY_ROLE: Record<string, string> = {
   child: "Baby Care Specialist",
@@ -45,7 +45,7 @@ function mapProfile(
     hourlyRate: profile.hourlyRate ?? 0,
     experienceYears: profile.experienceYears ?? 0,
     languages: profile.languages ?? [],
-    image: profile.userId?.profileImage || featuredCaregivers[0].image,
+    image: profile.userId?.profileImage || FALLBACK_IMAGE,
     bio: profile.bio || "GuardianNest verified caregiver.",
   };
 }
@@ -75,30 +75,60 @@ export async function listDbCaregivers(): Promise<FeaturedCaregiver[]> {
   );
 }
 
-/** Merged public list: real DB profiles first, then placeholder featured data. */
+/** Public list: active DB caregiver profiles only. */
 export async function listPublicCaregivers(): Promise<FeaturedCaregiver[]> {
-  const dbCaregivers = await listDbCaregivers();
-  return [...dbCaregivers, ...featuredCaregivers];
+  return listDbCaregivers();
 }
 
 export async function getPublicCaregiver(
   id: string,
 ): Promise<FeaturedCaregiver | null> {
-  const fromConstants = featuredCaregivers.find((c) => c.id === id);
-  if (fromConstants) return fromConstants;
   if (!/^[0-9a-f]{24}$/i.test(id)) return null;
 
   await connectDB();
-  const profile = await CaregiverProfile.findOne({ userId: id })
-    .populate("userId", "name profileImage")
+  const profile = await CaregiverProfile.findOne({ userId: id, isActive: true })
+    .populate("userId", "name profileImage isActive")
     .lean();
-  if (!profile) return null;
+  const user = profile?.userId as unknown as { isActive?: boolean } | null;
+  if (!profile || !user || user.isActive === false) return null;
   const bookings = await Booking.countDocuments({ caregiverId: id });
-  return mapProfile(
-    profile as unknown as PopulatedProfile,
-    id,
-    bookings,
-  );
+  return mapProfile(profile as unknown as PopulatedProfile, id, bookings);
+}
+
+export interface PublicReview {
+  id: string;
+  userName: string;
+  photoURL: string;
+  rating: number;
+  review: string;
+  serviceType: string;
+  caregiverName: string;
+}
+
+/** Latest visible written reviews, newest first, for the home page. */
+export async function listPublicReviews(limit = 9): Promise<PublicReview[]> {
+  await connectDB();
+  const reviews = await Review.find({ isHidden: { $ne: true }, comment: { $ne: "" } })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .populate("customerId", "name profileImage")
+    .populate("caregiverId", "name")
+    .populate("bookingId", "serviceName")
+    .lean();
+  return reviews.map((r) => {
+    const customer = r.customerId as unknown as { name?: string; profileImage?: string | null } | null;
+    const caregiver = r.caregiverId as unknown as { name?: string } | null;
+    const booking = r.bookingId as unknown as { serviceName?: string } | null;
+    return {
+      id: String(r._id),
+      userName: customer?.name ?? "GuardianNest family",
+      photoURL: customer?.profileImage || FALLBACK_IMAGE,
+      rating: r.rating,
+      review: r.comment,
+      serviceType: booking?.serviceName ?? "Care service",
+      caregiverName: caregiver?.name ?? "",
+    };
+  });
 }
 
 export interface CaregiverFilters {

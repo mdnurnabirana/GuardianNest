@@ -12,9 +12,11 @@ export default async function CaregiverSchedulePage() {
   const bookings = await getCaregiverBookings(session.user.id);
   const confirmed = bookings.filter((b) => b.status === "Confirmed");
 
+  // Group by the visit date; older bookings without one fall back to booking date.
+  const dayOf = (b: (typeof confirmed)[number]) => String(b.scheduledDate ?? b.createdAt).slice(0, 10);
   const byDay = new Map<string, typeof confirmed>();
-  for (const booking of confirmed) {
-    const day = booking.createdAt.slice(0, 10);
+  for (const booking of [...confirmed].sort((a, b) => dayOf(a).localeCompare(dayOf(b)))) {
+    const day = dayOf(booking);
     const list = byDay.get(day) ?? [];
     list.push(booking);
     byDay.set(day, list);
@@ -24,7 +26,7 @@ export default async function CaregiverSchedulePage() {
     <div className="space-y-6">
       <PageHeader
         title="Schedule"
-        description="Confirmed bookings assigned to you, grouped by booking date. Mark a booking completed when the visit is finished."
+        description="Confirmed bookings assigned to you, in order of visit date. Mark a booking completed when the visit is finished."
       />
 
       {confirmed.length === 0 ? (

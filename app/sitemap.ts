@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { featuredCaregivers } from "@/lib/constants/caregivers";
+import { listPublicCaregivers } from "@/lib/caregivers/public";
 import servicesData from "@/data/services.json";
 
 const BASE_URL =
   process.env.NEXTAUTH_URL?.replace(/\/$/, "") || "http://localhost:3000";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
   const staticRoutes = [
     "",
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  const caregiverRoutes = featuredCaregivers.map((caregiver) => ({
+  const caregiverRoutes = (await listPublicCaregivers().catch(() => [])).map((caregiver) => ({
     url: `${BASE_URL}/caregivers/${caregiver.id}`,
     lastModified,
     changeFrequency: "weekly" as const,

@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/mongodb";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { FieldSelect } from "@/components/ui/field-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/ui/page-header";
@@ -26,9 +27,6 @@ const TYPE_LINKS = [
   { value: "elderly", label: "Elderly care" },
   { value: "sick", label: "Sick care" },
 ] as const;
-
-const selectClass =
-  "flex h-11 w-full items-center rounded-md border border-input bg-background px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-ring";
 
 export default async function CaregiversPage({
   searchParams,
@@ -95,7 +93,7 @@ export default async function CaregiversPage({
 
       <form
         method="get"
-        className="mt-6 grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]"
+        className="mt-6 grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]"
         aria-label="Search and filter caregivers"
       >
         <input type="hidden" name="type" value={activeType} />
@@ -112,23 +110,17 @@ export default async function CaregiversPage({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="cg-rating">Minimum rating</Label>
-          <select id="cg-rating" name="minRating" defaultValue={params.minRating ?? ""} className={selectClass}>
-            <option value="">Any rating</option>
-            <option value="4.5">4.5★ &amp; up</option>
-            <option value="4.8">4.8★ &amp; up</option>
-            <option value="4.9">4.9★ &amp; up</option>
-          </select>
+          <FieldSelect id="cg-rating" name="minRating" defaultValue={params.minRating ?? ""} options={[{ value: "", label: "Any rating" }, { value: "4.5", label: "4.5★ & up" }, { value: "4.8", label: "4.8★ & up" }, { value: "4.9", label: "4.9★ & up" }]} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="cg-sort">Sort by</Label>
-          <select id="cg-sort" name="sort" defaultValue={params.sort ?? "rating"} className={selectClass}>
-            <option value="rating">Highest rated</option>
-            <option value="priceLow">Price: low to high</option>
-            <option value="priceHigh">Price: high to low</option>
-            <option value="experience">Most experienced</option>
-          </select>
+          <FieldSelect id="cg-sort" name="sort" defaultValue={params.sort ?? "rating"} options={[{ value: "rating", label: "Highest rated" }, { value: "priceLow", label: "Price: low to high" }, { value: "priceHigh", label: "Price: high to low" }, { value: "experience", label: "Most experienced" }]} />
         </div>
-        <div className="flex items-end gap-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="cg-maxprice">Max hourly rate (৳)</Label>
+          <Input id="cg-maxprice" name="maxPrice" type="number" min={0} defaultValue={params.maxPrice ?? ""} placeholder="e.g. 300" />
+        </div>
+        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 xl:col-span-1">
           <Button type="submit" className="min-h-11">
             <Search /> Search
           </Button>
@@ -137,10 +129,6 @@ export default async function CaregiversPage({
               <Link href="/caregivers">Clear</Link>
             </Button>
           ) : null}
-        </div>
-        <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
-          <Label htmlFor="cg-maxprice">Max hourly rate (৳)</Label>
-          <Input id="cg-maxprice" name="maxPrice" type="number" min={0} defaultValue={params.maxPrice ?? ""} placeholder="e.g. 300" />
         </div>
       </form>
 

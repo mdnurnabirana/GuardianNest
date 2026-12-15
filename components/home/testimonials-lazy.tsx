@@ -1,15 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { PublicReview } from "@/lib/caregivers/public";
 
-// Client-side lazy wrapper so Embla/carousel JS stays out of the
-// home page's initial bundle (Step 13). SSR disabled here (client
-// component) — placeholder height in app/page.tsx limits shift.
+// Client-side lazy wrapper keeps Embla/carousel JS out of the home page's
+// initial bundle. Reviews are loaded from the database by the page.
 const Testimonials = dynamic(
   () => import("@/components/home/testimonials").then((m) => m.Testimonials),
   { ssr: false },
 );
 
-export function TestimonialsLazy() {
-  return <Testimonials />;
+export function TestimonialsLazy({ reviews }: { reviews: PublicReview[] }) {
+  return <Testimonials reviewsData={reviews} />;
 }

@@ -11,6 +11,7 @@ import {
 } from "@/lib/caregiver/data";
 import { requireCaregiverPage } from "@/lib/caregiver/page-guard";
 import { formatPrice } from "@/lib/utils";
+import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
@@ -73,6 +74,10 @@ export default async function CaregiverOverviewPage() {
         </div>
       ) : null}
 
+      <WidgetBoard
+        scope="caregiver-overview"
+        widgets={[
+    { id: "stats", label: "Key figures", node: (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Earnings this month"
@@ -99,7 +104,8 @@ export default async function CaregiverOverviewPage() {
           icon={CalendarCheck}
         />
       </div>
-
+    ) },
+    { id: "availability", label: "Availability", node: (
       <section aria-label="Availability summary" className="rounded-lg border border-border bg-surface p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -122,7 +128,8 @@ export default async function CaregiverOverviewPage() {
           </Button>
         </div>
       </section>
-
+    ) },
+    { id: "upcoming", label: "Upcoming bookings", node: (
       <section aria-label="Upcoming bookings">
         <h2 className="text-xl font-semibold text-ink">Upcoming bookings</h2>
         {confirmed.length === 0 ? (
@@ -142,8 +149,9 @@ export default async function CaregiverOverviewPage() {
           </div>
         )}
       </section>
-
-      {pending.length > 0 ? (
+    ) },
+    { id: "waiting", label: "Waiting for your reply", node: (
+      pending.length > 0 ? (
         <section aria-label="Pending requests preview">
           <h2 className="text-xl font-semibold text-ink">Waiting for your reply</h2>
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
@@ -154,7 +162,10 @@ export default async function CaregiverOverviewPage() {
             ))}
           </div>
         </section>
-      ) : null}
+      ) : null
+    ) },
+        ]}
+      />
     </div>
   );
 }

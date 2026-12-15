@@ -3,7 +3,7 @@
 import { Star } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import reviewsData from "@/data/reviews.json";
+import type { PublicReview } from "@/lib/caregivers/public";
 import { Reveal } from "@/components/motion/reveal";
 import {
   Carousel,
@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
-export function Testimonials() {
+export function Testimonials({ reviewsData }: { reviewsData: PublicReview[] }) {
   const [api, setApi] = useState<CarouselApi>();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -36,6 +36,8 @@ export function Testimonials() {
     const id = setInterval(() => api.scrollNext(), 6000);
     return () => clearInterval(id);
   }, [api, paused]);
+
+  if (reviewsData.length === 0) return null;
 
   return (
     <section aria-label="Family stories" className="bg-accent-soft/50 py-14 md:py-20 lg:py-24">
@@ -97,7 +99,7 @@ export function Testimonials() {
                             {review.userName}
                           </span>
                           <span className="block text-xs text-ink-muted">
-                            {review.serviceType}
+                            {review.serviceType}{review.caregiverName ? ` · ${review.caregiverName}` : ""}
                           </span>
                         </span>
                       </figcaption>

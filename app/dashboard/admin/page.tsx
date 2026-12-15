@@ -11,6 +11,7 @@ import { RevenueAreaChart, ServiceBars, StatusDonut } from "@/components/dashboa
 import { getAdminStats } from "@/lib/admin/data";
 import { requireAdminPage } from "@/lib/admin/page-guard";
 import { formatDate, formatPrice } from "@/lib/utils";
+import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -69,6 +70,10 @@ export default async function AdminOverviewPage() {
         }
       />
 
+      <WidgetBoard
+        scope="admin-overview"
+        widgets={[
+    { id: "stats", label: "Key figures", node: (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total bookings"
@@ -101,7 +106,8 @@ export default async function AdminOverviewPage() {
           code="saffron"
         />
       </div>
-
+    ) },
+    { id: "trends", label: "Revenue and attention", node: (
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <section aria-label="Revenue chart" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-baseline justify-between gap-3">
@@ -151,7 +157,8 @@ export default async function AdminOverviewPage() {
           </div>
         </section>
       </div>
-
+    ) },
+    { id: "breakdown", label: "Breakdowns", node: (
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-label="Bookings by status" className="rounded-lg border border-border bg-surface p-6">
           <h2 className="text-base font-semibold text-ink">Bookings by status</h2>
@@ -162,7 +169,8 @@ export default async function AdminOverviewPage() {
           <div className="mt-4"><ServiceBars data={stats.bookingsByService} /></div>
         </section>
       </div>
-
+    ) },
+    { id: "recent", label: "Recent bookings", node: (
       <section aria-label="Recent bookings" className="rounded-lg border border-border bg-surface p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-xl font-semibold text-ink">Recent bookings</h2>
@@ -187,6 +195,9 @@ export default async function AdminOverviewPage() {
           )}
         </div>
       </section>
+    ) },
+        ]}
+      />
     </div>
   );
 }

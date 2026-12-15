@@ -23,6 +23,7 @@ type LoginValues = z.infer<typeof loginSchema>
 const DEMO = [
   { label: "Admin", email: "adminone@gmail.com", password: "User#1" },
   { label: "Customer", email: "userone@gmail.com", password: "User#1" },
+  { label: "Caregiver", email: "caregiverone@gmail.com", password: "User#1" },
 ]
 
 export function LoginForm() {

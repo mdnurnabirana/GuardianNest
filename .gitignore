@@ -46,6 +46,7 @@ yarn-error.log*
 /.cursor/
 /.codex/
 /.playwright-mcp/
+/.impeccable/
 
 # vercel
 .vercel

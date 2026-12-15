@@ -1,4 +1,5 @@
-import { featuredCaregivers, type FeaturedCaregiver } from "@/lib/constants/caregivers";
+import type { FeaturedCaregiver } from "@/lib/constants/caregivers";
+import { listPublicCaregivers } from "@/lib/caregivers/public";
 import connectDB from "@/lib/mongodb";
 import type { BookingItem, BookingUserRef, UserProfile } from "@/lib/types";
 import Booking from "@/models/Booking";
@@ -42,7 +43,7 @@ export async function getFavouriteCaregivers(userId: string): Promise<FeaturedCa
   await connectDB();
   const user = await User.findById(userId).select("favouriteCaregiverIds").lean();
   const ids = new Set(user?.favouriteCaregiverIds ?? []);
-  return featuredCaregivers.filter((c) => ids.has(c.id));
+  return (await listPublicCaregivers()).filter((c) => ids.has(c.id));
 }
 
 export async function getFavouriteIds(userId: string): Promise<string[]> {

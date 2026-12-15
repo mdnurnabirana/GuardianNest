@@ -6,11 +6,9 @@ import { useState, type FormEvent } from "react";
 import divisionsData from "@/data/divisions.json";
 import servicesData from "@/data/services.json";
 import { Button } from "@/components/ui/button";
+import { FieldSelect } from "@/components/ui/field-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-const selectClass =
-  "flex h-11 w-full items-center rounded-md border border-input bg-background px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none";
 
 export function BookingCard() {
   const router = useRouter();
@@ -36,18 +34,7 @@ export function BookingCard() {
       <div className="mt-4 space-y-3">
         <div className="space-y-1.5">
           <Label htmlFor="hero-service">What care do you need?</Label>
-          <select
-            id="hero-service"
-            className={selectClass}
-            value={serviceId}
-            onChange={(e) => setServiceId(e.target.value)}
-          >
-            {servicesData.map((s) => (
-              <option key={s.service_id} value={s.service_id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
+          <FieldSelect id="hero-service" value={serviceId} onValueChange={setServiceId} options={servicesData.map((s) => ({ value: s.service_id, label: s.name }))} />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -62,22 +49,7 @@ export function BookingCard() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="hero-division">Division</Label>
-            <div className="relative">
-              <MapPin className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
-              <select
-                id="hero-division"
-                className={`${selectClass} pl-9`}
-                value={division}
-                onChange={(e) => setDivision(e.target.value)}
-              >
-                <option value="">Select area</option>
-                {divisionsData.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <FieldSelect id="hero-division" value={division} onValueChange={setDivision} placeholder="Select area" icon={<MapPin className="text-ink-muted" />} options={[{ value: "", label: "Any area" }, ...divisionsData.map((d) => ({ value: d, label: d }))]} />
           </div>
         </div>
       </div>
