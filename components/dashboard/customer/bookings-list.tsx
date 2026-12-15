@@ -1,13 +1,14 @@
 "use client";
 
-import { CalendarClock, LayoutGrid, MapPin, Table2 } from "lucide-react";
+import { CalendarClock, LayoutGrid, MapPin, Search, Table2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BookingActions } from "@/components/dashboard/customer/booking-actions";
 import type { CustomerBooking } from "@/lib/customer/data";
-import { formatDate, formatPrice } from "@/lib/utils";
+import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { DataGrid, toColumnDefs, type GridColumn } from "@/components/ui/data-grid";
+import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusPill } from "@/components/ui/status-pill";
 
@@ -30,57 +31,69 @@ export function BookingsList({
 }) {
   const [tab, setTab] = useState<string>("all");
   const [view, setView] = useState<"cards" | "table">("cards");
+  const [query, setQuery] = useState("");
   const reviewed = new Set(reviewedIds);
 
-  const filtered =
-    tab === "all" ? bookings : bookings.filter((b) => b.status === tab);
+  const haystack = (b: CustomerBooking) =>
+    [b.serviceName, b._id, b.caregiverId?.name, b.location.area, b.location.city].join(" ").toLowerCase();
+  const q = query.trim().toLowerCase();
+  const filtered = (tab === "all" ? bookings : bookings.filter((b) => b.status === tab)).filter(
+    (b) => view === "table" || !q || haystack(b).includes(q),
+  );
   const countFor = (value: string) =>
     value === "all" ? bookings.length : bookings.filter((b) => b.status === value).length;
 
-  const columns: DataTableColumn<CustomerBooking>[] = [
-    {
-      key: "service",
-      header: "Service",
-      cell: (b) => (
-        <div>
-          <p className="font-medium text-ink">{b.serviceName}</p>
-          <p className="text-xs text-ink-muted">#{b._id.slice(-8).toUpperCase()}</p>
-        </div>
-      ),
-    },
-    {
-      key: "when",
-      header: "Booked",
-      cell: (b) => (
-        <span className="tabular-nums">
-          {b.duration.value} {b.duration.unit} · {formatDate(b.createdAt)}
-        </span>
-      ),
-    },
-    { key: "status", header: "Status", cell: (b) => <StatusPill status={b.status} /> },
-    { key: "payment", header: "Payment", cell: (b) => <StatusPill status={b.paymentStatus} /> },
-    {
-      key: "total",
-      header: "Total",
-      className: "font-semibold tabular-nums",
-      cell: (b) => formatPrice(b.totalCost),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      cell: (b) => (
-        <BookingActions
-          bookingId={b._id}
-          serviceId={b.serviceId}
-          serviceName={b.serviceName}
-          status={b.status}
-          paymentStatus={b.paymentStatus}
-          reviewed={reviewed.has(b._id)}
-          compact
-        />
-      ),
-    },
-  ];
+  const defs = useMemo(() => {
+    const columns: GridColumn<CustomerBooking>[] = [
+      {
+        key: "service",
+        header: "Service",
+        value: (b) => b.serviceName,
+        cell: (b) => (
+          <div>
+            <p className="font-medium text-ink">{b.serviceName}</p>
+            <p className="text-xs text-ink-muted">#{b._id.slice(-8).toUpperCase()}</p>
+          </div>
+        ),
+      },
+      {
+        key: "caregiver",
+        header: "Caregiver",
+        value: (b) => b.caregiverId?.name ?? "",
+        cell: (b) => b.caregiverId?.name ?? <span className="text-ink-muted">Assigning…</span>,
+      },
+      {
+        key: "when",
+        header: "Booked",
+        value: (b) => b.createdAt,
+        cell: (b) => (
+          <span className="tabular-nums">
+            {formatDuration(b.duration)} · {formatDate(b.createdAt)}
+          </span>
+        ),
+      },
+      { key: "status", header: "Status", value: (b) => b.status, cell: (b) => <StatusPill status={b.status} /> },
+      { key: "payment", header: "Payment", value: (b) => b.paymentStatus, cell: (b) => <StatusPill status={b.paymentStatus} /> },
+      { key: "total", header: "Total", value: (b) => b.totalCost, className: "font-semibold tabular-nums", cell: (b) => formatPrice(b.totalCost) },
+      {
+        key: "actions",
+        header: "Actions",
+        hideable: false,
+        cell: (b) => (
+          <BookingActions
+            bookingId={b._id}
+            serviceId={b.serviceId}
+            serviceName={b.serviceName}
+            status={b.status}
+            paymentStatus={b.paymentStatus}
+            reviewed={reviewedIds.includes(b._id)}
+            compact
+          />
+        ),
+      },
+    ];
+    return toColumnDefs(columns);
+  }, [reviewedIds]);
 
   return (
     <div className="space-y-4">
@@ -104,6 +117,19 @@ export function BookingsList({
             ))}
         </div>
 
+        <div className="flex flex-wrap items-center gap-2">
+        {view === "cards" ? (
+        <div className="relative">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search service, caregiver, area…"
+            aria-label="Search bookings"
+            className="w-64 pl-9"
+          />
+        </div>
+        ) : null}
         <div className="flex gap-1" role="group" aria-label="Booking view">
           <Button
             type="button"
@@ -125,6 +151,7 @@ export function BookingsList({
           >
             <Table2 /> Table
           </Button>
+        </div>
         </div>
       </div>
 
@@ -166,7 +193,7 @@ export function BookingsList({
               <dl className="mt-4 space-y-1.5 text-sm text-ink-muted">
                 <p className="flex items-center gap-2">
                   <CalendarClock className="size-4 shrink-0" />
-                  {booking.duration.value} {booking.duration.unit}
+                  {formatDuration(booking.duration)}
                   {booking.scheduledDate
                     ? ` · ${formatDate(booking.scheduledDate)}`
                     : ""}
@@ -206,10 +233,11 @@ export function BookingsList({
           ))}
         </div>
       ) : (
-        <DataTable
-          columns={columns}
+        <DataGrid
+          columns={defs}
           data={filtered}
-          getRowKey={(b) => b._id}
+          getRowId={(b) => b._id}
+          exportFileName="my-bookings"
           emptyTitle="No bookings in this view"
         />
       )}

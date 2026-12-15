@@ -11,7 +11,7 @@ import {
 } from "@/lib/customer/data";
 import { requireCustomerPage } from "@/lib/customer/page-guard";
 import servicesData from "@/data/services.json";
-import { formatDate, formatPrice } from "@/lib/utils";
+import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
 import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -67,8 +67,7 @@ export default async function CustomerOverviewPage() {
                 Next booking · {nextBooking.serviceName}
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
-                Booked {formatDate(nextBooking.createdAt)} · {nextBooking.duration.value}{" "}
-                {nextBooking.duration.unit} · {formatPrice(nextBooking.totalCost)}
+                Booked {formatDate(nextBooking.createdAt)} · {formatDuration(nextBooking.duration)} · {formatPrice(nextBooking.totalCost)}
               </p>
             </div>
             <div className="flex gap-2">

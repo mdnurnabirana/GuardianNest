@@ -136,3 +136,9 @@ export function getStatusColor(status: string) {
   
   return colors[status] || "bg-gray-100 text-gray-800";
 }
+
+/** "1 hour" / "3 hours" from a booking duration. */
+export function formatDuration(d: { value: number; unit: string }) {
+  const unit = d.unit.replace(/s$/, "");
+  return `${d.value} ${unit}${d.value === 1 ? "" : "s"}`;
+}

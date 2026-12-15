@@ -30,7 +30,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { StatusPill } from "@/components/ui/status-pill";
 import { cn } from "@/lib/utils";
-import { formatDate, formatPrice } from "@/lib/utils";
+import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
 
 const STATUS_TABS = ["all", "Pending", "Confirmed", "Completed", "Cancelled", "Disputed", "paid", "unpaid"] as const;
 
@@ -198,7 +198,7 @@ export function BookingsTable({
       meta: { label: "Booked", csv: (b) => b.createdAt.slice(0, 10) },
       cell: ({ row: { original: b } }) => (
         <span className="tabular-nums">
-          {b.duration.value} {b.duration.unit} · {formatDate(b.createdAt)}
+          {formatDuration(b.duration)} · {formatDate(b.createdAt)}
         </span>
       ),
     },

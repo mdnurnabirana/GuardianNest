@@ -5,6 +5,7 @@ import { requireCustomerPage } from "@/lib/customer/page-guard";
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
+import { StatCard } from "@/components/ui/stat-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,24 @@ export default async function CustomerReviewsPage() {
         title="My Reviews"
         description="Ratings you have left after completed care. Hidden reviews are not shown publicly while our team reviews them."
       />
+
+      {reviews.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatCard label="Reviews left" value={reviews.length} icon={Star} code="saffron" />
+          <StatCard
+            label="Average rating given"
+            value={`${(reviews.reduce((t, r) => t + r.rating, 0) / reviews.length).toFixed(1)}/5`}
+            icon={Star}
+          />
+          <StatCard
+            label="Hidden by GuardianNest"
+            value={reviews.filter((r) => r.isHidden).length}
+            description="Under review by our team"
+            icon={Star}
+            code="vermilion"
+          />
+        </div>
+      ) : null}
 
       {reviews.length === 0 ? (
         <EmptyState

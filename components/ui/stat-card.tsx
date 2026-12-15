@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { CountUp } from "@/components/motion/count-up";
 import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +46,7 @@ export function StatCard({
           </p>
           {Icon ? <Icon className="size-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" /> : null}
         </div>
-        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink tabular-nums">{typeof value === "number" ? <CountUp to={value} /> : value}</p>
+        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink tabular-nums">{value}</p>
         {delta ? (
           <p
             className={cn(
