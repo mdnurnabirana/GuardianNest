@@ -1,5 +1,8 @@
+"use client";
+
 import { Headset, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -26,7 +29,11 @@ const SUPPORT_LINKS = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+
+  // Dashboard routes render their own app shell (Step 07) — no marketing footer.
+  if (pathname?.startsWith("/dashboard")) return null;
 
   return (
     <footer className="bg-secondary-900 text-secondary-100">

@@ -13,6 +13,7 @@
 
 import { Cursor } from "@/components/motion/cursor"
 import { ScrollProgress } from "@/components/motion/scroll-progress"
+import { RouteMain } from "@/components/layout/RouteMain"
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import Providers from "@/components/Providers"
@@ -74,8 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Site header */}
           <SiteHeader />
 
-          {/* Main Content */}
-          <main id="main-content" className="min-h-screen">{children}</main>
+          <RouteMain>{children}</RouteMain>
 
           {/* Site footer */}
           <SiteFooter />

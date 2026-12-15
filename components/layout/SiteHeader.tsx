@@ -47,10 +47,13 @@ export function SiteHeader() {
     return pathname === href || !!pathname?.startsWith(`${href}/`);
   };
 
+  // Dashboard routes render their own app shell (Step 07) — no marketing header.
+  if (pathname?.startsWith("/dashboard")) return null;
+
   const dashboardHref =
-    session?.user.role === "admin" ? "/admin/bookings" : "/my-bookings";
+    session?.user.role === "admin" ? "/dashboard/admin" : "/dashboard/customer";
   const dashboardLabel =
-    session?.user.role === "admin" ? "Admin dashboard" : "My bookings";
+    session?.user.role === "admin" ? "Admin dashboard" : "Dashboard";
 
   return (
     <header

@@ -16,14 +16,13 @@ export default async function DashboardCaregiverPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Caregiver workspace"
         title="Your caregiver home base"
         description="Booking requests, your schedule, and earnings are coming here next."
       />
       <EmptyState
-        className="mt-10"
         icon={HeartHandshake}
         title="Workspace launching soon"
         description="Until then, bookings you are matched to will appear in My Bookings, and families can reach you through support."
