@@ -270,7 +270,6 @@ export async function sendBookingConfirmationEmail({
       return { success: false, error }
     }
 
-    console.log("Email sent successfully:", data)
     return { success: true, data }
   } catch (error) {
     console.error("Email service error:", error)

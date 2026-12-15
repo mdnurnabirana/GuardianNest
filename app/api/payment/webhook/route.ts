@@ -74,7 +74,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    console.log(`Payment successful for booking: ${bookingId}`)
   }
 
   return NextResponse.json({ received: true })

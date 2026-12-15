@@ -1,3 +1,8 @@
+/**
+ * Adapted from the Animate UI registry (@animate-ui/icons-lucide-bell,
+ * added via the shadcn CLI/MCP — see components.json registries).
+ * Animated Lucide-style bell; animates on hover via motion.
+ */
 'use client';
 
 import * as React from 'react';

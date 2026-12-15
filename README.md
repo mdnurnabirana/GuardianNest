@@ -1,124 +1,119 @@
-# 🏥 GuardianNest - Professional Caregiving Service Platform
+# GuardianNest
 
-> A comprehensive, full-stack caregiving service platform built with Next.js 15, MongoDB, NextAuth, Stripe, and Resend. Book professional caregivers for babies, elderly, and sick family members with seamless payment processing and automated email confirmations.
+Trusted caregiver booking for families in Bangladesh — baby care, elderly
+companionship, and sick care at home. Customers book hourly or daily care for
+background-checked, ID-verified caregivers, pay securely via Stripe, and
+track everything from booking to printable receipt.
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.5.9-black?logo=next.js)](https://nextjs.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green?logo=mongodb)](https://www.mongodb.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+**Stack:** TypeScript (strict) · Next.js 16 (App Router) · React 19 ·
+Tailwind CSS v4 · shadcn/ui + Radix · Motion · MongoDB/Mongoose · NextAuth v5
+(Credentials + Google) · Stripe · Resend · imgBB uploads.
 
-## ✨ Features
+> This branch (`redesign/next16-typescript`) is a full rebuild/migration of
+> the legacy Next 15/JavaScript app (`origin/main`, kept locally on
+> `archive/next15-js`). Live legacy product: https://guardiannest.vercel.app
 
-### 🔐 Authentication & Authorization
+## Quick start
 
-- **Multi-Provider Auth** - Email/password and Google OAuth 2.0 via NextAuth.js
-- **Role-Based Access Control** - Admin and User roles with protected routes
-- **Real-time Password Validation** - Live feedback on password requirements
-- **Secure Sessions** - MongoDB session storage with automatic expiration
+```bash
+npm install
+cp .env.example .env   # then fill in real values (see below)
+npm run dev            # http://localhost:3000
+```
 
-### 💳 Payment Integration
+Scripts: `dev` · `build` · `start` · `lint` · `seed` (guarded, see below) ·
+`node scripts/optimize-images.mjs` (re-optimize `public/images/`).
 
-- **Stripe Payment Gateway** - Secure card payments with 3D Secure support
-- **Payment Verification** - Server-side payment validation
-- **Transaction History** - Track all payment activities
-- **Payment Success Page** - Professional confirmation with booking details
+Quality gates before committing: `npx tsc --noEmit`, `npm run lint`,
+`npm run build` — all must pass.
 
-### 📧 Email Notifications
+## Environment variables
 
-- **Booking Confirmations** - Automated email invoices via Resend
-- **Professional Templates** - Beautiful HTML email design with invoice details
-- **Reliable Delivery** - Server-side email sending with error handling
+Copy `.env.example` to `.env`. Never commit `.env`.
 
-### 📅 Service Booking System
+| Variable | Required for |
+|---|---|
+| `MONGODB_URI` | Database (Atlas) |
+| `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | Sessions. Note: `NEXTAUTH_URL` also sets the OAuth callback + email links — localhost sign-out redirects use it, so keep it matching your deployment |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google login |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Booking confirmations + password-reset mail |
+| `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` | Checkout + webhook-verified payments (test keys work locally; webhook needs `stripe listen` or a deployed endpoint) |
+| `IMGBB_API_KEY` | Profile-photo uploads (`/api/upload/image`) |
 
-- **3 Service Categories** - Baby Care, Elderly Care, Sick People Care
-- **Flexible Pricing** - Hourly and daily rate options
-- **Location Selection** - 8 divisions, 64 districts, full address support
-- **Booking Management** - View, update, and cancel bookings
-- **Payment Status Tracking** - Paid/Unpaid status with color indicators
-- **Duplicate Prevention** - Smart detection of same-day duplicate bookings
+## Accounts & roles
 
-### 👨‍💼 Admin Dashboard
+Three roles with separate dashboards under `/dashboard`:
 
-- **User Management** - View, edit, suspend, and delete user accounts
-- **Booking Overview** - Monitor all bookings with filtering options
-- **Role Management** - Promote/demote users to admin
-- **Account Suspension** - Temporarily suspend problematic accounts
-- **Admin-Only Access** - Separate navbar and restricted features
+- **Customer** — browse services/caregivers, book, pay, cancel/reschedule,
+  review, favourites, profile & settings
+- **Caregiver** — booking requests (accept/decline), schedule, earnings,
+  received reviews, public-profile editor, availability/payout settings
+- **Admin** — overview stats + revenue, all bookings (assign caregivers,
+  status changes incl. Disputed), caregiver verification, customer
+  management (deactivate, promote/demote), review moderation, payments,
+  platform settings (incl. the bookings on/off switch)
 
-### 🎨 User Experience
+Legacy accounts with role `user` are treated as customers. New signups are
+`customer`. Admins can promote an account to `caregiver` from the admin
+Customers page.
 
-- **Dark/Light Theme** - Beautiful theme switcher with smooth transitions
-- **Responsive Design** - Mobile-first approach for all devices
-- **Professional UI** - Modern glassmorphism effects and gradients
-- **Image Gallery** - Unsplash integration for service images
-- **Password Visibility Toggle** - Enhanced form usability
-- **Interactive Alerts** - Toast notifications for user feedback
-- **Loading States** - Skeleton screens and spinners
+**Seeding (dev databases only):** `npm run seed` refuses to run unless
+`ALLOW_SEED=1` is set and `NODE_ENV` is not production. It upserts demo
+admin/customer/caregiver accounts. Never seed a production database.
 
-### 🖼️ Media Management
+## Routes map
 
-- **Image Upload** - imgBB API integration for profile pictures
-- **Automatic Compression** - Optimized image sizes
-- **Secure Storage** - External CDN hosting
+Public: `/`, `/services`, `/service/[service_id]`, `/caregivers`,
+`/caregivers/[id]`, `/about`, `/contact`, `/login`, `/register`,
+`/forgot-password`, `/reset-password`.
 
-## 🚀 Tech Stack
+Dashboards: `/dashboard/admin/*` (overview, bookings, caregivers, customers,
+reviews, payments, settings) · `/dashboard/customer/*` (overview, bookings,
+favourites, reviews, settings) · `/dashboard/caregiver/*` (overview,
+requests, schedule, earnings, reviews, profile, settings).
 
-### Frontend
+Legacy URLs redirect into the dashboards: `/my-bookings` →
+`/dashboard/customer/bookings`, `/profile` →
+`/dashboard/customer/settings`, `/admin/bookings` →
+`/dashboard/admin/bookings`. Booking/payment/receipt flow:
+`/booking/[service_id]` → Stripe Checkout → `/payment/success` + `/receipt`.
 
-- **Framework**: Next.js 15.5.9 (App Router)
-- **Styling**: Tailwind CSS 3.4 + DaisyUI 5.0
-- **Icons**: React Icons (Feather, Font Awesome)
-- **Carousel**: Swiper.js 11.2
-- **Notifications**: React Hot Toast
-- **HTTP Client**: Axios
+## Design system
 
-### Backend
+Tokens live in `app/globals.css` (Tailwind v4 `@theme`): trust navy + teal,
+light-first with dark tokens, Fraunces display serif + Inter, Lucide icons
+only. UI primitives are shadcn/ui in `components/ui/` (Radix base, CSS
+variables mapped onto the GuardianNest palette) plus Animate UI registry
+pieces in `components/animate-ui/`. Motion patterns live in
+`components/motion/` (Reveal, CountUp, SpotlightCard, Magnetic, custom
+cursor, scroll progress) — all restrained, transform/opacity only, and
+`prefers-reduced-motion` safe. Component libraries: shadcn MCP
+(`opencode.json`, local-only) and the 21st.dev MCP/CLI for reference finds.
+A dev-only `/design-system` showcase existed during development and was
+removed before launch.
 
-- **Runtime**: Node.js with Next.js API Routes
-- **Database**: MongoDB Atlas with Mongoose ODM
-- **Authentication**: NextAuth.js v4
-- **Password Security**: bcryptjs
-- **Payment Processing**: Stripe SDK
-- **Email Service**: Resend API
-- **Image Hosting**: imgBB API
+## Imagery & demo data
 
-### DevOps & Deployment
+All site imagery in `public/images/` is AI-generated (Gemini) for this demo
+build and optimized by `scripts/optimize-images.mjs`. Featured caregivers in
+`lib/constants/caregivers.ts` and testimonial quotes in `data/reviews.json`
+are **placeholder demo data** — real caregiver profiles (database-backed)
+appear first in listings as they are created/verified; replace the
+placeholder entries before production launch.
 
-- **Version Control**: Git & GitHub
-- **Environment**: dotenv for configuration
-- **Build Tool**: Next.js built-in compiler
-- **Deployment Ready**: Vercel-optimized
+## Deployment
 
-## 🔐 Environment Variables
+Vercel-ready: set every variable from `.env.example` in the project, use
+live Stripe keys + webhook secret pointing at `/api/payment/webhook`, and a
+verified Resend sending domain for `EMAIL_FROM`. Run `npm run build` as the
+build command.
 
-| Variable                             | Description               | Required    | Example                            |
-| ------------------------------------ | ------------------------- | ----------- | ---------------------------------- |
-| `MONGODB_URI`                        | MongoDB connection string | ✅ Yes      | `mongodb+srv://user:pass@...`      |
-| `NEXTAUTH_SECRET`                    | Secret for NextAuth.js    | ✅ Yes      | Random 32-char string              |
-| `NEXTAUTH_URL`                       | Your app URL              | ✅ Yes      | `http://localhost:3000`            |
-| `GOOGLE_CLIENT_ID`                   | Google OAuth Client ID    | ⚠️ Optional | `xxxxx.apps.googleusercontent.com` |
-| `GOOGLE_CLIENT_SECRET`               | Google OAuth Secret       | ⚠️ Optional | `GOCSPX-xxxxx`                     |
-| `RESEND_API_KEY`                     | Resend email API key      | ✅ Yes      | `re_xxxxx`                         |
-| `EMAIL_FROM`                         | Sender email address      | ✅ Yes      | `onboarding@resend.dev`            |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe public key         | ✅ Yes      | `pk_test_xxxxx`                    |
-| `STRIPE_SECRET_KEY`                  | Stripe secret key         | ✅ Yes      | `sk_test_xxxxx`                    |
-| `IMGBB_API_KEY`                      | imgBB image hosting key   | ✅ Yes      | `xxxxxxxxxxxxxxxx`                 |
+## Known limitations
 
-## 💻 Usage
-
-### For End Users
-
-1. **Register** - Create account with NID, email, contact, password (or use Google)
-2. **Browse Services** - Explore Baby Care, Elderly Care, Sick Care options
-3. **Book Service** - Select duration (hourly/daily), provide location details
-4. **Make Payment** - Secure Stripe checkout with card payment
-5. **Receive Confirmation** - Get email invoice with booking details
-6. **Manage Bookings** - View history, update details, track payment status
-
-### For Admins
-
-1. **Admin Dashboard** - Access `/admin/dashboard`
-2. **User Management** - View all users, suspend/activate accounts
-3. **Booking Oversight** - Monitor all bookings across platform
-4. **Role Management** - Promote users to admin or demote back to user
+- Lighthouse performance (simulated Moto G, localhost): ~70–82 across
+  home/caregivers/login (TBT-bound React hydration); accessibility 97–100,
+  SEO/Best Practices 100, CLS ≈ 0. See repo history (Step 13) for detail.
+- No messaging/chat, maps, or calendar sync (by design).
+- imgBB still hosts uploaded profile photos; swap `POST /api/upload/image`
+  for object storage when ready (clients already tolerate failures with
+  fallback avatars).
