@@ -41,7 +41,7 @@ export function SpotlightCard({
             "radial-gradient(260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-soft), transparent 70%)",
         }}
       />
-      <div className="relative">{children}</div>
+      <div className="relative flex flex-1 flex-col">{children}</div>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import divisionsData from "@/data/divisions.json";
 import servicesData from "@/data/services.json";
 import { Button } from "@/components/ui/button";
 import { FieldSelect } from "@/components/ui/field-select";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 
 export function BookingCard() {
@@ -40,12 +40,7 @@ export function BookingCard() {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="hero-date">When?</Label>
-            <Input
-              id="hero-date"
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
+            <DatePicker id="hero-date" value={date} onChange={setDate} min={new Date().toLocaleDateString("en-CA")} placeholder="Any date" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="hero-division">Division</Label>

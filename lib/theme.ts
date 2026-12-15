@@ -19,6 +19,10 @@ export const themeSchema = z.object({
   radius: z.enum(["sharp", "default", "round"]),
   sidebar: z.enum(["ink", "brand", "light"]),
   mode: z.enum(["light", "dark", "system"]),
+  textSize: z.enum(["small", "default", "large"]),
+  headingFont: z.enum(["serif", "sans"]),
+  density: z.enum(["comfortable", "compact"]),
+  animations: z.enum(["full", "reduced"]),
 });
 
 export type ThemeSettings = z.infer<typeof themeSchema>;
@@ -29,6 +33,10 @@ export const DEFAULT_THEME: ThemeSettings = {
   radius: "default",
   sidebar: "ink",
   mode: "light",
+  textSize: "default",
+  headingFont: "serif",
+  density: "comfortable",
+  animations: "full",
 };
 
 export const THEME_PRESETS: Array<{ name: string; primary: string; primaryDark: string }> = [
@@ -99,7 +107,16 @@ export function buildThemeCss(t: ThemeSettings): string {
     sidebarDark = `--sidebar:var(--surface);--sidebar-foreground:var(--ink);--sidebar-primary:var(--primary);--sidebar-primary-foreground:var(--primary-foreground);--sidebar-accent:var(--accent-soft);--sidebar-accent-foreground:var(--ink);--sidebar-border:var(--border);`;
   }
 
+  const extras =
+    (t.textSize === "small" ? "html{font-size:15px}" : t.textSize === "large" ? "html{font-size:17.5px}" : "") +
+    (t.headingFont === "sans" ? ".font-serif{font-family:var(--font-inter),ui-sans-serif,system-ui,sans-serif}" : "") +
+    (t.density === "compact" ? '[data-slot="table-cell"]{padding-block:.4rem}[data-slot="table-head"]{height:2.25rem}' : "") +
+    (t.animations === "reduced"
+      ? "*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}"
+      : "");
+
   return (
+    extras +
     `:root{--primary:${t.primary};--primary-hover:${mix(t.primary, 86, "#000")};--primary-foreground:${readableOn(t.primary)};` +
     `--accent-soft:${mix(t.primary, 9, "#fff")};--info:${t.primary};--info-soft:${mix(t.primary, 9, "#fff")};--code-cobalt:${t.primary};` +
     `--r-sm:${r.sm};--r-md:${r.md};--r-lg:${r.lg};--r-xl:${r.xl};${scaleVars}${sidebarLight}}` +

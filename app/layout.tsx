@@ -11,7 +11,6 @@
  * All pages inherit this layout.
  */
 
-import { Cursor } from "@/components/motion/cursor"
 import { ScrollProgress } from "@/components/motion/scroll-progress"
 import { RouteMain } from "@/components/layout/RouteMain"
 import { SiteFooter } from "@/components/layout/SiteFooter"
@@ -82,7 +81,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         className={`${inter.variable} ${fraunces.variable} bg-background font-sans text-ink antialiased`}>
         <Providers>
           <ScrollProgress />
-          <Cursor />
           {/* Toasts: Sonner mounts per surface (auth layout, dashboard shell). */}
 
           <a

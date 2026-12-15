@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import type { AdminBooking } from "@/lib/admin/data";
 import { canTransition } from "@/lib/booking-transitions";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataGrid } from "@/components/ui/data-grid";
@@ -256,11 +257,11 @@ export function BookingsTable({
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="booking-from">From</Label>
-          <Input id="booking-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <DatePicker id="booking-from" value={from} onChange={setFrom} max={to || undefined} placeholder="Any date" clearable className="w-52" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="booking-to">To</Label>
-          <Input id="booking-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          <DatePicker id="booking-to" value={to} onChange={setTo} min={from || undefined} placeholder="Any date" clearable className="w-52" />
         </div>
         <div className="ml-auto inline-flex rounded-md border border-input bg-surface p-0.5" role="group" aria-label="View">
           {([["table", Table2, "Table"], ["board", KanbanSquare, "Board"]] as const).map(([v, Icon, label]) => (

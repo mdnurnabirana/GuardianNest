@@ -72,7 +72,7 @@ export function WhyUs({ stats }: { stats: TrustStats }) {
           </div>
         </Reveal>
 
-        <ul className="divide-y divide-border">
+        <ul>
           {ITEMS.map((item, i) => (
             <li key={item.title}>
               <Reveal delay={(i % 3) * 0.06} className="flex gap-5 py-6 first:pt-0">

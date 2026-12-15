@@ -46,17 +46,16 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
         </ul>
 
         <div className="mt-auto pt-6">
-          <p className="text-sm text-ink-muted">
-            From{" "}
-            <span className="text-base font-semibold text-ink tabular-nums">
-              {formatPrice(service.chargePerHour)}
-            </span>
-            /hour ·{" "}
-            <span className="font-semibold text-ink tabular-nums">
-              {formatPrice(service.chargePerDay)}
-            </span>
-            /day
-          </p>
+          <div className="flex items-end justify-between gap-3 border-t border-border pt-4">
+            <p className="text-sm whitespace-nowrap text-ink-muted">
+              From{" "}
+              <span className="text-base font-semibold text-ink tabular-nums">{formatPrice(service.chargePerHour)}</span>
+              /hour
+            </p>
+            <p className="text-sm whitespace-nowrap text-ink-muted">
+              <span className="font-semibold text-ink tabular-nums">{formatPrice(service.chargePerDay)}</span>/day
+            </p>
+          </div>
           <Button asChild className="mt-4 min-h-11 w-full">
             <Link href={`/service/${service.service_id}`}>
               View details

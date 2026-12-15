@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, CalendarCheck, CircleCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { toast } from "sonner";
 import type { LocationEntry, ServiceItem } from "@/lib/types";
@@ -239,12 +240,18 @@ export default function BookingPageClient({
           <fieldset className="space-y-5">
             <legend className="sr-only">Date and place</legend>
             <Field id="bk-date" label="Care date" required error={errors.scheduledDate?.message}>
-              <Input
-                id="bk-date"
-                type="date"
-                min={new Date().toLocaleDateString("en-CA")}
-                {...register("scheduledDate")}
-                aria-invalid={!!errors.scheduledDate}
+              <Controller
+                control={control}
+                name="scheduledDate"
+                render={({ field }) => (
+                  <DatePicker
+                    id="bk-date"
+                    value={field.value ?? ""}
+                    onChange={(v) => field.onChange(v)}
+                    min={new Date().toLocaleDateString("en-CA")}
+                    invalid={!!errors.scheduledDate}
+                  />
+                )}
               />
             </Field>
 

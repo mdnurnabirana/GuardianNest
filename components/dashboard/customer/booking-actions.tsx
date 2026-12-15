@@ -20,7 +20,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -229,12 +229,11 @@ export function BookingActions({
           </DialogHeader>
           <div className="space-y-1.5">
             <Label htmlFor={`reschedule-date-${bookingId}`}>New date</Label>
-            <Input
+            <DatePicker
               id={`reschedule-date-${bookingId}`}
-              type="date"
               value={newDate}
               min={new Date().toLocaleDateString("en-CA")}
-              onChange={(e) => setNewDate(e.target.value)}
+              onChange={setNewDate}
             />
           </div>
           <DialogFooter>

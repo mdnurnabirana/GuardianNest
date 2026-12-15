@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Time-of-day greeting from the visitor's own clock; neutral "Hello" until mounted. */
+const noop = () => () => {};
+const hourWord = () => {
+  const h = new Date().getHours();
+  return h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+};
+
+/** Time-of-day greeting from the visitor's own clock; neutral "Hello" on the server. */
 export function Greeting({ name }: { name: string }) {
-  const [word, setWord] = useState("Hello");
-  useEffect(() => {
-    const h = new Date().getHours();
-    setWord(h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening");
-  }, []);
+  const word = useSyncExternalStore(noop, hourWord, () => "Hello");
   return (
     <>
       {word}, {name}

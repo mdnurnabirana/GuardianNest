@@ -231,20 +231,17 @@
     border-radius: 4px;
   }
 
-  /* Custom cursor (Step 04b): only while Cursor component enables it on
-     public desktop routes. Text inputs keep the native I-beam. */
-  .custom-cursor,
-  .custom-cursor * {
-    cursor: none !important;
-  }
-
-  .custom-cursor input,
-  .custom-cursor textarea {
-    cursor: text !important;
-  }
-
-  .custom-cursor select {
-    cursor: pointer !important;
+  /* Native cursor everywhere; pointer on anything clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  summary,
+  select,
+  label[for],
+  a[href] {
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {

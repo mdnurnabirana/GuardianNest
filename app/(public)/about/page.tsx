@@ -59,7 +59,7 @@ export default function AboutPage() {
             <p className="mt-4 text-center text-lg leading-relaxed text-ink-muted">
               Finding the right person to care for your loved one should not
               depend on chance or connections. We built GuardianNest so any
-              family — in Dhaka or Sylhet, Chattogram or Barisal — can book a
+              family, in any city or village across Bangladesh, can book a
               background-checked caregiver in minutes, pay securely, and get a
               clear written summary after every visit.
             </p>

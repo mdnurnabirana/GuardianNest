@@ -1,5 +1,6 @@
 "use client";
 
+import { Headset } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import {
   Accordion,
@@ -23,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Which areas do you cover?",
-    a: "GuardianNest serves families across all eight divisions of Bangladesh, from Dhaka and Chattogram to Sylhet and Barisal. During booking you select your division, district, and full address so we can match a caregiver near you.",
+    a: "GuardianNest serves families across all eight divisions of Bangladesh, in every city and district. During booking you select your division, district, and full address so we can match a caregiver near you.",
   },
   {
     q: "What if my caregiver is sick or unavailable?",
@@ -34,31 +35,42 @@ const FAQS = [
 export function Faq() {
   return (
     <section aria-label="Frequently asked questions" className="py-14 md:py-20 lg:py-24">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-            Questions
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-ink md:text-4xl">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="font-serif text-3xl font-semibold text-balance text-ink md:text-4xl">
             Everything families ask us first
           </h2>
-          <p className="mt-3 text-ink-muted">
-            Still unsure about something? Our support team answers 24/7 at{" "}
-            <a href="tel:+8801234567890" className="font-medium text-primary hover:underline">
-              +880 1234-567890
-            </a>
-            .
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-ink-muted">
+            Straight answers on vetting, pricing, booking and coverage. If yours is not here, a real person will reply.
           </p>
+          <div className="mt-6 flex items-center gap-4 rounded-xl border border-border bg-surface p-4">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-primary">
+              <Headset className="size-5" strokeWidth={1.75} />
+            </span>
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">Talk to support, 24/7</p>
+              <a href="tel:+8801234567890" className="text-primary hover:underline">
+                +880 1234-567890
+              </a>
+            </div>
+          </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible defaultValue="faq-0" className="w-full gap-3">
             {FAQS.map((faq, i) => (
-              <AccordionItem key={faq.q} value={`faq-${i}`}>
-                <AccordionTrigger className="text-left text-base font-semibold text-ink hover:text-primary">
-                  {faq.q}
+              <AccordionItem
+                key={faq.q}
+                value={`faq-${i}`}
+                className="rounded-xl border border-border bg-surface px-5 transition-colors data-[state=open]:border-primary/40 data-[state=open]:bg-accent-soft/40"
+              >
+                <AccordionTrigger className="gap-4 py-4 text-left text-base font-semibold text-ink hover:no-underline">
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-serif text-sm text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    {faq.q}
+                  </span>
                 </AccordionTrigger>
-                <AccordionContent className="text-[15px] leading-relaxed text-ink-muted">
+                <AccordionContent className="pb-4 pl-8 text-[15px] leading-relaxed text-ink-muted">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

@@ -23,7 +23,7 @@ export function Hero({ stats }: { stats: TrustStats }) {
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-primary">
               <ShieldCheck className="size-4" />
-              Background-checked caregivers · Dhaka to Sylhet
+              Background-checked caregivers · All across Bangladesh
             </p>
           </Reveal>
 

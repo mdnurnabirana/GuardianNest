@@ -20,6 +20,10 @@ import { cn } from "@/lib/utils";
 
 const RADII: Array<[ThemeSettings["radius"], string]> = [["sharp", "Sharp"], ["default", "Balanced"], ["round", "Round"]];
 const SIDEBARS: Array<[ThemeSettings["sidebar"], string]> = [["ink", "Ink"], ["brand", "Brand tint"], ["light", "Light"]];
+const TEXT_SIZES: Array<[ThemeSettings["textSize"], string]> = [["small", "Small"], ["default", "Default"], ["large", "Large"]];
+const HEADING_FONTS: Array<[ThemeSettings["headingFont"], string]> = [["serif", "Serif (Fraunces)"], ["sans", "Sans (Inter)"]];
+const DENSITIES: Array<[ThemeSettings["density"], string]> = [["comfortable", "Comfortable"], ["compact", "Compact"]];
+const ANIMATIONS: Array<[ThemeSettings["animations"], string]> = [["full", "Full"], ["reduced", "Reduced"]];
 const MODES: Array<[ThemeSettings["mode"], string]> = [["light", "Light"], ["dark", "Dark"], ["system", "Match device"]];
 
 function Segmented<T extends string>({ label, value, options, onChange }: {
@@ -129,6 +133,10 @@ export function AppearanceForm({ theme }: { theme: ThemeSettings }) {
         <Segmented label="Corners" value={draft.radius} options={RADII} onChange={(v) => set("radius", v)} />
         <Segmented label="Dashboard sidebar" value={draft.sidebar} options={SIDEBARS} onChange={(v) => set("sidebar", v)} />
         <Segmented label="Default mode for visitors" value={draft.mode} options={MODES} onChange={(v) => set("mode", v)} />
+        <Segmented label="Text size (whole site)" value={draft.textSize} options={TEXT_SIZES} onChange={(v) => set("textSize", v)} />
+        <Segmented label="Heading font (public pages)" value={draft.headingFont} options={HEADING_FONTS} onChange={(v) => set("headingFont", v)} />
+        <Segmented label="Table density" value={draft.density} options={DENSITIES} onChange={(v) => set("density", v)} />
+        <Segmented label="Animations" value={draft.animations} options={ANIMATIONS} onChange={(v) => set("animations", v)} />
       </div>
 
       <section aria-label="Preview" className="space-y-3 rounded-lg border border-border bg-muted/50 p-4">

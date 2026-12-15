@@ -93,42 +93,46 @@ export default async function CaregiversPage({
 
       <form
         method="get"
-        className="mt-6 grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]"
+        className="mt-6 space-y-4 rounded-xl border border-border bg-surface p-5"
         aria-label="Search and filter caregivers"
       >
         <input type="hidden" name="type" value={activeType} />
-        <div className="space-y-1.5">
-          <Label htmlFor="cg-q">Search name or area</Label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
-            <Input id="cg-q" name="q" defaultValue={params.q ?? ""} placeholder="e.g. Dhaka, Nusrat" className="pl-9" />
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <Label htmlFor="cg-q">Search name or area</Label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
+              <Input id="cg-q" name="q" defaultValue={params.q ?? ""} placeholder="e.g. Dhaka, Nusrat" className="h-11 pl-9" />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button type="submit" className="h-11 flex-1 px-6 sm:flex-none">
+              <Search /> Search
+            </Button>
+            {hasFilters ? (
+              <Button asChild type="button" variant="ghost" className="h-11">
+                <Link href="/caregivers">Clear</Link>
+              </Button>
+            ) : null}
           </div>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="cg-lang">Language</Label>
-          <Input id="cg-lang" name="lang" defaultValue={params.lang ?? ""} placeholder="Bangla, English…" />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="cg-rating">Minimum rating</Label>
-          <FieldSelect id="cg-rating" name="minRating" defaultValue={params.minRating ?? ""} options={[{ value: "", label: "Any rating" }, { value: "4.5", label: "4.5★ & up" }, { value: "4.8", label: "4.8★ & up" }, { value: "4.9", label: "4.9★ & up" }]} />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="cg-sort">Sort by</Label>
-          <FieldSelect id="cg-sort" name="sort" defaultValue={params.sort ?? "rating"} options={[{ value: "rating", label: "Highest rated" }, { value: "priceLow", label: "Price: low to high" }, { value: "priceHigh", label: "Price: high to low" }, { value: "experience", label: "Most experienced" }]} />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="cg-maxprice">Max hourly rate (৳)</Label>
-          <Input id="cg-maxprice" name="maxPrice" type="number" min={0} defaultValue={params.maxPrice ?? ""} placeholder="e.g. 300" />
-        </div>
-        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 xl:col-span-1">
-          <Button type="submit" className="min-h-11">
-            <Search /> Search
-          </Button>
-          {hasFilters ? (
-            <Button asChild type="button" variant="ghost" className="min-h-11">
-              <Link href="/caregivers">Clear</Link>
-            </Button>
-          ) : null}
+        <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="cg-lang">Language</Label>
+            <Input id="cg-lang" name="lang" defaultValue={params.lang ?? ""} placeholder="Bangla, English…" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="cg-rating">Minimum rating</Label>
+            <FieldSelect id="cg-rating" name="minRating" defaultValue={params.minRating ?? ""} options={[{ value: "", label: "Any rating" }, { value: "4.5", label: "4.5★ & up" }, { value: "4.8", label: "4.8★ & up" }, { value: "4.9", label: "4.9★ & up" }]} />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="cg-maxprice">Max hourly rate (৳)</Label>
+            <Input id="cg-maxprice" name="maxPrice" type="number" min={0} defaultValue={params.maxPrice ?? ""} placeholder="e.g. 300" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="cg-sort">Sort by</Label>
+            <FieldSelect id="cg-sort" name="sort" defaultValue={params.sort ?? "rating"} options={[{ value: "rating", label: "Highest rated" }, { value: "priceLow", label: "Price: low to high" }, { value: "priceHigh", label: "Price: high to low" }, { value: "experience", label: "Most experienced" }]} />
+          </div>
         </div>
       </form>
 
