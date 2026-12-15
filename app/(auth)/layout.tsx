@@ -32,13 +32,13 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           fill
           priority
           sizes="50vw"
-          className="object-cover opacity-45 mix-blend-luminosity"
+          className="object-cover opacity-30 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-sidebar via-sidebar/70 to-sidebar/30" />
+        <div className="gn-aurora" aria-hidden="true" />
+        <div className="gn-grid" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-sidebar via-sidebar/60 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-12 text-sidebar-foreground">
-          <p className="text-xs font-medium tracking-[0.18em] text-sidebar-foreground/60 uppercase">
-            Verified home care · Bangladesh
-          </p>
+          <span aria-hidden="true" />
           <div>
             <p className="max-w-md text-3xl leading-tight font-semibold tracking-tight text-white xl:text-4xl">
               Care you can trust, booked in minutes.

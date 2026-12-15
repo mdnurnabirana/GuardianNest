@@ -2,13 +2,11 @@ import { Banknote, CalendarCheck, Wallet } from "lucide-react";
 import { RevenueAreaChart } from "@/components/dashboard/admin/overview-charts";
 import { getCaregiverBookings, getCaregiverEarnings } from "@/lib/caregiver/data";
 import { requireCaregiverPage } from "@/lib/caregiver/page-guard";
-import { formatDate, formatPrice } from "@/lib/utils";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { formatPrice } from "@/lib/utils";
+import { EarningsTable } from "@/components/dashboard/caregiver/earnings-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
-import { StatusPill } from "@/components/ui/status-pill";
-import type { CaregiverBooking } from "@/lib/caregiver/data";
 
 export default async function CaregiverEarningsPage() {
   const session = await requireCaregiverPage("/dashboard/caregiver/earnings");
@@ -16,43 +14,6 @@ export default async function CaregiverEarningsPage() {
     getCaregiverEarnings(session.user.id),
     getCaregiverBookings(session.user.id),
   ]);
-
-  const columns: DataTableColumn<CaregiverBooking>[] = [
-    {
-      key: "service",
-      header: "Booking",
-      cell: (b) => (
-        <div>
-          <p className="font-medium text-ink">{b.serviceName}</p>
-          <p className="text-xs text-ink-muted">#{b._id.slice(-8).toUpperCase()}</p>
-        </div>
-      ),
-    },
-    {
-      key: "customer",
-      header: "Customer",
-      cell: (b) => b.userId?.name ?? "Unknown",
-    },
-    {
-      key: "amount",
-      header: "Amount",
-      className: "font-semibold tabular-nums",
-      cell: (b) => formatPrice(b.totalCost),
-    },
-    { key: "status", header: "Booking", cell: (b) => <StatusPill status={b.status} /> },
-    {
-      key: "payment",
-      header: "Payment",
-      cell: (b) => (
-        <div>
-          <StatusPill status={b.paymentStatus} />
-          {b.paidAt ? (
-            <p className="mt-1 text-xs text-ink-muted">{formatDate(b.paidAt)}</p>
-          ) : null}
-        </div>
-      ),
-    },
-  ];
 
   return (
     <div className="space-y-6">
@@ -62,9 +23,9 @@ export default async function CaregiverEarningsPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Earned this month" value={formatPrice(earnings.thisMonth)} icon={Banknote} />
-        <StatCard label="Total earned" value={formatPrice(earnings.totalEarned)} icon={Wallet} />
-        <StatCard label="Paid bookings" value={earnings.paidCount} icon={CalendarCheck} />
+        <StatCard label="Earned this month" value={formatPrice(earnings.thisMonth)} icon={Banknote} code="moss" />
+        <StatCard label="Total earned" value={formatPrice(earnings.totalEarned)} icon={Wallet} code="cobalt" />
+        <StatCard label="Paid bookings" value={earnings.paidCount} icon={CalendarCheck} code="saffron" />
       </div>
 
       <section aria-label="Earnings by month" className="rounded-lg border border-border bg-surface p-6">
@@ -83,12 +44,7 @@ export default async function CaregiverEarningsPage() {
               description="When GuardianNest assigns a booking to you, its earnings will be tracked here."
             />
           ) : (
-            <DataTable
-              columns={columns}
-              data={bookings}
-              getRowKey={(b) => b._id}
-              emptyTitle="No assigned bookings yet"
-            />
+            <EarningsTable bookings={bookings} />
           )}
         </div>
       </section>

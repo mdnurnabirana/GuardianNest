@@ -55,13 +55,11 @@ export default async function CustomerOverviewPage() {
       />
 
       {nextBooking ? (
-        <section aria-label="Your next booking" className="rounded-xl border border-border bg-accent-soft/60 p-6">
+        <section aria-label="Your next booking" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Your next booking
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold text-ink">
+              <h2 className="text-xl font-semibold text-ink">
+                Your next booking: 
                 {nextBooking.serviceName}
               </h2>
               <p className="mt-1 text-sm text-ink-muted">

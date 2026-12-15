@@ -281,3 +281,26 @@ export function DataGrid<T>({
     </div>
   );
 }
+
+/** Column shape used across dashboard tables; converted to TanStack defs. */
+export interface GridColumn<T> {
+  key: string;
+  header: string;
+  cell: (row: T) => ReactNode;
+  /** Enables sorting + CSV. Omit for action/presentation columns. */
+  value?: (row: T) => string | number;
+  className?: string;
+  hideable?: boolean;
+}
+
+export function toColumnDefs<T>(cols: GridColumn<T>[]): ColumnDef<T, unknown>[] {
+  return cols.map((c) => ({
+    id: c.key,
+    accessorFn: c.value ? (row: T) => c.value!(row) : undefined,
+    header: c.value ? c.header : () => <span className={c.hideable === false ? "sr-only" : undefined}>{c.header}</span>,
+    enableSorting: !!c.value,
+    enableHiding: c.hideable !== false,
+    meta: { label: c.header, csv: c.value ? (row: T) => c.value!(row) : undefined, className: c.className },
+    cell: ({ row }) => c.cell(row.original),
+  }));
+}

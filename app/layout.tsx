@@ -19,6 +19,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader"
 import Providers from "@/components/Providers"
 import type { Metadata } from "next"
 import { Fraunces, Inter } from "next/font/google"
+import { buildThemeCss, themeBootScript } from "@/lib/theme"
+import { getTheme } from "@/lib/theme-server"
 import "./globals.css"
 
 const inter = Inter({
@@ -68,9 +70,14 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = await getTheme()
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <style id="gn-theme" dangerouslySetInnerHTML={{ __html: buildThemeCss(theme) }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript(theme.mode) }} />
+      </head>
       <body
         className={`${inter.variable} ${fraunces.variable} bg-background font-sans text-ink antialiased`}>
         <Providers>

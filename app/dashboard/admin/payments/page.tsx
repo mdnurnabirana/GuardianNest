@@ -1,12 +1,11 @@
 import { Banknote, CalendarClock, Wallet } from "lucide-react";
-import { listAdminPayments, type AdminBooking } from "@/lib/admin/data";
+import { PaymentsTable } from "@/components/dashboard/admin/payments-table";
+import { listAdminPayments } from "@/lib/admin/data";
 import { requireAdminPage } from "@/lib/admin/page-guard";
-import { formatDate, formatPrice } from "@/lib/utils";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { formatPrice } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
-import { StatusPill } from "@/components/ui/status-pill";
 
 export default async function AdminPaymentsPage() {
   await requireAdminPage("/dashboard/admin/payments");
@@ -16,54 +15,6 @@ export default async function AdminPaymentsPage() {
   const unpaid = bookings.filter((b) => b.paymentStatus !== "Paid");
   const collected = paid.reduce((sum, b) => sum + b.totalCost, 0);
   const outstanding = unpaid.reduce((sum, b) => sum + b.totalCost, 0);
-
-  const columns: DataTableColumn<AdminBooking>[] = [
-    {
-      key: "reference",
-      header: "Booking",
-      cell: (b) => (
-        <div>
-          <p className="font-medium text-ink">{b.serviceName}</p>
-          <p className="text-xs text-ink-muted">#{b._id.slice(-8).toUpperCase()}</p>
-        </div>
-      ),
-    },
-    {
-      key: "customer",
-      header: "Customer",
-      cell: (b) => (
-        <div>
-          <p className="font-medium text-ink">{b.userId?.name ?? "Unknown"}</p>
-          <p className="text-xs text-ink-muted">{b.userId?.email ?? ""}</p>
-        </div>
-      ),
-    },
-    {
-      key: "amount",
-      header: "Amount",
-      className: "font-semibold tabular-nums",
-      cell: (b) => formatPrice(b.totalCost),
-    },
-    {
-      key: "payment",
-      header: "Payment",
-      cell: (b) => <StatusPill status={b.paymentStatus} />,
-    },
-    {
-      key: "paidAt",
-      header: "Paid date",
-      cell: (b) => (b.paidAt ? formatDate(b.paidAt) : "—"),
-    },
-    {
-      key: "stripe",
-      header: "Stripe session",
-      cell: (b) => (
-        <span className="block max-w-44 truncate font-mono text-xs text-ink-muted">
-          {b.stripeSessionId ?? "—"}
-        </span>
-      ),
-    },
-  ];
 
   return (
     <div className="space-y-6">
@@ -78,12 +29,14 @@ export default async function AdminPaymentsPage() {
           value={formatPrice(collected)}
           description={`${paid.length} paid booking(s)`}
           icon={Banknote}
+          code="moss"
         />
         <StatCard
           label="Outstanding"
           value={formatPrice(outstanding)}
           description={`${unpaid.length} unpaid booking(s)`}
           icon={CalendarClock}
+          code="saffron"
         />
         <StatCard
           label="Total bookings"
@@ -99,12 +52,7 @@ export default async function AdminPaymentsPage() {
           description="Payments from paid bookings will be listed here with their Stripe references."
         />
       ) : (
-        <DataTable
-          columns={columns}
-          data={bookings}
-          getRowKey={(b) => b._id}
-          emptyTitle="No payments yet"
-        />
+        <PaymentsTable bookings={bookings} />
       )}
     </div>
   );
