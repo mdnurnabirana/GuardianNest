@@ -1,180 +1,119 @@
-/**
- * About Us Page
- *
- * Information about GuardianNest platform, mission, and values.
- * Inspired by Welleden design.
- */
+import { ArrowRight, Clock, Heart, Shield, Users } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { Reveal } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 
-import { Clock, Heart, Shield, Users } from "lucide-react"
-
-export const metadata = {
-  title: "About Us - GuardianNest",
+export const metadata: Metadata = {
+  title: "About Us — GuardianNest",
   description:
-    "Learn about GuardianNest - Bangladesh's trusted caregiving service platform connecting families with professional caregivers.",
-}
+    "Learn about GuardianNest — Bangladesh's trusted caregiving platform connecting families with professional, background-checked caregivers.",
+};
+
+const VALUES = [
+  {
+    icon: Heart,
+    title: "Compassionate care",
+    description:
+      "Every family member deserves love, dignity, and professional care — at home, on their terms.",
+  },
+  {
+    icon: Shield,
+    title: "Trusted & verified",
+    description:
+      "Thorough background checks, ID verification, and care-skills assessment before anyone's first booking.",
+  },
+  {
+    icon: Clock,
+    title: "24/7 availability",
+    description:
+      "Care round the clock, and a support team that answers day or night when plans change.",
+  },
+  {
+    icon: Users,
+    title: "Family first",
+    description:
+      "We treat your loved ones like our own family — with honest updates after every visit.",
+  },
+];
 
 export default function AboutPage() {
-  const values = [
-    {
-      icon: Heart,
-      title: "Compassionate Care",
-      description:
-        "We believe every family member deserves love, dignity, and professional care.",
-    },
-    {
-      icon: Shield,
-      title: "Trusted & Verified",
-      description:
-        "All our caregivers undergo thorough background checks and training.",
-    },
-    {
-      icon: Clock,
-      title: "24/7 Availability",
-      description:
-        "Care services available round the clock to meet your family's needs.",
-    },
-    {
-      icon: Users,
-      title: "Family First",
-      description:
-        "We treat your loved ones like our own family with utmost care and respect.",
-    },
-  ]
-
   return (
-    <div className="container mx-auto px-4 py-12">
-      {/* Hero Section */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-          About GuardianNest
-        </h1>
-        <p className="text-lg opacity-80 max-w-3xl mx-auto">
-          Professional and Compassionate Senior Assistance
-        </p>
-      </div>
+    <>
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+        <PageHeader
+          eyebrow="About GuardianNest"
+          title="Professional, compassionate care — close to home"
+          description="GuardianNest connects families across Bangladesh with verified caregivers for babies, elderly parents, and sick loved ones, so no family has to navigate care alone."
+        />
 
-      {/* Mission Section */}
-      <section className="mb-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold font-serif mb-6 text-center">
-            Our Mission
-          </h2>
-          <p className="text-lg opacity-80 leading-relaxed text-center">
-            At GuardianNest, our mission is to provide families across Bangladesh
-            with access to professional, compassionate, and reliable caregiving
-            services. We understand that finding the right care for your loved
-            ones is crucial, which is why we connect you with verified,
-            experienced caregivers who share our commitment to excellence.
-          </p>
-        </div>
-      </section>
+        <Reveal className="mt-12">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center font-serif text-3xl font-semibold text-ink">
+              Our mission
+            </h2>
+            <p className="mt-4 text-center text-lg leading-relaxed text-ink-muted">
+              Finding the right person to care for your loved one should not
+              depend on chance or connections. We built GuardianNest so any
+              family — in Dhaka or Sylhet, Chattogram or Barisal — can book a
+              background-checked caregiver in minutes, pay securely, and get a
+              clear written summary after every visit.
+            </p>
+          </div>
+        </Reveal>
 
-      {/* Values Section - Burgundy Icons */}
-      <section className="mb-20 bg-[#FFF0F3] dark:bg-gray-800 py-16 -mx-4 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold font-serif mb-12 text-center">
-            Our Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <div
-                key={index}
-                className="card bg-white dark:bg-gray-700 shadow-lg hover:shadow-xl transition-shadow"
-              >
-                <div className="card-body items-center text-center">
-                  <value.icon className="w-12 h-12 text-[#C92C5C] mb-4" />
-                  <h3 className="card-title text-lg">{value.title}</h3>
-                  <p className="text-sm opacity-70">{value.description}</p>
-                </div>
-              </div>
+        <section aria-label="Our values" className="mt-16">
+          <Reveal className="text-center">
+            <h2 className="font-serif text-3xl font-semibold text-ink">Our values</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((value, i) => (
+              <Reveal key={value.title} delay={i * 0.08} className="h-full">
+                <SpotlightCard className="h-full p-6 text-center">
+                  <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent-soft text-primary">
+                    <value.icon className="size-6" strokeWidth={1.75} />
+                  </span>
+                  <h3 className="mt-4 font-serif text-lg font-semibold text-ink">
+                    {value.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    {value.description}
+                  </p>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* How It Works */}
-      <section className="mb-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold font-serif mb-12 text-center">
-            How It Works
-          </h2>
-          <div className="space-y-8">
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C92C5C] text-white flex items-center justify-center font-bold">
-                1
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Browse Services</h3>
-                <p className="opacity-70">
-                  Explore our range of professional caregiving services
-                  including baby care, elderly care, and sick people care.
-                </p>
-              </div>
-            </div>
+      <HowItWorks />
 
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C92C5C] text-white flex items-center justify-center font-bold">
-                2
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Book Online</h3>
-                <p className="opacity-70">
-                  Select your preferred service, choose duration (hourly or
-                  daily), and provide location details through our easy booking
-                  form.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C92C5C] text-white flex items-center justify-center font-bold">
-                3
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Get Matched</h3>
-                <p className="opacity-70">
-                  We match you with a verified caregiver based on your needs and
-                  location.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C92C5C] text-white flex items-center justify-center font-bold">
-                4
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Receive Care</h3>
-                <p className="opacity-70">
-                  Our professional caregiver arrives at your location to provide
-                  compassionate, high-quality care.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section - Burgundy */}
-      <section className="text-center">
-        <div className="card bg-[#C92C5C] text-white shadow-xl">
-          <div className="card-body items-center">
-            <h2 className="card-title text-3xl font-serif mb-4">
-              Ready to Get Started?
+      <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="rounded-xl bg-ink px-6 py-12 text-center md:px-12">
+            <h2 className="font-serif text-3xl font-semibold text-white">
+              Ready to meet your caregiver?
             </h2>
-            <p className="mb-6 max-w-xl">
-              Join hundreds of families who trust GuardianNest for their caregiving
-              needs. Book your first service today!
+            <p className="mx-auto mt-3 max-w-xl text-secondary-200">
+              Join hundreds of families who trust GuardianNest for care at
+              home. Your first booking takes about two minutes.
             </p>
-            <a
-              href="/services"
-              className="btn bg-white text-[#C92C5C] hover:bg-gray-100 border-0"
+            <Button
+              asChild
+              size="lg"
+              className="mt-7 min-h-12 bg-primary px-7 text-base text-primary-foreground hover:bg-primary-hover"
             >
-              Explore Services
-            </a>
+              <Link href="/services">
+                Explore services
+                <ArrowRight />
+              </Link>
+            </Button>
           </div>
-        </div>
-      </section>
-    </div>
-  )
+        </Reveal>
+      </div>
+    </>
+  );
 }

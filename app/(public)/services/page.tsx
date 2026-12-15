@@ -1,51 +1,68 @@
-/**
- * Services Listing Page
- *
- * Displays all available caregiving services in a grid.
- * Shows service cards with filtering and search capabilities.
- */
+import { Headset } from "lucide-react";
+import type { Metadata } from "next";
+import { ServiceCard } from "@/components/home/service-card";
+import { Reveal } from "@/components/motion/reveal";
+import servicesData from "@/data/services.json";
+import type { ServiceItem } from "@/lib/types";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
 
-import ServiceCard from "@/components/ServiceCard"
-import servicesData from "@/data/services.json"
-
-export const metadata = {
-  title: "Our Services - GuardianNest",
+export const metadata: Metadata = {
+  title: "Our Services — GuardianNest",
   description:
-    "Browse our professional caregiving services including baby care, elderly care, and sick people care across Bangladesh.",
-}
+    "Browse professional caregiving services including baby care, elderly care, and sick people care across Bangladesh. Hourly and daily rates, secure booking.",
+};
 
 export default function ServicesPage() {
-  const activeServices = servicesData.filter((service) => service.isActive)
+  const activeServices = servicesData.filter(
+    (service) => service.isActive,
+  ) as ServiceItem[];
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          Our Caregiving Services
-        </h1>
-        <p className="text-lg opacity-70 max-w-3xl mx-auto">
-          Professional and compassionate care services tailored to meet your
-          family&apos;s needs. Choose from our range of specialized caregiving
-          options.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <PageHeader
+        eyebrow="Our services"
+        title="Caregiving services for every need"
+        description="Choose hourly help for a busy afternoon or daily care for weeks at a time. Every service includes background-checked, ID-verified caregivers and a written visit summary."
+      />
 
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-        {activeServices.map((service) => (
-          <ServiceCard key={service.service_id} service={service} />
-        ))}
-      </div>
-
-      {/* No Services Message */}
-      {activeServices.length === 0 && (
-        <div className="text-center py-20">
-          <p className="text-lg opacity-70">
-            No services available at the moment.
-          </p>
+      {activeServices.length > 0 ? (
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {activeServices.map((service, i) => (
+            <Reveal key={service.service_id} delay={i * 0.1} className="h-full">
+              <ServiceCard service={service} />
+            </Reveal>
+          ))}
         </div>
+      ) : (
+        <EmptyState
+          className="mt-12"
+          icon={Headset}
+          title="No services available right now"
+          description="Please check back soon, or call us and we will help you find care."
+        />
       )}
+
+      <Reveal className="mt-12">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-xl bg-accent-soft px-6 py-6 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-serif text-xl font-semibold text-ink">
+              Not sure which service fits?
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              Tell us about your family member and we will recommend the right
+              level of care — no obligation.
+            </p>
+          </div>
+          <a
+            href="tel:+8801234567890"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+          >
+            <Headset className="size-4" />
+            Talk to support
+          </a>
+        </div>
+      </Reveal>
     </div>
-  )
+  );
 }

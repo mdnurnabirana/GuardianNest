@@ -13,8 +13,8 @@
 
 import { Cursor } from "@/components/motion/cursor"
 import { ScrollProgress } from "@/components/motion/scroll-progress"
-import Footer from "@/components/Footer"
-import Navbar from "@/components/Navbar"
+import { SiteFooter } from "@/components/layout/SiteFooter"
+import { SiteHeader } from "@/components/layout/SiteHeader"
 import Providers from "@/components/Providers"
 import type { Metadata } from "next"
 import { Fraunces, Inter } from "next/font/google"
@@ -64,14 +64,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Toast Notifications */}
           <Toaster position="top-center" />
 
-          {/* Navigation Bar */}
-          <Navbar />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+          >
+            Skip to main content
+          </a>
+
+          {/* Site header */}
+          <SiteHeader />
 
           {/* Main Content */}
-          <main className="min-h-screen">{children}</main>
+          <main id="main-content" className="min-h-screen">{children}</main>
 
-          {/* Footer */}
-          <Footer />
+          {/* Site footer */}
+          <SiteFooter />
         </Providers>
       </body>
     </html>
