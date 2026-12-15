@@ -56,6 +56,7 @@ export function Testimonials() {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
+            <div className="md:px-12">
             <Carousel
               setApi={setApi}
               opts={{ loop: true, align: "start" }}
@@ -104,9 +105,10 @@ export function Testimonials() {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="hidden md:flex" />
-              <CarouselNext className="hidden md:flex" />
+              <CarouselPrevious className="hidden lg:flex" />
+              <CarouselNext className="hidden lg:flex" />
             </Carousel>
+            </div>
 
             <div className="mt-6 flex justify-center gap-2">
               {reviewsData.map((review, i) => (

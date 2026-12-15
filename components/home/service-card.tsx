@@ -31,7 +31,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-serif text-xl font-semibold text-ink">{service.name}</h3>
+        <h2 className="font-serif text-xl font-semibold text-ink">{service.name}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {service.shortDescription}
         </p>

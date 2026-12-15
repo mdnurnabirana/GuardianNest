@@ -19,7 +19,7 @@ export async function SiteHeader() {
   return (
     <HeaderFrame>
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Logo />
+        <Logo compactOnMobile />
 
         <NavLinks />
 

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusPill } from "@/components/ui/status-pill";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -85,15 +85,24 @@ export function BookingsList({
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <Tabs value={tab} onValueChange={setTab} className="w-full min-w-0 xl:w-auto">
-          <TabsList className="flex h-auto w-full flex-nowrap justify-start overflow-x-auto xl:flex-wrap">
+        <div className="flex w-full min-w-0 flex-wrap gap-1 xl:w-auto" role="group" aria-label="Filter by status">
             {TABS.map((t) => (
-              <TabsTrigger key={t.value} value={t.value} className="min-h-10">
+              <button
+                key={t.value}
+                type="button"
+                aria-pressed={tab === t.value}
+                onClick={() => setTab(t.value)}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors",
+                  tab === t.value
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-ink-muted hover:bg-accent-soft hover:text-ink",
+                )}
+              >
                 {t.label} ({countFor(t.value)})
-              </TabsTrigger>
+              </button>
             ))}
-          </TabsList>
-        </Tabs>
+        </div>
 
         <div className="flex gap-1" role="group" aria-label="Booking view">
           <Button

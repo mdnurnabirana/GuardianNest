@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { StatusPill } from "@/components/ui/status-pill";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 import { formatDate, formatPrice } from "@/lib/utils";
 
 const STATUS_TABS = ["all", "Pending", "Confirmed", "Completed", "Cancelled", "Disputed", "paid", "unpaid"] as const;
@@ -216,15 +216,24 @@ export function BookingsTable({
         </div>
       </div>
 
-      <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="flex h-auto w-full flex-wrap justify-start">
-          {STATUS_TABS.map((value) => (
-            <TabsTrigger key={value} value={value} className="min-h-10">
-              {value === "all" ? "All" : value} ({countFor(value)})
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by status">
+        {STATUS_TABS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={tab === value}
+            onClick={() => setTab(value)}
+            className={cn(
+              "inline-flex min-h-10 items-center rounded-md px-3 text-sm font-medium transition-colors",
+              tab === value
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-ink-muted hover:bg-accent-soft hover:text-ink",
+            )}
+          >
+            {value === "all" ? "All" : value} ({countFor(value)})
+          </button>
+        ))}
+      </div>
 
       <DataTable
         columns={columns}

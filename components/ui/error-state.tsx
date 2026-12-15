@@ -26,7 +26,7 @@ export function ErrorState({
       <span className="flex size-12 items-center justify-center rounded-full bg-danger-soft text-danger">
         <CircleAlert className="size-6" strokeWidth={1.75} />
       </span>
-      <h3 className="mt-4 font-serif text-lg font-semibold text-ink">{title}</h3>
+      <h2 className="mt-4 font-serif text-lg font-semibold text-ink">{title}</h2>
       <p className="mt-1 max-w-sm text-sm text-ink-muted">{description}</p>
       {onRetry ? (
         <Button type="button" variant="outline" className="mt-5" onClick={onRetry}>

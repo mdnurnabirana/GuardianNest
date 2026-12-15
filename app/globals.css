@@ -13,8 +13,10 @@
   --surface: #ffffff;
   --ink: #0c2436;
   --ink-muted: #5a6b78;
-  --primary: #0e7c7b;
-  --primary-hover: #0b6665;
+  /* Slightly darker than the #0E7C7B fill scale so primary TEXT on
+     surface/accent-soft passes WCAG AA (axe-verified Step 14). */
+  --primary: #0a6b6a;
+  --primary-hover: #095e5d;
   --primary-foreground: #ffffff;
   --accent-soft: #e3f2f0;
   --warm: #f3e9dc;

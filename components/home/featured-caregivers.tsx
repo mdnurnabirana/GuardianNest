@@ -37,7 +37,7 @@ export function CaregiverCard({
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-1.5">
-          <h3 className="font-serif text-lg font-semibold text-ink">{caregiver.name}</h3>
+          <h2 className="font-serif text-lg font-semibold text-ink">{caregiver.name}</h2>
           <BadgeCheck className="size-4 shrink-0 text-primary" aria-label="Verified" />
         </div>
         <p className="text-sm font-medium text-primary">{caregiver.role}</p>

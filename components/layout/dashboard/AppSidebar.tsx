@@ -32,7 +32,7 @@ export function AppSidebar({
   const active = activeNavItem(role, pathname ?? "");
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" role="complementary" aria-label="Dashboard sidebar">
       <SidebarHeader className="border-b border-sidebar-border">
         <SidebarMenu>
           <SidebarMenuItem>
