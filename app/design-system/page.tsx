@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Bell as AnimatedBell } from "@/components/animate-ui/icons/bell";
+import { UiDemo } from "./ui-demo";
 
 const coreColors = [
   { name: "background", token: "--background", hex: "#F7F9F7", usage: "bg-background" },
@@ -220,6 +221,10 @@ export default function DesignSystemPage() {
             <p className="mt-1 text-sm text-ink-muted">bg-warm — rare, for care-feel sections</p>
           </div>
         </div>
+      </Section>
+
+      <Section title="Base UI & wrappers (Step 04)">
+        <UiDemo />
       </Section>
 
       <Section title="Icons — Lucide (single system)">
