@@ -25,6 +25,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { Bell as AnimatedBell } from "@/components/animate-ui/icons/bell";
 
 const coreColors = [
   { name: "background", token: "--background", hex: "#F7F9F7", usage: "bg-background" },
@@ -232,6 +233,12 @@ export default function DesignSystemPage() {
               <span className="text-center text-[10px] leading-tight text-ink-muted">{label}</span>
             </div>
           ))}
+        </div>
+        <div className="mt-4 flex items-center gap-3 text-sm text-ink-muted">
+          <AnimatedBell className="size-6 text-primary" />
+          <span>
+            Animate UI animated bell (Step 03 proof) — hover to animate.
+          </span>
         </div>
       </Section>
 
