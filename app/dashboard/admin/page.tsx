@@ -81,6 +81,7 @@ export default async function AdminOverviewPage() {
           delta={deltaText(stats.totalBookingsDelta, "vs previous 30 days")}
           deltaTone={stats.totalBookingsDelta === null || stats.totalBookingsDelta >= 0 ? "up" : "down"}
           icon={CalendarCheck}
+          trend={stats.revenueByMonth.map((m) => m.count)}
         />
         <StatCard
           label="Revenue collected"
@@ -89,6 +90,7 @@ export default async function AdminOverviewPage() {
           deltaTone={stats.revenueDelta === null || stats.revenueDelta >= 0 ? "up" : "down"}
           icon={Banknote}
           code="moss"
+          trend={stats.revenueByMonth.map((m) => m.total)}
         />
         <StatCard
           label="Active caregivers"

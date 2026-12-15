@@ -1,5 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { CountUp } from "@/components/motion/count-up";
+import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/utils";
 
 const CODE_BG = {
@@ -19,6 +21,8 @@ interface StatCardProps {
   description?: string;
   /** Colour code for the catalog strip on the card's top edge. */
   code?: keyof typeof CODE_BG;
+  /** Recent values (oldest first) drawn as a trend line under the figure. */
+  trend?: number[];
   className?: string;
 }
 
@@ -30,6 +34,7 @@ export function StatCard({
   icon: Icon,
   description,
   code = "cobalt",
+  trend,
   className,
 }: StatCardProps) {
   return (
@@ -42,7 +47,7 @@ export function StatCard({
           </p>
           {Icon ? <Icon className="size-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" /> : null}
         </div>
-        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink tabular-nums">{value}</p>
+        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink tabular-nums">{typeof value === "number" ? <CountUp to={value} /> : value}</p>
         {delta ? (
           <p
             className={cn(
@@ -55,6 +60,7 @@ export function StatCard({
             {delta}
           </p>
         ) : null}
+        {trend ? <Sparkline values={trend} className="mt-3" /> : null}
         {description ? <p className="mt-1.5 text-xs text-ink-muted">{description}</p> : null}
       </div>
     </div>
