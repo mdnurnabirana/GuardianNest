@@ -4,8 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
-import { featuredCaregivers } from "@/lib/constants/caregivers";
+import {
+  featuredCaregivers,
+  type FeaturedCaregiver,
+} from "@/lib/constants/caregivers";
+import connectDB from "@/lib/mongodb";
 import { formatPrice } from "@/lib/utils";
+import Booking from "@/models/Booking";
+import CaregiverProfile from "@/models/CaregiverProfile";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -15,13 +21,61 @@ const CATEGORY_SERVICE: Record<string, string> = {
   sick: "sick-care",
 };
 
+const CATEGORY_ROLE: Record<string, string> = {
+  child: "Baby Care Specialist",
+  elderly: "Elderly Care Companion",
+  sick: "Sick Care Assistant",
+};
+
+/**
+ * Resolves a public caregiver by slug (placeholder data) or by user id
+ * (real CaregiverProfile records edited in the caregiver dashboard).
+ */
+async function getCaregiver(id: string): Promise<FeaturedCaregiver | null> {
+  const fromConstants = featuredCaregivers.find((c) => c.id === id);
+  if (fromConstants) return fromConstants;
+  if (!/^[0-9a-f]{24}$/i.test(id)) return null;
+
+  await connectDB();
+  const profile = await CaregiverProfile.findOne({ userId: id })
+    .populate("userId", "name profileImage")
+    .lean();
+  if (!profile) return null;
+
+  const bookings = await Booking.countDocuments({ caregiverId: id });
+  const user = profile.userId as unknown as {
+    name?: string;
+    profileImage?: string | null;
+  };
+  const services = (profile.services ?? []) as string[];
+  const category = (["child", "elderly", "sick"] as const).find((s) =>
+    services.includes(s),
+  ) ?? "elderly";
+
+  return {
+    id,
+    name: user?.name ?? "GuardianNest Caregiver",
+    role: CATEGORY_ROLE[category],
+    category,
+    rating: profile.ratingAvg ?? 0,
+    reviews: profile.reviewCount ?? 0,
+    bookings,
+    location: profile.location || "Bangladesh",
+    hourlyRate: profile.hourlyRate ?? 0,
+    experienceYears: profile.experienceYears ?? 0,
+    languages: profile.languages ?? [],
+    image: user?.profileImage || featuredCaregivers[0].image,
+    bio: profile.bio || "GuardianNest verified caregiver.",
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const caregiver = featuredCaregivers.find((c) => c.id === id);
+  const caregiver = await getCaregiver(id);
   if (!caregiver) return { title: "Caregiver Not Found — GuardianNest" };
   return {
     title: `${caregiver.name} — ${caregiver.role} | GuardianNest`,
@@ -35,7 +89,7 @@ export default async function CaregiverProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const caregiver = featuredCaregivers.find((c) => c.id === id);
+  const caregiver = await getCaregiver(id);
   if (!caregiver) notFound();
 
   const serviceId = CATEGORY_SERVICE[caregiver.category];

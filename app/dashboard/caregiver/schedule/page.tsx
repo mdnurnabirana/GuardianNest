@@ -1,0 +1,57 @@
+import { CalendarDays } from "lucide-react";
+import { CaregiverBookingCard } from "@/components/dashboard/caregiver/booking-card";
+import { ScheduleActions } from "@/components/dashboard/caregiver/schedule-actions";
+import { getCaregiverBookings } from "@/lib/caregiver/data";
+import { requireCaregiverPage } from "@/lib/caregiver/page-guard";
+import { formatDate } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
+
+export default async function CaregiverSchedulePage() {
+  const session = await requireCaregiverPage("/dashboard/caregiver/schedule");
+  const bookings = await getCaregiverBookings(session.user.id);
+  const confirmed = bookings.filter((b) => b.status === "Confirmed");
+
+  const byDay = new Map<string, typeof confirmed>();
+  for (const booking of confirmed) {
+    const day = booking.createdAt.slice(0, 10);
+    const list = byDay.get(day) ?? [];
+    list.push(booking);
+    byDay.set(day, list);
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Caregiver workspace"
+        title="Schedule"
+        description="Confirmed bookings assigned to you, grouped by booking date. Mark a booking completed when the visit is finished."
+      />
+
+      {confirmed.length === 0 ? (
+        <EmptyState
+          icon={CalendarDays}
+          title="No confirmed bookings"
+          description="Accepted requests will appear here. Check Booking Requests for anything waiting on you."
+        />
+      ) : (
+        <div className="space-y-8">
+          {[...byDay.entries()].map(([day, dayBookings]) => (
+            <section key={day} aria-label={`Bookings for ${formatDate(day)}`}>
+              <h2 className="font-serif text-lg font-semibold text-ink">
+                {formatDate(day)}
+              </h2>
+              <div className="mt-3 grid gap-4 xl:grid-cols-2">
+                {dayBookings.map((booking) => (
+                  <CaregiverBookingCard key={booking._id} booking={booking}>
+                    <ScheduleActions bookingId={booking._id} />
+                  </CaregiverBookingCard>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

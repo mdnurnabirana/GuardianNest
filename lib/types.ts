@@ -44,6 +44,7 @@ export interface BookingItem {
   paymentIntentId?: string | null;
   stripeSessionId?: string | null;
   paidAt?: string | null;
+  cancelReason?: string | null;
   createdAt: string;
   updatedAt?: string;
 }

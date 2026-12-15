@@ -10,6 +10,8 @@ export interface ICaregiverProfile {
   languages: string[];
   verified: boolean;
   isActive: boolean;
+  payoutMethod?: string;
+  payoutDetails?: string;
   ratingAvg: number;
   reviewCount: number;
   createdAt?: Date;
@@ -35,6 +37,8 @@ const CaregiverProfileSchema = new mongoose.Schema<ICaregiverProfile>(
     languages: { type: [String], default: [] },
     verified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    payoutMethod: { type: String, default: "" },
+    payoutDetails: { type: String, default: "" },
     ratingAvg: { type: Number, default: 0, min: 0, max: 5 },
     reviewCount: { type: Number, default: 0, min: 0 },
   },

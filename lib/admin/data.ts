@@ -67,6 +67,27 @@ function toPlain<T>(value: unknown): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
+export function bucketPaidByMonth(
+  paidBookings: Array<{ totalCost: number; paidAt?: Date | null; createdAt?: Date }>,
+  months = 6,
+) {
+  const now = new Date();
+  const paidDate = (b: { paidAt?: Date | null; createdAt?: Date }) =>
+    new Date(b.paidAt ?? b.createdAt ?? now);
+  return Array.from({ length: months }).map((_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - (months - 1 - i), 1);
+    const monthBookings = paidBookings.filter((b) => {
+      const pd = paidDate(b);
+      return pd.getFullYear() === d.getFullYear() && pd.getMonth() === d.getMonth();
+    });
+    return {
+      label: d.toLocaleDateString("en-US", { month: "short", year: "2-digit" }),
+      total: monthBookings.reduce((sum, b) => sum + b.totalCost, 0),
+      count: monthBookings.length,
+    };
+  });
+}
+
 function deltaPercent(current: number, previous: number): number | null {
   if (previous === 0) return current === 0 ? 0 : null;
   return Math.round(((current - previous) / previous) * 100);
@@ -125,18 +146,7 @@ export async function getAdminStats(): Promise<AdminStats> {
     .filter((b) => paidDate(b) >= start60 && paidDate(b) < start30)
     .reduce((sum, b) => sum + b.totalCost, 0);
 
-  const revenueByMonth = Array.from({ length: 6 }).map((_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() - (5 - i), 1);
-    const monthBookings = paidBookings.filter((b) => {
-      const pd = paidDate(b);
-      return pd.getFullYear() === d.getFullYear() && pd.getMonth() === d.getMonth();
-    });
-    return {
-      label: d.toLocaleDateString("en-US", { month: "short", year: "2-digit" }),
-      total: monthBookings.reduce((sum, b) => sum + b.totalCost, 0),
-      count: monthBookings.length,
-    };
-  });
+  const revenueByMonth = bucketPaidByMonth(paidBookings, 6);
 
   return toPlain<AdminStats>({
     totalBookings,
