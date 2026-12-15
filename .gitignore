@@ -61,3 +61,6 @@ CREDENTIALS.txt
 # ignore all markdown files except README.md
 *.md
 !README.md
+
+# local session plans (never commit)
+/plan/
