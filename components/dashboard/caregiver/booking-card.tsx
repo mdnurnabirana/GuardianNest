@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaregiverBooking } from "@/lib/caregiver/data";
-import { formatDate, formatPrice } from "@/lib/utils";
+import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
 import { StatusPill } from "@/components/ui/status-pill";
 
 export function CaregiverBookingCard({
@@ -36,8 +36,7 @@ export function CaregiverBookingCard({
           {booking.userId?.contact ? ` · ${booking.userId.contact}` : ""}
         </p>
         <p className="tabular-nums">
-          <span className="font-medium text-ink">Duration:</span> {booking.duration.value}{" "}
-          {booking.duration.unit}
+          <span className="font-medium text-ink">Duration:</span> {formatDuration(booking.duration)}
           {booking.scheduledDate
             ? ` · ${formatDate(booking.scheduledDate)}`
             : ""}

@@ -84,6 +84,8 @@ export default async function CaregiverOverviewPage() {
           value={formatPrice(earnings.thisMonth)}
           description="From paid bookings"
           icon={Banknote}
+          trend={earnings.byMonth.map((m) => m.total)}
+          code="moss"
         />
         <StatCard
           label="Completed bookings"

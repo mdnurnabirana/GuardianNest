@@ -23,9 +23,9 @@ export default async function CaregiverEarningsPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Earned this month" value={formatPrice(earnings.thisMonth)} icon={Banknote} code="moss" />
+        <StatCard label="Earned this month" value={formatPrice(earnings.thisMonth)} icon={Banknote} code="moss" trend={earnings.byMonth.map((m) => m.total)} />
         <StatCard label="Total earned" value={formatPrice(earnings.totalEarned)} icon={Wallet} code="cobalt" />
-        <StatCard label="Paid bookings" value={earnings.paidCount} icon={CalendarCheck} code="saffron" />
+        <StatCard label="Paid bookings" value={earnings.paidCount} icon={CalendarCheck} code="saffron" trend={earnings.byMonth.map((m) => m.count)} />
       </div>
 
       <section aria-label="Earnings by month" className="rounded-lg border border-border bg-surface p-6">
