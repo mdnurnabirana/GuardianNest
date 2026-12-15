@@ -38,9 +38,14 @@ yarn-error.log*
 # local planning notes (never committed; the working plan lives outside this repo)
 /plan/
 
-# 21st skill installs (local harness copies with machine paths;
-# reinstall with: npx @21st-dev/cli skills install)
+# Local agent / tooling config — machine-specific, never committed
+# (21st skill installs: reinstall with npx @21st-dev/cli skills install)
+/opencode.json
 /.21st/
+/.claude/
+/.cursor/
+/.codex/
+/.playwright-mcp/
 
 # vercel
 .vercel
