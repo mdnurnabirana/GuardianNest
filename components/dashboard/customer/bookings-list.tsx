@@ -60,7 +60,7 @@ export function BookingsList({
         key: "caregiver",
         header: "Caregiver",
         value: (b) => b.caregiverId?.name ?? "",
-        cell: (b) => b.caregiverId?.name ?? <span className="text-ink-muted">Assigning…</span>,
+        cell: (b) => <span className="block max-w-[22ch] truncate">{b.caregiverId?.name ?? <span className="text-ink-muted">Assigning…</span>}</span>,
       },
       {
         key: "when",
@@ -79,6 +79,7 @@ export function BookingsList({
         key: "actions",
         header: "Actions",
         hideable: false,
+        className: "w-12",
         cell: (b) => (
           <BookingActions
             bookingId={b._id}
@@ -87,7 +88,7 @@ export function BookingsList({
             status={b.status}
             paymentStatus={b.paymentStatus}
             reviewed={reviewedIds.includes(b._id)}
-            compact
+            menu
           />
         ),
       },

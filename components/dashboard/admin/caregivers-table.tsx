@@ -55,6 +55,7 @@ const columns: GridColumn<AdminCaregiverRow>[] = [
     key: "actions",
     header: "Actions",
     hideable: false,
+    className: "w-12",
     cell: (c) => (
       <CaregiverActions
         profileId={c._id}

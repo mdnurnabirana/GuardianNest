@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, CreditCard, Star, X } from "lucide-react";
+import { CalendarClock, CreditCard, EllipsisVertical, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -14,6 +14,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,6 +32,8 @@ interface BookingActionsProps {
   paymentStatus: string;
   reviewed?: boolean;
   compact?: boolean;
+  /** Collapse the actions into one row menu (for table cells). */
+  menu?: boolean;
 }
 
 export function BookingActions({
@@ -36,6 +44,7 @@ export function BookingActions({
   paymentStatus,
   reviewed = false,
   compact = false,
+  menu = false,
 }: BookingActionsProps) {
   const router = useRouter();
   const [cancelOpen, setCancelOpen] = useState(false);
@@ -119,6 +128,41 @@ export function BookingActions({
 
   return (
     <>
+      {menu ? (
+        canPay || canReview || canCancel ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button type="button" variant="ghost" size="icon" className="min-h-10 min-w-10" aria-label={`Actions for ${serviceName}`}>
+                <EllipsisVertical />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {canPay ? (
+                <DropdownMenuItem disabled={paying} onClick={payNow}>
+                  <CreditCard /> {paying ? "Redirecting…" : "Pay now"}
+                </DropdownMenuItem>
+              ) : null}
+              {canReview ? (
+                <DropdownMenuItem onClick={() => setReviewOpen(true)}>
+                  <Star /> Leave a review
+                </DropdownMenuItem>
+              ) : null}
+              {canReschedule ? (
+                <DropdownMenuItem onClick={() => setRescheduleOpen(true)}>
+                  <CalendarClock /> Reschedule
+                </DropdownMenuItem>
+              ) : null}
+              {canCancel ? (
+                <DropdownMenuItem variant="destructive" onClick={() => setCancelOpen(true)}>
+                  <X /> Cancel booking
+                </DropdownMenuItem>
+              ) : null}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <span className="text-ink-muted" aria-label="No actions available">—</span>
+        )
+      ) : (
       <div className="flex flex-wrap gap-2">
         {canPay ? (
           <Button
@@ -172,6 +216,7 @@ export function BookingActions({
           </Button>
         ) : null}
       </div>
+      )}
 
       <Dialog open={rescheduleOpen} onOpenChange={setRescheduleOpen}>
         <DialogContent>

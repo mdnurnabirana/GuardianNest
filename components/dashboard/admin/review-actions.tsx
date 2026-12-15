@@ -1,11 +1,17 @@
 "use client";
 
-import { EyeOff, Eye, Trash2 } from "lucide-react";
+import { EllipsisVertical, EyeOff, Eye, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface ReviewActionsProps {
   reviewId: string;
@@ -54,28 +60,22 @@ export function ReviewActions({ reviewId, isHidden }: ReviewActionsProps) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-1.5">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="min-h-10"
-          onClick={patchHidden}
-          disabled={saving}
-        >
-          {isHidden ? <Eye /> : <EyeOff />}
-          {isHidden ? "Unhide" : "Hide"}
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          size="sm"
-          className="min-h-10"
-          onClick={() => setConfirmDelete(true)}
-        >
-          <Trash2 /> Remove
-        </Button>
-      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="ghost" size="icon" className="min-h-10 min-w-10" aria-label="Review actions">
+            <EllipsisVertical />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem disabled={saving} onClick={patchHidden}>
+            {isHidden ? <Eye /> : <EyeOff />}
+            {isHidden ? "Unhide review" : "Hide review"}
+          </DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
+            <Trash2 /> Remove review
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <ConfirmDialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}

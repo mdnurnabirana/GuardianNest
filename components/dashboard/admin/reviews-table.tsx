@@ -24,7 +24,7 @@ const columns: GridColumn<AdminReviewRow>[] = [
     key: "comment",
     header: "Review",
     value: (r) => r.comment ?? "",
-    cell: (r) => <span className="block max-w-md whitespace-normal text-ink-muted">{r.comment || "—"}</span>,
+    cell: (r) => <span className="block max-w-[40ch] truncate text-ink-muted" title={r.comment ?? undefined}>{r.comment || "—"}</span>,
   },
   {
     key: "customer",
@@ -32,7 +32,7 @@ const columns: GridColumn<AdminReviewRow>[] = [
     value: (r) => r.customerId?.name ?? "",
     cell: (r) => (
       <div>
-        <p className="font-medium text-ink">{r.customerId?.name ?? "Unknown"}</p>
+        <p className="max-w-[22ch] truncate font-medium text-ink">{r.customerId?.name ?? "Unknown"}</p>
         <p className="text-xs text-ink-muted">{r.bookingId?.serviceName ?? ""}</p>
       </div>
     ),
@@ -44,7 +44,7 @@ const columns: GridColumn<AdminReviewRow>[] = [
     cell: (r) => (r.isHidden ? <Badge variant="destructive">Hidden</Badge> : <Badge variant="secondary">Visible</Badge>),
   },
   { key: "date", header: "Date", value: (r) => r.createdAt, cell: (r) => formatDate(r.createdAt) },
-  { key: "actions", header: "Actions", hideable: false, cell: (r) => <ReviewActions reviewId={r._id} isHidden={r.isHidden} /> },
+  { key: "actions", header: "Actions", hideable: false, className: "w-12", cell: (r) => <ReviewActions reviewId={r._id} isHidden={r.isHidden} /> },
 ];
 const defs = toColumnDefs(columns);
 

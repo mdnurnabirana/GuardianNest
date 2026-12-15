@@ -34,6 +34,7 @@ const columns: GridColumn<AdminUserRow>[] = [
     key: "actions",
     header: "Actions",
     hideable: false,
+    className: "w-12",
     cell: (u) => (
       <CustomerActions userId={u._id} name={u.name} email={u.email} role={u.role} isActive={u.isActive ?? true} />
     ),
