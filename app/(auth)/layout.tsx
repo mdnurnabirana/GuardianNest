@@ -2,13 +2,16 @@ import { ShieldCheck } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import Aurora from "@/components/Aurora"
+import { getTheme } from "@/lib/theme-server"
 import { Toaster } from "@/components/ui/sonner"
 import { statusBg } from "@/lib/status-code"
 
 /** Colour-code strip: the catalog-sleeve signature, decoded by the legend. */
 const CODES = ["Pending", "Confirmed", "Completed", "Cancelled", "Disputed"].map((t) => ({ c: statusBg(t), t }))
 
-export default function AuthLayout({ children }: { children: ReactNode }) {
+export default async function AuthLayout({ children }: { children: ReactNode }) {
+  const theme = await getTheme()
   return (
     <>
     <Toaster position="top-center" />
@@ -34,7 +37,15 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           sizes="50vw"
           className="object-cover opacity-30 mix-blend-luminosity"
         />
-        <div className="gn-aurora" aria-hidden="true" />
+        <div className="gn-aurora opacity-60" aria-hidden="true" />
+        <Aurora
+          className="pointer-events-none absolute inset-0"
+          colorStops={[theme.primaryDark, theme.primary]}
+          amplitude={1}
+          speed={0.6}
+          opacity={0.5}
+          height={0.7}
+        />
         <div className="gn-grid" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-sidebar via-sidebar/60 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-12 text-sidebar-foreground">
