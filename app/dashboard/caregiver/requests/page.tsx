@@ -14,7 +14,6 @@ export default async function CaregiverRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="Booking Requests"
         description="New bookings GuardianNest assigned to you. Accept to add them to your schedule, or decline with a note for our support team."
       />

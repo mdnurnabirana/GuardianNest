@@ -88,7 +88,6 @@ export default async function AdminReviewsPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Reviews"
         description="Family ratings after completed care. Hide anything inappropriate, or remove reviews that break the rules — hidden reviews stay out of public ratings."
       />

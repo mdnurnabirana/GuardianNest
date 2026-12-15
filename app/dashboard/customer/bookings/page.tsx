@@ -13,7 +13,6 @@ export default async function CustomerBookingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="My care"
         title="My Bookings"
         description="Track, pay for, cancel, and rebook your care bookings. Completed bookings can be rated — it helps the next family choose."
       />

@@ -15,13 +15,12 @@ export default async function CaregiverSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="Settings"
         description="Availability, services, payouts, notifications, and account security."
       />
 
       <section aria-label="Availability and payouts" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Availability &amp; payouts</h2>
+        <h2 className="text-xl font-semibold text-ink">Availability &amp; payouts</h2>
         <div className="mt-5">
           <CaregiverSettingsForm
             initial={{
@@ -43,7 +42,7 @@ export default async function CaregiverSettingsPage() {
       </section>
 
       <section aria-label="Account security" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Account security</h2>
+        <h2 className="text-xl font-semibold text-ink">Account security</h2>
         <div className="mt-5 max-w-md">
           <ChangePasswordForm />
         </div>

@@ -18,7 +18,6 @@ export default async function CaregiverProfileSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="My Profile"
         description="This is the public profile families see when choosing a caregiver."
         actions={

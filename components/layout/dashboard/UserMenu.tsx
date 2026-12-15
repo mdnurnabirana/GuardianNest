@@ -48,15 +48,15 @@ export function UserMenu({ user }: { user: DashboardUser }) {
       <DropdownMenuTrigger asChild>
         <SidebarMenuButton
           size="lg"
-          className="data-[state=open]:bg-accent-soft"
+          className="data-[state=open]:bg-sidebar-accent"
           aria-label="Account menu"
         >
           <UserAvatar user={user} className="size-8" />
           <span className="grid flex-1 text-left text-sm leading-tight">
-            <span className="truncate font-semibold text-ink">{user.name}</span>
-            <span className="truncate text-xs text-ink-muted">{user.roleLabel}</span>
+            <span className="truncate font-semibold text-sidebar-foreground">{user.name}</span>
+            <span className="truncate text-xs text-sidebar-foreground/60">{user.roleLabel}</span>
           </span>
-          <ChevronsUpDown className="ml-auto size-4 text-ink-muted" />
+          <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/60" />
         </SidebarMenuButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -71,7 +71,7 @@ export function UserMenu({ user }: { user: DashboardUser }) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/profile">
+          <Link href="/dashboard">
             <User /> My profile
           </Link>
         </DropdownMenuItem>

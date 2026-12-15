@@ -7,7 +7,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import Link from "next/link";
-import { RevenueChart } from "@/components/dashboard/admin/revenue-chart";
+import { RevenueAreaChart, ServiceBars, StatusDonut } from "@/components/dashboard/admin/overview-charts";
 import { getAdminStats } from "@/lib/admin/data";
 import { requireAdminPage } from "@/lib/admin/page-guard";
 import { formatDate, formatPrice } from "@/lib/utils";
@@ -20,7 +20,7 @@ import { StatusPill } from "@/components/ui/status-pill";
 import type { AdminBooking, AdminReviewRow } from "@/lib/admin/data";
 
 function deltaText(delta: number | null, noun: string) {
-  if (delta === null) return `— vs prev. 30 days`;
+  if (delta === null) return "No prior period to compare";
   return `${delta >= 0 ? "+" : ""}${delta}% ${noun}`;
 }
 
@@ -57,7 +57,6 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Overview"
         description="Bookings, revenue, and people — at a glance."
         actions={
@@ -74,45 +73,48 @@ export default async function AdminOverviewPage() {
         <StatCard
           label="Total bookings"
           value={stats.totalBookings}
-          delta={deltaText(stats.totalBookingsDelta, "vs prev. 30 days")}
+          delta={deltaText(stats.totalBookingsDelta, "vs previous 30 days")}
           deltaTone={stats.totalBookingsDelta === null || stats.totalBookingsDelta >= 0 ? "up" : "down"}
           icon={CalendarCheck}
         />
         <StatCard
           label="Revenue collected"
           value={formatPrice(stats.revenue)}
-          delta={deltaText(stats.revenueDelta, "vs prev. 30 days")}
+          delta={deltaText(stats.revenueDelta, "vs previous 30 days")}
           deltaTone={stats.revenueDelta === null || stats.revenueDelta >= 0 ? "up" : "down"}
           icon={Banknote}
+          code="moss"
         />
         <StatCard
           label="Active caregivers"
           value={stats.activeCaregivers}
           description="Profiles accepting bookings"
           icon={HeartHandshake}
+          code="plum"
         />
         <StatCard
           label="New customers (30d)"
           value={stats.newCustomers}
-          delta={deltaText(stats.newCustomersDelta, "vs prev. 30 days")}
+          delta={deltaText(stats.newCustomersDelta, "vs previous 30 days")}
           deltaTone={stats.newCustomersDelta === null || stats.newCustomersDelta >= 0 ? "up" : "down"}
           icon={UserPlus}
+          code="saffron"
         />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <section aria-label="Revenue chart" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-serif text-xl font-semibold text-ink">Revenue</h2>
+            <h2 className="text-xl font-semibold text-ink">Revenue</h2>
             <p className="text-sm text-ink-muted">Paid bookings · last 6 months</p>
           </div>
           <div className="mt-6">
-            <RevenueChart data={stats.revenueByMonth} />
+            <RevenueAreaChart data={stats.revenueByMonth} />
           </div>
         </section>
 
         <section aria-label="Needs attention" className="rounded-lg border border-border bg-surface p-6">
-          <h2 className="font-serif text-xl font-semibold text-ink">Needs attention</h2>
+          <h2 className="text-xl font-semibold text-ink">Needs attention</h2>
           <div className="mt-4 space-y-4">
             <div className="flex items-center justify-between rounded-lg bg-warning-soft/60 px-4 py-3">
               <p className="text-sm font-medium text-ink">
@@ -150,9 +152,20 @@ export default async function AdminOverviewPage() {
         </section>
       </div>
 
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section aria-label="Bookings by status" className="rounded-lg border border-border bg-surface p-6">
+          <h2 className="text-base font-semibold text-ink">Bookings by status</h2>
+          <div className="mt-4"><StatusDonut data={stats.bookingsByStatus} /></div>
+        </section>
+        <section aria-label="Bookings by service" className="rounded-lg border border-border bg-surface p-6">
+          <h2 className="text-base font-semibold text-ink">Top services</h2>
+          <div className="mt-4"><ServiceBars data={stats.bookingsByService} /></div>
+        </section>
+      </div>
+
       <section aria-label="Recent bookings" className="rounded-lg border border-border bg-surface p-6">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-xl font-semibold text-ink">Recent bookings</h2>
+          <h2 className="text-xl font-semibold text-ink">Recent bookings</h2>
           <Button asChild variant="ghost" size="sm" className="min-h-10">
             <Link href="/dashboard/admin/bookings">
               View all <ArrowRight />

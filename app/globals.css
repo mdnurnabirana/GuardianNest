@@ -4,67 +4,72 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens — GuardianNest trust navy + teal (Step 02).
-   Light is the default; `.dark` tokens are defined here and toggled in Step 07.
-   Consume via Tailwind utilities (bg-background, text-ink, bg-primary, ...)
-   or CSS vars in showcase/custom CSS. No ad-hoc hex in components. */
+/* Design tokens — GuardianNest "catalog sleeve" (see DESIGN.md).
+   Bone canvas, matte-ink shell, one-pixel hairlines, cobalt primary.
+   Status/category colours are a code set (saffron, vermilion, cobalt, moss,
+   plum) that always ships with a text label. No ad-hoc hex in components. */
 :root {
-  --background: #f7f9f7;
+  --background: #f5f3ef;
   --surface: #ffffff;
-  --ink: #0c2436;
-  --ink-muted: #5a6b78;
-  /* Slightly darker than the #0E7C7B fill scale so primary TEXT on
-     surface/accent-soft passes WCAG AA (axe-verified Step 14). */
-  --primary: #0a6b6a;
-  --primary-hover: #095e5d;
+  --ink: #131418;
+  --ink-muted: #5d616b;
+  --primary: #2f4bdb;
+  --primary-hover: #243cc0;
   --primary-foreground: #ffffff;
-  --accent-soft: #e3f2f0;
-  --warm: #f3e9dc;
-  --border: #dfe8e6;
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
-  --danger: #b91c1c;
-  --danger-soft: #fee2e2;
-  --info: #1d4ed8;
-  --info-soft: #dbeafe;
+  --accent-soft: #eaedfb;
+  --warm: #f1ece2;
+  --border: #e3dfd6;
+  --success: #2f6f3e;
+  --success-soft: #e3f1e6;
+  --warning: #9a5a06;
+  --warning-soft: #fcefd0;
+  --danger: #b8341c;
+  --danger-soft: #fbe4de;
+  --info: #2f4bdb;
+  --info-soft: #eaedfb;
 
-  /* shadcn/ui token aliases — mapped onto the GuardianNest palette above
-     (single source of truth; shadcn init's neutral defaults were replaced). */
+  /* Code hues: category/status chips, chart series. */
+  --code-saffron: #e8a317;
+  --code-vermilion: #d9442b;
+  --code-cobalt: #2f4bdb;
+  --code-moss: #3f8a52;
+  --code-plum: #8a3f9c;
+
+  /* shadcn/ui token aliases */
   --card: var(--surface);
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --secondary: var(--accent-soft);
+  --secondary: #efece5;
   --secondary-foreground: var(--ink);
-  --muted: var(--accent-soft);
+  --muted: #efece5;
   --muted-foreground: var(--ink-muted);
   --accent: var(--accent-soft);
   --accent-foreground: var(--ink);
   --destructive: var(--danger);
   --destructive-foreground: #ffffff;
-  --input: var(--border);
+  --input: #cfcabe;
   --ring: var(--primary);
-  --chart-1: #0e7c7b;
-  --chart-2: #33566e;
-  --chart-3: #4aa39e;
-  --chart-4: #b45309;
-  --chart-5: #0c2436;
-  --sidebar: var(--surface);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent-soft);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--primary);
+  --chart-1: var(--code-cobalt);
+  --chart-2: var(--code-saffron);
+  --chart-3: var(--code-moss);
+  --chart-4: var(--code-vermilion);
+  --chart-5: var(--code-plum);
+  /* Sidebar stays matte ink in both themes. */
+  --sidebar: #101114;
+  --sidebar-foreground: #e9e8e5;
+  --sidebar-primary: #8fa3ff;
+  --sidebar-primary-foreground: #101114;
+  --sidebar-accent: #1c1e23;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #26282d;
+  --sidebar-ring: #8fa3ff;
 
-  --radius: 12px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
 
   --dur-fast: 150ms;
   --dur-base: 250ms;
@@ -73,50 +78,58 @@
 }
 
 .dark {
-  --background: #0b1b29;
-  --surface: #102635;
-  --ink: #e8f1f2;
-  --ink-muted: #9db4be;
-  /* Dark-mode primary is warm amber (user choice, non-green);
-     dark navy foreground keeps text contrast on amber buttons. */
-  --primary: #f59e0b;
-  --primary-hover: #fbbf24;
-  --primary-foreground: #0b1b29;
-  --accent-soft: #143a3c;
-  --warm: #2a2118;
-  --border: #1e3a4a;
-  --success: #4ade80;
-  --success-soft: #14532d;
-  --warning: #fbbf24;
-  --warning-soft: #451a03;
-  --danger: #f87171;
-  --danger-soft: #450a0a;
-  --info: #60a5fa;
-  --info-soft: #172554;
-  --destructive-foreground: #0b1b29;
+  --background: #0d0e10;
+  --surface: #15161a;
+  --ink: #ecebe8;
+  --ink-muted: #9b9ea6;
+  --primary: #8fa3ff;
+  --primary-hover: #a9b8ff;
+  --primary-foreground: #0d0e10;
+  --accent-soft: #1d2342;
+  --warm: #1a1814;
+  --border: #272a30;
+  --success: #6fcf86;
+  --success-soft: #14301c;
+  --warning: #f0b84a;
+  --warning-soft: #33250a;
+  --danger: #ff8a73;
+  --danger-soft: #3a1710;
+  --info: #8fa3ff;
+  --info-soft: #1d2342;
+  --secondary: #1d1f24;
+  --muted: #1d1f24;
+  --input: #3a3d44;
+  --destructive-foreground: #0d0e10;
+  --code-saffron: #f2b83a;
+  --code-vermilion: #f2674d;
+  --code-cobalt: #8fa3ff;
+  --code-moss: #6fcf86;
+  --code-plum: #c07ad3;
+  --sidebar: #08090a;
+  --sidebar-border: #202227;
 }
 
 @theme {
-  --color-primary-50: #eef7f6;
-  --color-primary-100: #d7ecea;
-  --color-primary-200: #b5dcd9;
-  --color-primary-300: #84c2bf;
-  --color-primary-400: #4aa39e;
-  --color-primary-500: #0e7c7b;
-  --color-primary-600: #0b6665;
-  --color-primary-700: #095252;
-  --color-primary-800: #073f40;
-  --color-primary-900: #052e2f;
+  --color-primary-50: #f0f2fe;
+  --color-primary-100: #e1e6fc;
+  --color-primary-200: #c3cdf9;
+  --color-primary-300: #9fb0f5;
+  --color-primary-400: #6f86ee;
+  --color-primary-500: #4a63e4;
+  --color-primary-600: #2f4bdb;
+  --color-primary-700: #243cc0;
+  --color-primary-800: #1c2f98;
+  --color-primary-900: #162470;
 
-  --color-secondary-100: #dbe7ef;
-  --color-secondary-200: #b9d0df;
-  --color-secondary-300: #8fb0c4;
-  --color-secondary-400: #5f87a1;
-  --color-secondary-500: #33566e;
-  --color-secondary-600: #1d4159;
-  --color-secondary-700: #14384f;
-  --color-secondary-800: #102c3f;
-  --color-secondary-900: #0c2436;
+  --color-secondary-100: #e8e8ea;
+  --color-secondary-200: #cfd0d4;
+  --color-secondary-300: #a3a5ad;
+  --color-secondary-400: #6f727b;
+  --color-secondary-500: #4a4d55;
+  --color-secondary-600: #34363c;
+  --color-secondary-700: #25272c;
+  --color-secondary-800: #1a1b1f;
+  --color-secondary-900: #101114;
 }
 
 @theme inline {
@@ -140,6 +153,11 @@
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-code-saffron: var(--code-saffron);
+  --color-code-vermilion: var(--code-vermilion);
+  --color-code-cobalt: var(--code-cobalt);
+  --color-code-moss: var(--code-moss);
+  --color-code-plum: var(--code-plum);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -170,10 +188,10 @@
   --font-sans: var(--font-inter);
   --font-serif: var(--font-fraunces);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
 }
 
 @layer base {
@@ -209,7 +227,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--ink-muted);
+    background: var(--border);
     border-radius: 4px;
   }
 
@@ -239,108 +257,4 @@
       scroll-behavior: auto !important;
     }
   }
-}
-
-/* Legacy component classes (pre-DaisyUI-removal custom styles).
-   Replaced by shadcn/ui components in the UI rebuild steps. */
-.btn {
-  @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md transition-all duration-200;
-}
-
-.btn-primary {
-  @apply bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700 focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 shadow-md hover:shadow-lg;
-}
-
-.btn-secondary {
-  @apply bg-secondary-500 text-white hover:bg-secondary-600 active:bg-secondary-700 focus:ring-2 focus:ring-secondary-400 focus:ring-offset-2 shadow-md hover:shadow-lg;
-}
-
-.btn-ghost {
-  @apply bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 border-transparent;
-}
-
-.btn-lg {
-  @apply px-6 py-3 text-base font-semibold;
-}
-
-.btn-circle {
-  @apply rounded-full p-2 w-10 h-10 flex items-center justify-center;
-}
-
-.card {
-  @apply bg-white dark:bg-gray-800 rounded-lg overflow-hidden transition-shadow duration-200 border border-gray-200 dark:border-gray-700;
-}
-
-.card-body {
-  @apply p-6;
-}
-
-.card-title {
-  @apply text-xl font-bold mb-2 text-gray-900 dark:text-gray-100;
-}
-
-.navbar {
-  @apply w-full;
-}
-
-.navbar-start {
-  @apply flex items-center gap-2;
-}
-
-.navbar-center {
-  @apply flex-1 flex justify-center;
-}
-
-.navbar-end {
-  @apply flex items-center gap-2;
-}
-
-.menu {
-  @apply flex flex-col gap-1;
-}
-
-.menu-horizontal {
-  @apply flex-row gap-2;
-}
-
-.menu li a {
-  @apply px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-200 font-medium;
-}
-
-.menu li a.active {
-  background-color: var(--primary) !important;
-  color: white !important;
-  font-weight: 600;
-}
-
-.badge {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
-}
-
-.badge-primary {
-  @apply bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 border border-primary-300 dark:border-primary-700;
-}
-
-.badge-outline {
-  @apply bg-transparent border-2 border-primary-500 text-primary-600 dark:text-primary-400;
-}
-
-.dropdown {
-  @apply relative;
-}
-
-.dropdown-content {
-  @apply absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black/5 dark:ring-gray-700 z-50 border border-gray-200 dark:border-gray-700;
-}
-
-.dropdown-end {
-  @apply right-0;
-}
-
-.bg-base-100 {
-  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
-}
-
-.bg-base-200 {
-  @apply bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100;
 }

@@ -242,7 +242,7 @@ export async function sendBookingConfirmationEmail({
       <center>
         <a href="${
           process.env.NEXTAUTH_URL
-        }/my-bookings" class="button" style="color: #ffffff !important; text-decoration: none;">View My Bookings</a>
+        }/dashboard/customer/bookings" class="button" style="color: #ffffff !important; text-decoration: none;">View My Bookings</a>
       </center>
     </div>
     

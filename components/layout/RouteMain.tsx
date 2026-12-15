@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { isAuthRoute } from "@/lib/auth-routes";
 
 /**
  * Route-aware main landmark: public/legacy pages get a single <main>;
@@ -10,7 +11,7 @@ import type { ReactNode } from "react";
  */
 export function RouteMain({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname?.startsWith("/dashboard")) {
+  if (pathname?.startsWith("/dashboard") || isAuthRoute(pathname)) {
     return <div id="main-content">{children}</div>;
   }
   return (

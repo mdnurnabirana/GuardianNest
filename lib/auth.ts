@@ -19,9 +19,18 @@
 import connectDB from "@/lib/mongodb"
 import User from "@/models/User"
 import bcrypt from "bcryptjs"
-import NextAuth from "next-auth"
+import NextAuth, { CredentialsSignin } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import GoogleProvider from "next-auth/providers/google"
+
+import { clearRateLimit, isRateLimited } from "@/lib/rate-limit"
+
+class InactiveAccountError extends CredentialsSignin {
+  code = "inactive_account"
+}
+class TooManyAttemptsError extends CredentialsSignin {
+  code = "too_many_attempts"
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -36,26 +45,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!credentials?.email || !credentials?.password) {
           return null
         }
+        const email = String(credentials.email).trim().toLowerCase()
+        if (isRateLimited(`login:${email}`)) throw new TooManyAttemptsError()
+
         try {
           await connectDB()
 
-          const user = await User.findOne({ email: credentials.email }).select(
-            "+password"
-          )
-
-          if (!user || user.isActive === false) {
-            throw new Error("Invalid email or password")
-          }
+          const user = await User.findOne({ email }).select("+password")
+          if (!user) return null
 
           const isPasswordValid = await bcrypt.compare(
             credentials.password as string,
             user.password as string
           )
+          if (!isPasswordValid) return null
+          // Only reveal the deactivated state once the password is proven.
+          if (user.isActive === false) throw new InactiveAccountError()
 
-          if (!isPasswordValid) {
-            throw new Error("Invalid email or password")
-          }
-
+          clearRateLimit(`login:${email}`)
           return {
             id: user._id.toString(),
             email: user.email,
@@ -64,6 +71,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             image: user.profileImage || null,
           }
         } catch (error) {
+          if (error instanceof CredentialsSignin) throw error
           console.error("Auth error:", error)
           return null
         }

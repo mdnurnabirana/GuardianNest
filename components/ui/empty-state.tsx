@@ -29,7 +29,7 @@ export function EmptyState({
           <Icon className="size-6" strokeWidth={1.75} />
         </span>
       ) : null}
-      <h2 className="mt-4 font-serif text-lg font-semibold text-ink">{title}</h2>
+      <h2 className="mt-4 text-lg font-semibold text-ink">{title}</h2>
       {description ? (
         <p className="mt-1 max-w-sm text-sm text-ink-muted">{description}</p>
       ) : null}

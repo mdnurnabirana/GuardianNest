@@ -42,7 +42,6 @@ export default async function CustomerOverviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="My care"
         title={`Hello, ${firstName}`}
         description="Your upcoming care, open requests, and favourite caregivers — all in one place."
         actions={
@@ -62,7 +61,7 @@ export default async function CustomerOverviewPage() {
               <p className="text-sm font-semibold tracking-wide text-primary uppercase">
                 Your next booking
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">
+              <h2 className="mt-1 text-2xl font-semibold text-ink">
                 {nextBooking.serviceName}
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
@@ -136,7 +135,7 @@ export default async function CustomerOverviewPage() {
       <div className="grid gap-6 xl:grid-cols-2">
         <section aria-label="Open requests" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-serif text-xl font-semibold text-ink">Open requests</h2>
+            <h2 className="text-xl font-semibold text-ink">Open requests</h2>
             <Button asChild variant="ghost" size="sm" className="min-h-10">
               <Link href="/dashboard/customer/bookings">
                 All bookings <ArrowRight />
@@ -168,7 +167,7 @@ export default async function CustomerOverviewPage() {
         </section>
 
         <section aria-label="Book again" className="rounded-lg border border-border bg-surface p-6">
-          <h2 className="font-serif text-xl font-semibold text-ink">Book again</h2>
+          <h2 className="text-xl font-semibold text-ink">Book again</h2>
           {completed.length === 0 ? (
             <p className="mt-3 text-sm text-ink-muted">
               Services you have used before will appear here for one-tap
@@ -215,7 +214,7 @@ export default async function CustomerOverviewPage() {
 
       <section aria-label="Favourite caregivers">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-xl font-semibold text-ink">
+          <h2 className="text-xl font-semibold text-ink">
             Your favourite caregivers
           </h2>
           <Button asChild variant="ghost" size="sm" className="min-h-10">

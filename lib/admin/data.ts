@@ -58,6 +58,8 @@ export interface AdminStats {
   newCustomersDelta: number | null;
   pendingBookings: number;
   revenueByMonth: Array<{ label: string; total: number; count: number }>;
+  bookingsByStatus: Array<{ status: string; count: number }>;
+  bookingsByService: Array<{ service: string; count: number }>;
   recentBookings: AdminBooking[];
   lowRatingReviews: AdminReviewRow[];
   recentReviews: AdminReviewRow[];
@@ -101,8 +103,14 @@ export async function getAdminStats(): Promise<AdminStats> {
   const start30 = new Date(now.getTime() - 30 * DAY);
   const start60 = new Date(now.getTime() - 60 * DAY);
 
-  const [totalBookings, bookingsPrev, paidBookings, activeCaregivers, newCustomers, newCustomersPrev, pendingBookings, recentBookings, lowRatingReviews, recentReviews] =
+  const [statusAgg, serviceAgg, totalBookings, bookingsPrev, paidBookings, activeCaregivers, newCustomers, newCustomersPrev, pendingBookings, recentBookings, lowRatingReviews, recentReviews] =
     await Promise.all([
+      Booking.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
+      Booking.aggregate([
+        { $group: { _id: "$serviceName", count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 5 },
+      ]),
       Booking.countDocuments(),
       Booking.countDocuments({ createdAt: { $gte: start60, $lt: start30 } }),
       Booking.find({ paymentStatus: "Paid" }).select("totalCost paidAt createdAt").lean(),
@@ -158,6 +166,8 @@ export async function getAdminStats(): Promise<AdminStats> {
     newCustomersDelta: deltaPercent(newCustomers, newCustomersPrev),
     pendingBookings,
     revenueByMonth,
+    bookingsByStatus: statusAgg.map((r: { _id: string; count: number }) => ({ status: r._id, count: r.count })),
+    bookingsByService: serviceAgg.map((r: { _id: string; count: number }) => ({ service: r._id, count: r.count })),
     recentBookings,
     lowRatingReviews,
     recentReviews,

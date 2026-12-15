@@ -38,11 +38,11 @@ export function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip="GuardianNest">
               <Link href="/" aria-label="GuardianNest home">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <ShieldCheck className="size-4.5" strokeWidth={1.75} />
                 </span>
-                <span className="font-serif text-lg font-semibold text-ink group-data-[collapsible=icon]:hidden">
-                  Guardian<span className="text-primary">Nest</span>
+                <span className="text-base font-semibold tracking-tight text-sidebar-foreground group-data-[collapsible=icon]:hidden">
+                  Guardian<span className="text-sidebar-primary">Nest</span>
                 </span>
               </Link>
             </SidebarMenuButton>
@@ -52,7 +52,7 @@ export function AppSidebar({
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>{ROLE_LABELS[role]} workspace</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[11px] font-medium tracking-[0.12em] text-sidebar-foreground/55 uppercase">{ROLE_LABELS[role]} workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (

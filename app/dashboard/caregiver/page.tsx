@@ -46,7 +46,6 @@ export default async function CaregiverOverviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title={`Hello, ${firstName}`}
         description="Requests assigned to you, your schedule, and your earnings."
         actions={
@@ -104,7 +103,7 @@ export default async function CaregiverOverviewPage() {
       <section aria-label="Availability summary" className="rounded-lg border border-border bg-surface p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-ink">Availability</h2>
+            <h2 className="text-xl font-semibold text-ink">Availability</h2>
             <p className="mt-1 text-sm text-ink-muted">
               {profile
                 ? profile.isActive
@@ -125,7 +124,7 @@ export default async function CaregiverOverviewPage() {
       </section>
 
       <section aria-label="Upcoming bookings">
-        <h2 className="font-serif text-xl font-semibold text-ink">Upcoming bookings</h2>
+        <h2 className="text-xl font-semibold text-ink">Upcoming bookings</h2>
         {confirmed.length === 0 ? (
           <EmptyState
             className="mt-4"
@@ -146,7 +145,7 @@ export default async function CaregiverOverviewPage() {
 
       {pending.length > 0 ? (
         <section aria-label="Pending requests preview">
-          <h2 className="font-serif text-xl font-semibold text-ink">Waiting for your reply</h2>
+          <h2 className="text-xl font-semibold text-ink">Waiting for your reply</h2>
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             {pending.slice(0, 2).map((booking) => (
               <CaregiverBookingCard key={booking._id} booking={booking}>

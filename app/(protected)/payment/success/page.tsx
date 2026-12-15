@@ -55,7 +55,7 @@ function PaymentSuccessContent() {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="flex justify-center">
-          <span className="loading loading-spinner loading-lg"></span>
+          <span className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" role="status" aria-label="Loading"></span>
         </div>
       </div>
     )
@@ -154,7 +154,7 @@ function PaymentSuccessContent() {
               {/* Action Buttons */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                 <Link
-                  href="/my-bookings"
+                  href="/dashboard/customer/bookings"
                   className="bg-[#C92C5C] hover:bg-[#A82349] text-white font-semibold py-4 px-6 rounded-lg transition-all shadow-md hover:shadow-lg text-center"
                 >
                   View My Bookings
@@ -180,7 +180,7 @@ export default function PaymentSuccessPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <span className="loading loading-spinner loading-lg"></span>
+          <span className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" role="status" aria-label="Loading"></span>
         </div>
       }
     >

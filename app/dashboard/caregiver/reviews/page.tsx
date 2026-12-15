@@ -34,14 +34,13 @@ export default async function CaregiverReviewsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="Reviews"
         description="What families said after completed care with you. Hidden reviews are excluded from your public rating."
       />
 
       <section aria-label="Rating breakdown" className="rounded-lg border border-border bg-surface p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <p className="font-serif text-4xl font-semibold text-ink tabular-nums">
+          <p className="text-4xl font-semibold text-ink tabular-nums">
             {visible.length ? average.toFixed(1) : "—"}
           </p>
           <div>

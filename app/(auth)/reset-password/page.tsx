@@ -7,7 +7,8 @@ import { Suspense, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { PasswordRules } from "@/components/auth/password-rules";
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -41,8 +42,8 @@ function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <div className="mx-auto w-full max-w-md text-center">
-        <h1 className="font-serif text-3xl font-semibold text-ink">
+      <div className="w-full">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Reset link missing
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
@@ -56,16 +57,16 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md">
-      <div className="text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent-soft text-primary">
-          <KeyRound className="size-6" />
+    <div className="w-full">
+      <div>
+        <span className="flex size-10 items-center justify-center rounded-md bg-accent-soft text-primary">
+          <KeyRound className="size-5" />
         </span>
-        <h1 className="mt-4 font-serif text-3xl font-semibold text-ink">
+        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
           Choose a new password
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
-          At least 6 characters, with upper- and lowercase letters.
+          At least 8 characters, with upper- and lowercase letters and a number.
         </p>
       </div>
 
@@ -85,26 +86,25 @@ function ResetPasswordForm() {
       ) : (
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <Field id="reset-password" label="New password" required>
-            <Input
+            <PasswordInput
               id="reset-password"
-              type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
             />
           </Field>
+          {password ? <PasswordRules value={password} /> : null}
           <Field id="reset-confirm" label="Confirm new password" required>
-            <Input
+            <PasswordInput
               id="reset-confirm"
-              type="password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
             />
           </Field>
-          <Button type="submit" size="lg" className="min-h-12 w-full" disabled={loading}>
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
             {loading ? "Updating…" : "Set new password"}
           </Button>
         </form>

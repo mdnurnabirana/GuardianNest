@@ -33,7 +33,8 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       )
     }
-    const { nidNo, name, email, contact, password, profileImage } = parsed.data
+    const { nidNo, name, contact, password, profileImage } = parsed.data
+    const email = parsed.data.email.toLowerCase()
 
     // Connect to database
     await connectDB()
@@ -65,7 +66,7 @@ export async function POST(req: NextRequest) {
     const user = await User.create({
       nidNo,
       name,
-      email: email.toLowerCase(),
+      email,
       contact,
       password: hashedPassword,
       role: "customer", // New signups are customers (legacy accounts: "user")

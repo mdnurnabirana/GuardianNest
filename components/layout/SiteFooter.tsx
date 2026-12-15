@@ -3,6 +3,7 @@
 import { Headset, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isAuthRoute } from "@/lib/auth-routes";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -25,7 +26,7 @@ const COMPANY_LINKS = [
 const SUPPORT_LINKS = [
   { href: "/login", label: "Login" },
   { href: "/register", label: "Create account" },
-  { href: "/my-bookings", label: "My bookings" },
+  { href: "/dashboard/customer/bookings", label: "My bookings" },
 ];
 
 export function SiteFooter() {
@@ -33,7 +34,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   // Dashboard routes render their own app shell (Step 07) — no marketing footer.
-  if (pathname?.startsWith("/dashboard")) return null;
+  if (pathname?.startsWith("/dashboard") || isAuthRoute(pathname)) return null;
 
   return (
     <footer className="bg-secondary-900 text-secondary-100">

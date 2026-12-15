@@ -15,7 +15,6 @@ export default async function CustomerFavouritesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="My care"
         title="Favourite caregivers"
         description="Caregivers you have saved for quick rebooking. Tap the heart to remove one."
       />

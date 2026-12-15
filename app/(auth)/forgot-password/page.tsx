@@ -36,12 +36,12 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-md">
-      <div className="text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent-soft text-primary">
-          <Mail className="size-6" />
+    <div className="w-full">
+      <div>
+        <span className="flex size-10 items-center justify-center rounded-md bg-accent-soft text-primary">
+          <Mail className="size-5" />
         </span>
-        <h1 className="mt-4 font-serif text-3xl font-semibold text-ink">
+        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
           Forgot your password?
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
               autoComplete="email"
             />
           </Field>
-          <Button type="submit" size="lg" className="min-h-12 w-full" disabled={loading}>
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
             {loading ? "Sending…" : "Send reset link"}
           </Button>
         </form>

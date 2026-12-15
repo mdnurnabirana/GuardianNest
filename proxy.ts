@@ -14,10 +14,25 @@ export async function proxy(request: NextRequest) {
   // Use AUTH_SECRET (NextAuth v5) or fallback to NEXTAUTH_SECRET
   const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET
 
+  // NextAuth v5 names the cookie "authjs.session-token" and uses that name
+  // as the JWT salt; getToken must be given both or it cannot decode it.
+  // Mirror Auth.js: secure-cookie naming follows the configured/actual URL,
+  // not NODE_ENV.
+  const secureCookie =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https" ||
+    // NEXTAUTH_URL=https://… makes Auth.js issue the __Secure- cookie even
+    // when developing on http://localhost.
+    (process.env.AUTH_URL ?? process.env.NEXTAUTH_URL ?? "").startsWith("https:")
+  const cookieName = secureCookie
+    ? "__Secure-authjs.session-token"
+    : "authjs.session-token"
   const token = await getToken({
     req: request,
-    secret: secret,
-    secureCookie: process.env.NODE_ENV === "production",
+    secret,
+    secureCookie,
+    cookieName,
+    salt: cookieName,
   })
 
   const { pathname } = request.nextUrl

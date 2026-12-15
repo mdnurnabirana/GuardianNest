@@ -10,7 +10,6 @@ export default async function AdminSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Settings"
         description="Platform defaults families and support rely on. Changes apply immediately."
       />

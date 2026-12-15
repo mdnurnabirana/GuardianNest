@@ -99,7 +99,6 @@ export default async function AdminCaregiversPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Caregivers"
         description="Verify new caregiver profiles, review their details, and suspend profiles that should not receive bookings."
       />

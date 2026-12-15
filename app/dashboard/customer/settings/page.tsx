@@ -20,20 +20,19 @@ export default async function CustomerSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <PageHeader
-        eyebrow="My care"
         title="Profile & Settings"
         description="Your contact details, photo, email preferences, and password."
       />
 
       <section aria-label="Profile" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Profile</h2>
+        <h2 className="text-xl font-semibold text-ink">Profile</h2>
         <div className="mt-5">
           <ProfileForm user={profile} />
         </div>
       </section>
 
       <section aria-label="Change password" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Change password</h2>
+        <h2 className="text-xl font-semibold text-ink">Change password</h2>
         <div className="mt-5 max-w-md">
           <ChangePasswordForm />
         </div>

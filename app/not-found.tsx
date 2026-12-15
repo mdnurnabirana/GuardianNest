@@ -12,7 +12,7 @@ import { ArrowLeft, Home } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="text-center max-w-2xl">
         {/* 404 Number */}
         <h1 className="text-9xl font-bold text-primary mb-4">404</h1>
@@ -26,13 +26,13 @@ export default function NotFound() {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-4 justify-center">
-          <Link href="/" className="btn btn-primary gap-2">
+          <Link href="/" className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-hover">
             <Home />
             Go to Homepage
           </Link>
           <button
             onClick={() => window.history.back()}
-            className="btn btn-outline gap-2"
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-input bg-surface px-5 text-sm font-medium hover:bg-muted"
           >
             <ArrowLeft />
             Go Back
@@ -43,13 +43,13 @@ export default function NotFound() {
         <div className="mt-12">
           <p className="text-sm opacity-70 mb-4">Helpful links:</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/services" className="link link-primary">
+            <Link href="/services" className="text-primary underline-offset-4 hover:underline">
               Browse Services
             </Link>
-            <Link href="/about" className="link link-primary">
+            <Link href="/about" className="text-primary underline-offset-4 hover:underline">
               About Us
             </Link>
-            <Link href="/my-bookings" className="link link-primary">
+            <Link href="/dashboard" className="text-primary underline-offset-4 hover:underline">
               My Bookings
             </Link>
           </div>

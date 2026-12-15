@@ -36,7 +36,7 @@ function ReceiptContent() {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="flex justify-center">
-          <span className="loading loading-spinner loading-lg"></span>
+          <span className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" role="status" aria-label="Loading"></span>
         </div>
       </div>
     )
@@ -216,7 +216,7 @@ export default function ReceiptPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <span className="loading loading-spinner loading-lg"></span>
+          <span className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" role="status" aria-label="Loading"></span>
         </div>
       }
     >

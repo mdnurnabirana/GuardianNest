@@ -8,6 +8,7 @@
 import { apiError, requireRole } from "@/lib/auth-guard";
 import connectDB from "@/lib/mongodb";
 import { bookingUpdateSchema } from "@/lib/validations/admin";
+import { canTransition } from "@/lib/booking-transitions";
 import Booking from "@/models/Booking";
 import User from "@/models/User";
 import { NextResponse, type NextRequest } from "next/server";
@@ -36,6 +37,14 @@ export async function PUT(
       const caregiver = await User.findById(caregiverId);
       if (!caregiver || caregiver.role !== "caregiver") {
         return apiError("Caregiver not found", 400);
+      }
+    }
+
+    if (status !== undefined) {
+      const current = await Booking.findById(id).select("status");
+      if (!current) return apiError("Booking not found", 404);
+      if (!canTransition(current.status, status)) {
+        return apiError(`Cannot move a ${current.status} booking to ${status}`, 409);
       }
     }
 

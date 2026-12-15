@@ -68,7 +68,6 @@ export default async function AdminPaymentsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Payments"
         description="Card payments via Stripe. A booking shows as Paid only after Stripe verifies it on our server (webhook / verify endpoint) — never from the success page alone."
       />

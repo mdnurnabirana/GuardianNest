@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import { isAuthRoute } from "@/lib/auth-routes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -20,7 +21,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (pathname?.startsWith("/dashboard")) return null;
+  if (pathname?.startsWith("/dashboard") || isAuthRoute(pathname)) return null;
 
   return (
     <header

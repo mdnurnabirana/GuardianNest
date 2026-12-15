@@ -152,7 +152,7 @@ export function BookingsList({
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-ink">
+                  <h3 className="text-lg font-semibold text-ink">
                     {booking.serviceName}
                   </h3>
                   <p className="text-xs text-ink-muted">

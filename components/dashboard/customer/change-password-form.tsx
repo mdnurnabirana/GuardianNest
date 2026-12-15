@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { PasswordRules } from "@/components/auth/password-rules";
 import {
   changePasswordSchema,
   type ChangePasswordInput,
@@ -18,6 +20,7 @@ export function ChangePasswordForm() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(changePasswordSchema),
@@ -42,9 +45,8 @@ export function ChangePasswordForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <Field id="current-password" label="Current password" required error={errors.currentPassword?.message}>
-        <Input
+        <PasswordInput
           id="current-password"
-          type="password"
           autoComplete="current-password"
           {...register("currentPassword")}
           aria-invalid={!!errors.currentPassword}
@@ -54,27 +56,25 @@ export function ChangePasswordForm() {
         id="new-password"
         label="New password"
         required
-        hint="At least 6 characters, with upper- and lowercase letters."
         error={errors.newPassword?.message}
       >
-        <Input
+        <PasswordInput
           id="new-password"
-          type="password"
           autoComplete="new-password"
           {...register("newPassword")}
           aria-invalid={!!errors.newPassword}
         />
       </Field>
+      {watch("newPassword") ? <PasswordRules value={watch("newPassword")} /> : null}
       <Field id="confirm-password" label="Confirm new password" required error={errors.confirmPassword?.message}>
-        <Input
+        <PasswordInput
           id="confirm-password"
-          type="password"
           autoComplete="new-password"
           {...register("confirmPassword")}
           aria-invalid={!!errors.confirmPassword}
         />
       </Field>
-      <Button type="submit" size="lg" className="min-h-12" disabled={isSubmitting}>
+      <Button type="submit" size="lg" disabled={isSubmitting}>
         {isSubmitting ? "Updating…" : "Change password"}
       </Button>
     </form>

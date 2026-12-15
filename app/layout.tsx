@@ -76,8 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <ScrollProgress />
           <Cursor />
-          {/* Toasts: Sonner via Providers; legacy auth pages mount their own
-              react-hot-toast locally — no root-level hot-toast bundle. */}
+          {/* Toasts: Sonner mounts per surface (auth layout, dashboard shell). */}
 
           <a
             href="#main-content"

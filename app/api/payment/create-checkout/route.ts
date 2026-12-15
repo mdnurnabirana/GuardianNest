@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
       ],
       mode: "payment",
       success_url: `${process.env.NEXTAUTH_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}&booking_id=${bookingId}`,
-      cancel_url: `${process.env.NEXTAUTH_URL}/my-bookings?payment=cancelled`,
+      cancel_url: `${process.env.NEXTAUTH_URL}/dashboard/customer/bookings?payment=cancelled`,
       client_reference_id: bookingId,
       customer_email: session.user.email ?? undefined,
       metadata: {

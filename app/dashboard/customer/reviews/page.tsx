@@ -15,7 +15,6 @@ export default async function CustomerReviewsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="My care"
         title="My Reviews"
         description="Ratings you have left after completed care. Hidden reviews are not shown publicly while our team reviews them."
       />

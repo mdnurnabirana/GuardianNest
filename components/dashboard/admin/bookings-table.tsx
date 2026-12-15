@@ -1,13 +1,16 @@
 "use client";
 
-import { Eye } from "lucide-react";
+import { Eye, KanbanSquare, Table2 } from "lucide-react";
+import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import type { AdminBooking } from "@/lib/admin/data";
+import { canTransition } from "@/lib/booking-transitions";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { DataGrid } from "@/components/ui/data-grid";
+import { BookingsBoard, type BoardStatus } from "@/components/dashboard/admin/bookings-board";
 import {
   Dialog,
   DialogContent,
@@ -54,10 +57,18 @@ export function BookingsTable({
   const [pendingStatus, setPendingStatus] = useState<string | null>(null);
   const [assignId, setAssignId] = useState<string>("");
   const [saving, setSaving] = useState(false);
+  const [view, setView] = useState<"table" | "board">("table");
+  const [overrides, setOverrides] = useState<Record<string, string>>({});
+  const [pendingMove, setPendingMove] = useState<{ booking: AdminBooking; to: BoardStatus } | null>(null);
+
+  const live = useMemo(
+    () => bookings.map((b) => (overrides[b._id] ? { ...b, status: overrides[b._id] as AdminBooking["status"] } : b)),
+    [bookings, overrides],
+  );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return bookings.filter((b) => {
+    return live.filter((b) => {
       if (tab === "paid" && b.paymentStatus !== "Paid") return false;
       if (tab === "unpaid" && b.paymentStatus !== "Unpaid") return false;
       if (!["all", "paid", "unpaid"].includes(tab) && b.status !== tab) return false;
@@ -77,16 +88,40 @@ export function BookingsTable({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [bookings, tab, from, to, search]);
+  }, [live, tab, from, to, search]);
 
   const countFor = (value: string) =>
     value === "all"
-      ? bookings.length
+      ? live.length
       : value === "paid"
-        ? bookings.filter((b) => b.paymentStatus === "Paid").length
+        ? live.filter((b) => b.paymentStatus === "Paid").length
         : value === "unpaid"
-          ? bookings.filter((b) => b.paymentStatus === "Unpaid").length
-          : bookings.filter((b) => b.status === value).length;
+          ? live.filter((b) => b.paymentStatus === "Unpaid").length
+          : live.filter((b) => b.status === value).length;
+
+  const persistMove = async (booking: AdminBooking, to: BoardStatus) => {
+    const prev = booking.status;
+    setOverrides((o) => ({ ...o, [booking._id]: to }));
+    try {
+      const res = await fetch(`/api/admin/bookings/${booking._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: to }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Update failed");
+      toast.success(`${booking.serviceName} moved to ${to}`);
+      router.refresh();
+    } catch (error) {
+      setOverrides((o) => ({ ...o, [booking._id]: prev }));
+      toast.error(error instanceof Error ? error.message : "Update failed. Moved back.");
+    }
+  };
+
+  const requestMove = (booking: AdminBooking, to: BoardStatus) => {
+    if (to === "Cancelled" || to === "Disputed") setPendingMove({ booking, to });
+    else void persistMove(booking, to);
+  };
 
   const applyStatus = async () => {
     if (!selected || !pendingStatus) return;
@@ -131,11 +166,13 @@ export function BookingsTable({
     }
   };
 
-  const columns: DataTableColumn<AdminBooking>[] = [
+  const columns: ColumnDef<AdminBooking, unknown>[] = [
     {
-      key: "service",
+      id: "service",
+      accessorFn: (b) => b.serviceName,
       header: "Service",
-      cell: (b) => (
+      meta: { label: "Service", csv: (b) => b.serviceName },
+      cell: ({ row: { original: b } }) => (
         <div>
           <p className="font-medium text-ink">{b.serviceName}</p>
           <p className="text-xs text-ink-muted">#{b._id.slice(-8).toUpperCase()}</p>
@@ -143,9 +180,11 @@ export function BookingsTable({
       ),
     },
     {
-      key: "customer",
+      id: "customer",
+      accessorFn: (b) => b.userId?.name ?? "",
       header: "Customer",
-      cell: (b) => (
+      meta: { label: "Customer", csv: (b) => b.userId?.email ?? b.userId?.name },
+      cell: ({ row: { original: b } }) => (
         <div>
           <p className="font-medium text-ink">{b.userId?.name ?? "Unknown"}</p>
           <p className="text-xs text-ink-muted">{b.userId?.email ?? ""}</p>
@@ -153,36 +192,54 @@ export function BookingsTable({
       ),
     },
     {
-      key: "schedule",
-      header: "Schedule",
-      cell: (b) => (
+      id: "booked",
+      accessorFn: (b) => b.createdAt,
+      header: "Booked",
+      meta: { label: "Booked", csv: (b) => b.createdAt.slice(0, 10) },
+      cell: ({ row: { original: b } }) => (
         <span className="tabular-nums">
           {b.duration.value} {b.duration.unit} · {formatDate(b.createdAt)}
         </span>
       ),
     },
     {
-      key: "location",
+      id: "location",
+      accessorFn: (b) => b.location.city,
       header: "Location",
-      cell: (b) => `${b.location.city}, ${b.location.division}`,
+      meta: { label: "Location", csv: (b) => `${b.location.city}, ${b.location.division}` },
+      cell: ({ row: { original: b } }) => `${b.location.city}, ${b.location.division}`,
     },
-    { key: "status", header: "Status", cell: (b) => <StatusPill status={b.status} /> },
-    { key: "payment", header: "Payment", cell: (b) => <StatusPill status={b.paymentStatus} /> },
     {
-      key: "total",
+      id: "status",
+      accessorFn: (b) => b.status,
+      header: "Status",
+      meta: { label: "Status", csv: (b) => b.status },
+      cell: ({ row: { original: b } }) => <StatusPill status={b.status} />,
+    },
+    {
+      id: "payment",
+      accessorFn: (b) => b.paymentStatus,
+      header: "Payment",
+      meta: { label: "Payment", csv: (b) => b.paymentStatus },
+      cell: ({ row: { original: b } }) => <StatusPill status={b.paymentStatus} />,
+    },
+    {
+      id: "total",
+      accessorFn: (b) => b.totalCost,
       header: "Total",
-      className: "font-semibold tabular-nums",
-      cell: (b) => formatPrice(b.totalCost),
+      meta: { label: "Total", csv: (b) => b.totalCost, className: "text-right font-semibold tabular-nums" },
+      cell: ({ row: { original: b } }) => formatPrice(b.totalCost),
     },
     {
-      key: "actions",
-      header: "Actions",
-      cell: (b) => (
+      id: "actions",
+      header: () => <span className="sr-only">Actions</span>,
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row: { original: b } }) => (
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="min-h-10"
           onClick={() => {
             setSelected(b);
             setAssignId("");
@@ -197,15 +254,6 @@ export function BookingsTable({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-52 flex-1 space-y-1.5">
-          <Label htmlFor="booking-search">Search bookings</Label>
-          <Input
-            id="booking-search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Service, customer, email, reference…"
-          />
-        </div>
         <div className="space-y-1.5">
           <Label htmlFor="booking-from">From</Label>
           <Input id="booking-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -213,6 +261,13 @@ export function BookingsTable({
         <div className="space-y-1.5">
           <Label htmlFor="booking-to">To</Label>
           <Input id="booking-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+        </div>
+        <div className="ml-auto inline-flex rounded-md border border-input bg-surface p-0.5" role="group" aria-label="View">
+          {([["table", Table2, "Table"], ["board", KanbanSquare, "Board"]] as const).map(([v, Icon, label]) => (
+            <Button key={v} type="button" size="sm" variant={view === v ? "default" : "ghost"} aria-pressed={view === v} onClick={() => setView(v)}>
+              <Icon /> {label}
+            </Button>
+          ))}
         </div>
       </div>
 
@@ -235,13 +290,41 @@ export function BookingsTable({
         ))}
       </div>
 
-      <DataTable
-        columns={columns}
-        data={filtered}
-        getRowKey={(b) => b._id}
-        emptyTitle="No bookings match these filters"
-        emptyDescription="Try a different search, status, or date range."
-      />
+      {view === "table" ? (
+        <DataGrid
+          columns={columns}
+          data={filtered}
+          getRowId={(b) => b._id}
+          searchText={(b) =>
+            [b.serviceName, b._id, b.userId?.name, b.userId?.email, b.location.city, b.location.district, b.location.division].join(" ")
+          }
+          searchPlaceholder="Search service, customer, email, reference…"
+          exportFileName="bookings"
+          enableSelection
+          bulkActions={(rows, clear) => (
+            <>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  await Promise.all(rows.filter((b) => b.status === "Pending").map((b) => persistMove(b, "Confirmed")));
+                  clear();
+                }}
+              >
+                Confirm pending
+              </Button>
+            </>
+          )}
+          emptyTitle="No bookings match these filters"
+          emptyDescription="Try a different search, status, or date range."
+        />
+      ) : (
+        <>
+          <p className="text-xs text-ink-muted">Drag a card by its handle to change status. Cancelled and Disputed ask for confirmation.</p>
+          <BookingsBoard bookings={filtered} onOpen={(b) => { setSelected(b); setAssignId(""); }} onMove={requestMove} />
+        </>
+      )}
 
       <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
@@ -333,7 +416,7 @@ export function BookingsTable({
                     key={status}
                     type="button"
                     variant={status === "Cancelled" || status === "Disputed" ? "destructive" : "outline"}
-                    disabled={selected.status === status || saving}
+                    disabled={!canTransition(selected.status, status) || selected.status === status || saving}
                     onClick={() => setPendingStatus(status)}
                   >
                     Mark {status.toLowerCase()}
@@ -359,6 +442,19 @@ export function BookingsTable({
         confirmLabel={`Mark ${pendingStatus?.toLowerCase()}`}
         destructive={pendingStatus === "Cancelled" || pendingStatus === "Disputed"}
         loading={saving}
+      />
+    
+      <ConfirmDialog
+        open={!!pendingMove}
+        onOpenChange={(open) => !open && setPendingMove(null)}
+        onConfirm={async () => {
+          if (pendingMove) await persistMove(pendingMove.booking, pendingMove.to);
+          setPendingMove(null);
+        }}
+        title={`Move to ${pendingMove?.to}?`}
+        description="The customer will see this status in My Bookings. You can move it again later."
+        confirmLabel={`Mark ${pendingMove?.to.toLowerCase()}`}
+        destructive
       />
     </div>
   );

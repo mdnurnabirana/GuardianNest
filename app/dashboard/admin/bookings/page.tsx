@@ -18,7 +18,6 @@ export default async function AdminBookingsPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Bookings"
         description="Every family booking across GuardianNest. Open a row to see details, assign a caregiver, or change its status."
       />

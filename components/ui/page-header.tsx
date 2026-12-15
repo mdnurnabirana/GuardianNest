@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface PageHeaderProps {
+  /** Public marketing pages only; dashboards omit it. */
   eyebrow?: string;
   title: string;
   description?: string;
@@ -25,15 +26,13 @@ export function PageHeader({
     >
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-            {eyebrow}
-          </p>
+          <p className="mb-1 text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>
         ) : null}
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-ink md:text-4xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance text-ink md:text-[1.75rem]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-sm text-ink-muted md:text-base">
+          <p className="mt-1 max-w-2xl text-sm text-ink-muted">
             {description}
           </p>
         ) : null}

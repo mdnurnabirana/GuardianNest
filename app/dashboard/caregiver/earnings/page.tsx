@@ -1,5 +1,5 @@
 import { Banknote, CalendarCheck, Wallet } from "lucide-react";
-import { RevenueChart } from "@/components/dashboard/admin/revenue-chart";
+import { RevenueAreaChart } from "@/components/dashboard/admin/overview-charts";
 import { getCaregiverBookings, getCaregiverEarnings } from "@/lib/caregiver/data";
 import { requireCaregiverPage } from "@/lib/caregiver/page-guard";
 import { formatDate, formatPrice } from "@/lib/utils";
@@ -57,7 +57,6 @@ export default async function CaregiverEarningsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="Earnings"
         description="Paid bookings assigned to you. Totals use the booking amount families paid; final payout timing is confirmed by GuardianNest support."
       />
@@ -69,14 +68,14 @@ export default async function CaregiverEarningsPage() {
       </div>
 
       <section aria-label="Earnings by month" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Earnings by month</h2>
+        <h2 className="text-xl font-semibold text-ink">Earnings by month</h2>
         <div className="mt-6">
-          <RevenueChart data={earnings.byMonth} />
+          <RevenueAreaChart data={earnings.byMonth} />
         </div>
       </section>
 
       <section aria-label="Booking earnings" className="rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">Bookings</h2>
+        <h2 className="text-xl font-semibold text-ink">Bookings</h2>
         <div className="mt-4">
           {bookings.length === 0 ? (
             <EmptyState

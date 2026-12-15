@@ -70,7 +70,6 @@ export default async function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Admin"
         title="Customers"
         description="Family accounts on GuardianNest. Deactivated customers cannot log in or book until reactivated."
       />

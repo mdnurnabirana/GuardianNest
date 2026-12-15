@@ -23,7 +23,6 @@ export default async function CaregiverSchedulePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Caregiver workspace"
         title="Schedule"
         description="Confirmed bookings assigned to you, grouped by booking date. Mark a booking completed when the visit is finished."
       />
@@ -38,7 +37,7 @@ export default async function CaregiverSchedulePage() {
         <div className="space-y-8">
           {[...byDay.entries()].map(([day, dayBookings]) => (
             <section key={day} aria-label={`Bookings for ${formatDate(day)}`}>
-              <h2 className="font-serif text-lg font-semibold text-ink">
+              <h2 className="text-lg font-semibold text-ink">
                 {formatDate(day)}
               </h2>
               <div className="mt-3 grid gap-4 xl:grid-cols-2">

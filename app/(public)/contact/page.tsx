@@ -36,7 +36,7 @@ const CHANNELS = [
     icon: Headset,
     title: "Existing booking?",
     lines: ["Manage or reschedule from My Bookings"],
-    href: "/my-bookings",
+    href: "/dashboard/customer/bookings",
     label: "Go to My Bookings",
   },
 ];
