@@ -301,5 +301,5 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gn-rise { animation: gn-rise 320ms ease-out both; }
+  .gn-rise { animation: gn-rise 320ms ease-out backwards; }
 }
