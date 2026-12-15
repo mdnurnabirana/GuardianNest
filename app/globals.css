@@ -1,9 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@import "./components.css";
-@import "./rendering-fix.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #0ea5e9;
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-secondary: #8b5cf6;
+  --color-secondary-500: #a855f7;
+  --color-secondary-600: #9333ea;
+  --color-secondary-700: #7e22ce;
+  --color-secondary-900: #581c87;
+  --color-secondary-100: #f3e8ff;
+  --color-secondary-200: #e9d5ff;
+  --color-secondary-300: #d8b4fe;
+  --color-secondary-400: #c084fc;
+  --color-secondary-800: #6b21a8;
+}
 
 :root {
   --background: #ffffff;
@@ -20,28 +41,21 @@
   --foreground: #ededed;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -59,14 +73,106 @@ html {
   background: #555;
 }
 
-/* Swiper Carousel Pagination - Burgundy */
-.swiper-pagination-bullet {
-  background: rgba(201, 44, 92, 0.5) !important;
-  opacity: 1 !important;
+/* Legacy component classes (pre-DaisyUI-removal custom styles).
+   Replaced by shadcn/ui components in the UI rebuild steps. */
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md transition-all duration-200;
 }
 
-.swiper-pagination-bullet-active {
-  background: #c92c5c !important;
-  width: 24px !important;
-  border-radius: 6px !important;
+.btn-primary {
+  @apply bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700 focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 shadow-md hover:shadow-lg;
+}
+
+.btn-secondary {
+  @apply bg-secondary-500 text-white hover:bg-secondary-600 active:bg-secondary-700 focus:ring-2 focus:ring-secondary-400 focus:ring-offset-2 shadow-md hover:shadow-lg;
+}
+
+.btn-ghost {
+  @apply bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 border-transparent;
+}
+
+.btn-lg {
+  @apply px-6 py-3 text-base font-semibold;
+}
+
+.btn-circle {
+  @apply rounded-full p-2 w-10 h-10 flex items-center justify-center;
+}
+
+.card {
+  @apply bg-white dark:bg-gray-800 rounded-lg overflow-hidden transition-shadow duration-200 border border-gray-200 dark:border-gray-700;
+}
+
+.card-body {
+  @apply p-6;
+}
+
+.card-title {
+  @apply text-xl font-bold mb-2 text-gray-900 dark:text-gray-100;
+}
+
+.navbar {
+  @apply w-full;
+}
+
+.navbar-start {
+  @apply flex items-center gap-2;
+}
+
+.navbar-center {
+  @apply flex-1 flex justify-center;
+}
+
+.navbar-end {
+  @apply flex items-center gap-2;
+}
+
+.menu {
+  @apply flex flex-col gap-1;
+}
+
+.menu-horizontal {
+  @apply flex-row gap-2;
+}
+
+.menu li a {
+  @apply px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-200 font-medium;
+}
+
+.menu li a.active {
+  background-color: #c92c5c !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-primary {
+  @apply bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 border border-primary-300 dark:border-primary-700;
+}
+
+.badge-outline {
+  @apply bg-transparent border-2 border-primary-500 text-primary-600 dark:text-primary-400;
+}
+
+.dropdown {
+  @apply relative;
+}
+
+.dropdown-content {
+  @apply absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black/5 dark:ring-gray-700 z-50 border border-gray-200 dark:border-gray-700;
+}
+
+.dropdown-end {
+  @apply right-0;
+}
+
+.bg-base-100 {
+  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+}
+
+.bg-base-200 {
+  @apply bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100;
 }
