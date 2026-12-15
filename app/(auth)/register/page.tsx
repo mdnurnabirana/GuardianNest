@@ -171,17 +171,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
+    <div className="w-full">
       <Toaster position="top-center" />
-
-      <div className="w-full max-w-2xl">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-4xl font-bold text-ink mb-2">
               Create Account
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-ink-muted">
               Join GuardianNest to book professional caregiving services
             </p>
           </div>
@@ -206,7 +203,7 @@ export default function RegisterPage() {
                     value={formData.nidNo}
                     onChange={handleChange}
                     required
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                 </div>
               </div>
@@ -227,7 +224,7 @@ export default function RegisterPage() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                 </div>
               </div>
@@ -248,7 +245,7 @@ export default function RegisterPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                 </div>
               </div>
@@ -269,7 +266,7 @@ export default function RegisterPage() {
                     value={formData.contact}
                     onChange={handleChange}
                     required
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                 </div>
               </div>
@@ -279,7 +276,7 @@ export default function RegisterPage() {
             <div className="border-2 border-gray-200 rounded-lg p-6 bg-gray-50/30">
               <label className="block mb-4">
                 <span className="text-sm font-semibold text-gray-700 uppercase tracking-wide flex items-center gap-2">
-                  <Camera className="text-[#C92C5C]" />
+                  <Camera className="text-primary" />
                   Profile Picture (Optional)
                 </span>
               </label>
@@ -287,7 +284,7 @@ export default function RegisterPage() {
               {/* Image Preview - Refined */}
               {imagePreview && (
                 <div className="flex justify-center mb-4">
-                  <div className="w-20 h-20 rounded-full overflow-hidden shadow-md border-4 border-white ring-2 ring-[#C92C5C]/20">
+                  <div className="w-20 h-20 rounded-full overflow-hidden shadow-md border-4 border-white ring-2 ring-primary/20">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imagePreview}
@@ -305,8 +302,8 @@ export default function RegisterPage() {
                   onClick={() => setUploadMethod("upload")}
                   className={`flex-1 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 flex items-center justify-center gap-2 ${
                     uploadMethod === "upload"
-                      ? "bg-[#C92C5C] text-white shadow-md"
-                      : "bg-white text-[#C92C5C] border-2 border-[#C92C5C] hover:bg-[#C92C5C]/5"
+                      ? "bg-primary text-white shadow-md"
+                      : "bg-white text-primary border-2 border-primary hover:bg-primary/5"
                   }`}
                 >
                   <Upload />
@@ -317,8 +314,8 @@ export default function RegisterPage() {
                   onClick={() => setUploadMethod("url")}
                   className={`flex-1 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 flex items-center justify-center gap-2 ${
                     uploadMethod === "url"
-                      ? "bg-[#C92C5C] text-white shadow-md"
-                      : "bg-white text-[#C92C5C] border-2 border-[#C92C5C] hover:bg-[#C92C5C]/5"
+                      ? "bg-primary text-white shadow-md"
+                      : "bg-white text-primary border-2 border-primary hover:bg-primary/5"
                   }`}
                 >
                   <LinkIcon />
@@ -332,7 +329,7 @@ export default function RegisterPage() {
                   type="file"
                   accept="image/*"
                   onChange={handleImageUpload}
-                  className="w-full text-sm text-gray-600 file:mr-4 file:py-2.5 file:px-5 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#C92C5C] file:text-white hover:file:bg-[#A82349] file:cursor-pointer cursor-pointer border-2 border-gray-200 rounded-lg focus:outline-none focus:border-[#C92C5C] transition-colors"
+                  className="w-full text-sm text-gray-600 file:mr-4 file:py-2.5 file:px-5 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-hover file:cursor-pointer cursor-pointer border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors"
                   disabled={loading}
                 />
               )}
@@ -344,7 +341,7 @@ export default function RegisterPage() {
                   placeholder="https://example.com/image.jpg"
                   value={formData.profileImage}
                   onChange={(e) => handleImageUrlChange(e.target.value)}
-                  className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-[#C92C5C] transition-colors text-gray-900 dark:text-white placeholder-gray-400 bg-white dark:bg-gray-700 text-sm"
+                  className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors text-ink placeholder-gray-400 bg-white dark:bg-gray-700 text-sm"
                 />
               )}
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
@@ -370,7 +367,7 @@ export default function RegisterPage() {
                     onChange={handleChange}
                     required
                     minLength={6}
-                    className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                   <button
                     type="button"
@@ -457,7 +454,7 @@ export default function RegisterPage() {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     required
-                    className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                    className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                   />
                   <button
                     type="button"
@@ -496,7 +493,7 @@ export default function RegisterPage() {
             {/* Submit Button - Burgundy */}
             <button
               type="submit"
-              className="w-full bg-[#C92C5C] hover:bg-[#A82349] text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#C92C5C] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
+              className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
               disabled={loading}
             >
               {loading ? "Creating Account..." : "Create Account"}
@@ -525,17 +522,15 @@ export default function RegisterPage() {
           </button>
 
           {/* Login Link */}
-          <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+          <p className="text-center text-sm text-ink-muted mt-6">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-[#C92C5C] font-semibold hover:underline"
+              className="text-primary font-semibold hover:underline"
             >
               Login here
             </Link>
           </p>
-        </div>
-      </div>
     </div>
   )
 }

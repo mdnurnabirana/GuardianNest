@@ -19,50 +19,21 @@
  */
 
 import connectDB from "@/lib/mongodb"
+import { registerSchema } from "@/lib/validations/auth"
 import User from "@/models/User"
 import bcrypt from "bcryptjs"
 import { NextResponse, type NextRequest } from "next/server"
 
 export async function POST(req: NextRequest) {
   try {
-    // Parse request body
-    const { nidNo, name, email, contact, password, profileImage } =
-      await req.json()
-
-    // Validate required fields
-    if (!nidNo || !name || !email || !contact || !password) {
+    const parsed = registerSchema.safeParse(await req.json())
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "All fields are required" },
-        { status: 400 }
+        { error: parsed.error.issues[0]?.message ?? "Invalid input" },
+        { status: 400 },
       )
     }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email format" },
-        { status: 400 }
-      )
-    }
-
-    // Validate password strength
-    if (password.length < 6) {
-      return NextResponse.json(
-        { error: "Password must be at least 6 characters long" },
-        { status: 400 }
-      )
-    }
-
-    if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
-      return NextResponse.json(
-        {
-          error:
-            "Password must contain at least one uppercase and one lowercase letter",
-        },
-        { status: 400 }
-      )
-    }
+    const { nidNo, name, email, contact, password, profileImage } = parsed.data
 
     // Connect to database
     await connectDB()
@@ -97,7 +68,7 @@ export async function POST(req: NextRequest) {
       email: email.toLowerCase(),
       contact,
       password: hashedPassword,
-      role: "user", // Default role
+      role: "customer", // New signups are customers (legacy accounts: "user")
       profileImage: profileImage || null,
     })
 

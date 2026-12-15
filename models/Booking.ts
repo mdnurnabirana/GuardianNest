@@ -20,6 +20,8 @@ import mongoose from "mongoose"
 
 export interface IBooking {
   userId: mongoose.Types.ObjectId;
+  /** Assigned caregiver (Step 10/11); null for legacy service-level bookings. */
+  caregiverId?: mongoose.Types.ObjectId | null;
   serviceId: string;
   serviceName: string;
   duration: {
@@ -34,7 +36,7 @@ export interface IBooking {
     address: string;
   };
   totalCost: number;
-  status: "Pending" | "Confirmed" | "Completed" | "Cancelled";
+  status: "Pending" | "Confirmed" | "Completed" | "Cancelled" | "Disputed";
   paymentStatus: "Unpaid" | "Paid";
   paymentIntentId?: string | null;
   stripeSessionId?: string | null;
@@ -97,9 +99,14 @@ const BookingSchema = new mongoose.Schema<IBooking>(
       required: [true, "Total cost is required"],
       min: [0, "Cost cannot be negative"],
     },
+    caregiverId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
     status: {
       type: String,
-      enum: ["Pending", "Confirmed", "Completed", "Cancelled"],
+      enum: ["Pending", "Confirmed", "Completed", "Cancelled", "Disputed"],
       default: "Pending",
     },
     paymentStatus: {

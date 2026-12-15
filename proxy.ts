@@ -8,6 +8,7 @@
 
 import { getToken } from "next-auth/jwt"
 import { NextResponse, type NextRequest } from "next/server"
+import { normalizeRole, roleHomePath } from "@/lib/roles"
 
 export async function proxy(request: NextRequest) {
   // Use AUTH_SECRET (NextAuth v5) or fallback to NEXTAUTH_SECRET
@@ -33,6 +34,19 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url))
   }
 
+  // Role-segment guards for /dashboard/* (UX layer; server layouts re-check)
+  if (pathname.startsWith("/dashboard")) {
+    const role = normalizeRole(typeof token.role === "string" ? token.role : null)
+    const segment = pathname.split("/")[2]
+    const wrongArea =
+      (segment === "admin" && role !== "admin") ||
+      (segment === "caregiver" && role !== "caregiver" && role !== "admin") ||
+      (segment === "customer" && role === "caregiver")
+    if (wrongArea) {
+      return NextResponse.redirect(new URL(roleHomePath(role), request.url))
+    }
+  }
+
   return NextResponse.next()
 }
 
@@ -43,5 +57,7 @@ export const config = {
     "/payment/:path*",
     "/profile",
     "/admin/:path*",
+    "/dashboard",
+    "/dashboard/:path*",
   ],
 }

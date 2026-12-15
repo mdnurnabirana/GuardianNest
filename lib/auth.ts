@@ -43,7 +43,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             "+password"
           )
 
-          if (!user) {
+          if (!user || user.isActive === false) {
             throw new Error("Invalid email or password")
           }
 
@@ -108,7 +108,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             nidNo: `GOOGLE_${Date.now()}`,
             contact: "N/A",
             password: await bcrypt.hash(Math.random().toString(36), 10),
-            role: "user",
+            role: "customer",
           })
         } else if (!dbUser.profileImage && token.picture) {
           // Update existing Google user with profile picture

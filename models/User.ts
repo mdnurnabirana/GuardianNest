@@ -11,10 +11,12 @@
  * - email: Email address (used for login and communication)
  * - contact: Phone number for contact
  * - password: Hashed password (never store plain text passwords!)
- * - role: 'user' or 'admin' (determines access level)
+ * - role: 'customer' | 'caregiver' | 'admin' ('user' is the legacy customer value)
  */
 
 import mongoose from "mongoose"
+
+export type UserRole = "user" | "customer" | "caregiver" | "admin";
 
 export interface IUser {
   nidNo: string;
@@ -22,8 +24,12 @@ export interface IUser {
   email: string;
   contact: string;
   password: string;
-  role: "user" | "admin";
+  /** Legacy accounts use "user" (= customer); new signups use "customer". */
+  role: UserRole;
   profileImage?: string | null;
+  isActive: boolean;
+  resetTokenHash?: string | null;
+  resetTokenExpires?: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -65,12 +71,26 @@ const UserSchema = new mongoose.Schema<IUser>(
     },
     role: {
       type: String,
-      enum: ["user", "admin"],
-      default: "user",
+      enum: ["user", "customer", "caregiver", "admin"],
+      default: "customer",
     },
     profileImage: {
       type: String,
       default: null,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    resetTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    resetTokenExpires: {
+      type: Date,
+      default: null,
+      select: false,
     },
   },
   {

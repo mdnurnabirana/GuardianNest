@@ -257,7 +257,7 @@ export async function sendBookingConfirmationEmail({
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "GuardianNest <onboarding@resend.dev>",
+      from: process.env.EMAIL_FROM || "GuardianNest <onboarding@resend.dev>",
       to: [to],
       subject: `Booking Confirmation - ${serviceName} #${bookingId
         .slice(-8)
@@ -275,6 +275,44 @@ export async function sendBookingConfirmationEmail({
   } catch (error) {
     console.error("Email service error:", error)
     return { success: false, error }
+  }
+}
+
+export async function sendPasswordResetEmail({
+  to,
+  userName,
+  resetUrl,
+}: {
+  to: string;
+  userName: string;
+  resetUrl: string;
+}) {
+  try {
+    const { data, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || "GuardianNest <onboarding@resend.dev>",
+      to: [to],
+      subject: "Reset your GuardianNest password",
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #0c2436;">
+          <h1 style="font-size: 24px; margin: 0 0 16px;">Reset your password</h1>
+          <p style="margin: 0 0 16px;">Hi ${userName},</p>
+          <p style="margin: 0 0 24px; color: #5a6b78;">We received a request to reset your GuardianNest password. This link expires in 1 hour and can be used once.</p>
+          <p style="margin: 0 0 24px;">
+            <a href="${resetUrl}" style="display: inline-block; padding: 12px 28px; background: #0e7c7b; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Choose a new password</a>
+          </p>
+          <p style="margin: 0; color: #5a6b78; font-size: 14px;">If you did not request this, you can ignore this email — your password stays the same.</p>
+        </div>
+      `,
+    });
+
+    if (error) {
+      console.error("Password reset email error:", error);
+      return { success: false, error };
+    }
+    return { success: true, data };
+  } catch (error) {
+    console.error("Password reset email service error:", error);
+    return { success: false, error };
   }
 }
 

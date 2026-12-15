@@ -6,7 +6,8 @@
 
 "use client"
 
-import { signIn } from "next-auth/react"
+import { getSession, signIn } from "next-auth/react"
+import { roleHomePath } from "@/lib/roles"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useState, type ChangeEvent, type FormEvent } from "react"
@@ -48,8 +49,13 @@ function LoginForm() {
         toast.error("Invalid email or password")
       } else {
         toast.success("Login successful!")
+        const session = await getSession()
+        const target =
+          callbackUrl !== "/"
+            ? callbackUrl
+            : roleHomePath(session?.user?.role);
         setTimeout(() => {
-          router.push(callbackUrl)
+          router.push(target)
         }, 500)
       }
     } catch (error) {
@@ -70,17 +76,14 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
+    <div className="mx-auto w-full max-w-md">
       <Toaster position="top-center" />
-
-      <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-4xl font-bold text-ink mb-2">
               Welcome Back
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-ink-muted">
               Login to access your GuardianNest account
             </p>
           </div>
@@ -92,7 +95,7 @@ function LoginForm() {
               onClick={() =>
                 setFormData({ email: "adminone@gmail.com", password: "User#1" })
               }
-              className="bg-[#C92C5C] text-white px-3 py-1 rounded hover:bg-[#A82349] text-sm"
+              className="bg-primary text-white px-3 py-1 rounded hover:bg-primary-hover text-sm"
             >
               Autofill Admin Credentials
             </button>
@@ -125,7 +128,7 @@ function LoginForm() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                  className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                 />
               </div>
             </div>
@@ -146,7 +149,7 @@ function LoginForm() {
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                  className="w-full pl-11 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-ink placeholder-gray-400"
                 />
                 <button
                   type="button"
@@ -158,8 +161,8 @@ function LoginForm() {
               </div>
               <div className="text-right mt-2">
                 <Link
-                  href="#"
-                  className="text-sm text-[#C92C5C] hover:underline"
+                  href="/forgot-password"
+                  className="text-sm text-primary hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -169,7 +172,7 @@ function LoginForm() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-[#C92C5C] hover:bg-[#A82349] text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#C92C5C] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
+              className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
               disabled={loading}
             >
               {loading ? "Logging in..." : "Login"}
@@ -198,17 +201,15 @@ function LoginForm() {
           </button>
 
           {/* Register Link */}
-          <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+          <p className="text-center text-sm text-ink-muted mt-6">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"
-              className="text-[#C92C5C] font-semibold hover:underline"
+              className="text-primary font-semibold hover:underline"
             >
               Register here
             </Link>
           </p>
-        </div>
-      </div>
     </div>
   )
 }
