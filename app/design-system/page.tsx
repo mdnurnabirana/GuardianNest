@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Bell as AnimatedBell } from "@/components/animate-ui/icons/bell";
+import { MotionDemo } from "./motion-demo";
 import { UiDemo } from "./ui-demo";
 
 const coreColors = [
@@ -245,6 +246,10 @@ export default function DesignSystemPage() {
             Animate UI animated bell (Step 03 proof) — hover to animate.
           </span>
         </div>
+      </Section>
+
+      <Section title="Motion & interactions (Step 04b)">
+        <MotionDemo />
       </Section>
 
       <Section title="Radius, motion & spacing">

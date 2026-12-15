@@ -11,6 +11,8 @@
  * All pages inherit this layout.
  */
 
+import { Cursor } from "@/components/motion/cursor"
+import { ScrollProgress } from "@/components/motion/scroll-progress"
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
 import Providers from "@/components/Providers"
@@ -57,6 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         className={`${inter.variable} ${fraunces.variable} bg-background font-sans text-ink antialiased`}>
         <Providers>
+          <ScrollProgress />
+          <Cursor />
           {/* Toast Notifications */}
           <Toaster position="top-center" />
 
