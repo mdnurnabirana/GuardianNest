@@ -294,3 +294,12 @@
 @media (prefers-reduced-motion: reduce) {
   .gn-aurora::before, .gn-aurora::after { animation: none; }
 }
+
+/* Staggered entrance for dashboard widgets: short, motion-safe, never hides content for long. */
+@keyframes gn-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gn-rise { animation: gn-rise 320ms ease-out both; }
+}

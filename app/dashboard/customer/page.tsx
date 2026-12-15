@@ -15,6 +15,7 @@ import { formatDate, formatDuration, formatPrice } from "@/lib/utils";
 import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Greeting } from "@/components/ui/greeting";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 import { StatusPill } from "@/components/ui/status-pill";
@@ -43,8 +44,14 @@ export default async function CustomerOverviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Hello, ${firstName}`}
-        description="Your upcoming care, open requests, and favourite caregivers — all in one place."
+        title={<Greeting name={firstName} />}
+        description={
+          pending.length > 0
+            ? `${pending.length} booking${pending.length === 1 ? " is" : "s are"} waiting for confirmation.`
+            : nextBooking
+              ? `Next up: ${nextBooking.serviceName}${nextBooking.scheduledDate ? ` on ${formatDate(nextBooking.scheduledDate)}` : ""}.`
+              : "Nothing needs you today. Book care whenever you are ready."
+        }
         actions={
           <Button asChild className="min-h-11">
             <Link href="/services">

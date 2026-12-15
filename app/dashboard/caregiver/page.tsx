@@ -14,6 +14,7 @@ import { formatPrice } from "@/lib/utils";
 import { WidgetBoard } from "@/components/dashboard/widget-board";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Greeting } from "@/components/ui/greeting";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 
@@ -47,8 +48,12 @@ export default async function CaregiverOverviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Hello, ${firstName}`}
-        description="Requests assigned to you, your schedule, and your earnings."
+        title={<Greeting name={firstName} />}
+        description={
+          pending.length > 0
+            ? `${pending.length} request${pending.length === 1 ? "" : "s"} waiting for your answer.`
+            : "No open requests. Your schedule and earnings are below."
+        }
         actions={
           <Button asChild className="min-h-11">
             <Link href="/dashboard/caregiver/requests">

@@ -59,7 +59,11 @@ export default async function AdminOverviewPage() {
     <div className="space-y-6">
       <PageHeader
         title="Overview"
-        description="Bookings, revenue, and people — at a glance."
+        description={
+          stats.pendingBookings > 0
+            ? `${stats.pendingBookings} pending booking${stats.pendingBookings === 1 ? "" : "s"} need confirming.`
+            : "Nothing is waiting on you. Bookings, revenue and people at a glance."
+        }
         actions={
           <Button asChild className="min-h-11">
             <Link href="/dashboard/admin/bookings">

@@ -33,13 +33,13 @@ interface Layout {
   hidden: string[];
 }
 
-function Row({ widget, editing, hidden, onToggle }: { widget: Widget; editing: boolean; hidden: boolean; onToggle: () => void }) {
+function Row({ widget, index, editing, hidden, onToggle }: { widget: Widget; index: number; editing: boolean; hidden: boolean; onToggle: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: widget.id, disabled: !editing });
   return (
     <div
       ref={setNodeRef}
-      style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn(editing && "relative rounded-lg border border-dashed border-primary/40 p-2", isDragging && "z-10 opacity-80 shadow-lg")}
+      style={{ transform: CSS.Transform.toString(transform), transition, animationDelay: `${Math.min(index, 4) * 50}ms` }}
+      className={cn("gn-rise", editing && "relative rounded-lg border border-dashed border-primary/40 p-2", isDragging && "z-10 scale-[1.01] opacity-90 shadow-lg")}
     >
       {editing ? (
         <div className="mb-2 flex items-center gap-2 text-sm">
@@ -124,9 +124,10 @@ export function WidgetBoard({ scope, widgets }: { scope: string; widgets: Widget
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <SortableContext items={visible.map((w) => w.id)} strategy={verticalListSortingStrategy}>
           <div className={cn("space-y-6", editing && "space-y-4")}>
-            {visible.map((w) => (
+            {visible.map((w, i) => (
               <Row
                 key={w.id}
+                index={i}
                 widget={w}
                 editing={editing}
                 hidden={layout.hidden.includes(w.id)}

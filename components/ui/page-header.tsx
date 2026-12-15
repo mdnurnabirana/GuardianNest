@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 interface PageHeaderProps {
   /** Public marketing pages only; dashboards omit it. */
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   description?: string;
   actions?: ReactNode;
   className?: string;
