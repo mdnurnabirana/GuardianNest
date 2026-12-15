@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Ban, Eye, RotateCcw } from "lucide-react";
+import { BadgeCheck, Ban, EllipsisVertical, Eye, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -13,6 +13,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { formatPrice } from "@/lib/utils";
 
 interface CaregiverActionsProps {
@@ -67,31 +73,28 @@ export function CaregiverActions({
 
   return (
     <>
-      <div className="flex flex-wrap gap-1.5">
-        <Button type="button" variant="outline" size="sm" className="min-h-10" onClick={() => setViewOpen(true)}>
-          <Eye /> Profile
-        </Button>
-        <Button
-          type="button"
-          variant={verified ? "secondary" : "outline"}
-          size="sm"
-          className="min-h-10"
-          onClick={() => patch({ verified: !verified })}
-          disabled={saving}
-        >
-          <BadgeCheck /> {verified ? "Verified" : "Verify"}
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          size="sm"
-          className="min-h-10"
-          onClick={() => setConfirm(isActive ? "suspend" : "activate")}
-        >
-          {isActive ? <Ban /> : <RotateCcw />}
-          {isActive ? "Suspend" : "Activate"}
-        </Button>
-      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="ghost" size="icon" className="min-h-10 min-w-10" aria-label={`Actions for ${name}`}>
+            <EllipsisVertical />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onClick={() => setViewOpen(true)}>
+            <Eye /> View profile
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={saving} onClick={() => patch({ verified: !verified })}>
+            <BadgeCheck /> {verified ? "Unverify" : "Verify"}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            variant={isActive ? "destructive" : "default"}
+            onClick={() => setConfirm(isActive ? "suspend" : "activate")}
+          >
+            {isActive ? <Ban /> : <RotateCcw />}
+            {isActive ? "Suspend" : "Reactivate"}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <ConfirmDialog
         open={confirm !== null}
