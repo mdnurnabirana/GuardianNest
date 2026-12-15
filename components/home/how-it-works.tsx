@@ -1,68 +1,67 @@
 import { CalendarCheck, ClipboardList, HeartHandshake, Home } from "lucide-react";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 
 const STEPS = [
   {
     icon: ClipboardList,
-    step: "01",
     title: "Tell us your needs",
     text: "Pick baby, elderly, or sick care. Choose hourly or daily, add your date, time, and address in about two minutes.",
+    note: "About 2 minutes",
   },
   {
     icon: HeartHandshake,
-    step: "02",
     title: "Get matched",
     text: "We assign a background-checked, ID-verified caregiver who fits your location, schedule, and care needs.",
+    note: "Matched to your area",
   },
   {
     icon: CalendarCheck,
-    step: "03",
-    title: "Book & pay securely",
+    title: "Book and pay securely",
     text: "Confirm the details and pay by card through Stripe. You get an email invoice and a receipt you can print anytime.",
+    note: "Receipt by email",
   },
   {
     icon: Home,
-    step: "04",
     title: "Care at your door",
     text: "Your caregiver arrives on time, follows your care notes, and your family gets updates. Rebook or reschedule from My Bookings.",
+    note: "Rebook in one tap",
   },
 ];
 
+/** Vertical timeline: a left rail with numbered nodes, copy on the right. */
 export function HowItWorks() {
   return (
     <section id="how-it-works" aria-label="How GuardianNest works" className="scroll-mt-24 bg-accent-soft/50 py-14 md:py-20 lg:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-            How it works
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-ink md:text-4xl">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:px-8">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="font-serif text-3xl font-semibold text-balance text-ink md:text-4xl">
             From booking to bedside in four steps
           </h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-muted">
+            No phone tag and no waiting on an office. Most families go from first click to a confirmed caregiver the same day.
+          </p>
         </Reveal>
 
-        <Stagger className="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            aria-hidden="true"
-            className="absolute top-6 right-[12%] left-[12%] hidden border-t-2 border-dashed border-primary/30 lg:block"
-          />
-          {STEPS.map((step) => (
-            <StaggerItem key={step.step}>
-              <div className="relative text-center lg:text-left">
-                <div className="relative z-10 mx-auto flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md lg:mx-0">
-                  <step.icon className="size-5" strokeWidth={1.75} />
+        <ol className="relative space-y-10">
+          <span aria-hidden="true" className="absolute top-3 bottom-3 left-[1.375rem] w-px border-l-2 border-dashed border-primary/30" />
+          {STEPS.map((step, i) => (
+            <li key={step.title}>
+              <Reveal delay={i * 0.06} className="relative flex gap-5">
+                <span className="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-lg font-semibold text-primary-foreground shadow-md">
+                  {i + 1}
+                </span>
+                <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+                  <div className="flex items-center gap-2 text-primary">
+                    <step.icon className="size-5" strokeWidth={1.75} />
+                    <span className="text-sm font-medium">{step.note}</span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-xl font-semibold text-ink">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{step.text}</p>
                 </div>
-                <p className="mt-4 text-xs font-bold tracking-widest text-primary">
-                  STEP {step.step}
-                </p>
-                <h3 className="mt-1 font-serif text-xl font-semibold text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.text}</p>
-              </div>
-            </StaggerItem>
+              </Reveal>
+            </li>
           ))}
-        </Stagger>
+        </ol>
       </div>
     </section>
   );

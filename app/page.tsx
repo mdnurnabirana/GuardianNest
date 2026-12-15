@@ -8,7 +8,7 @@ import { ServicesSection } from "@/components/home/services-section";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyUs } from "@/components/home/why-us";
 
-import { listPublicReviews } from "@/lib/caregivers/public";
+import { getTrustStats, listPublicReviews } from "@/lib/caregivers/public";
 import { TestimonialsLazy } from "@/components/home/testimonials-lazy";
 
 export const metadata: Metadata = {
@@ -19,15 +19,15 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const reviews = await listPublicReviews().catch(() => []);
+  const [reviews, stats] = await Promise.all([listPublicReviews().catch(() => []), getTrustStats()]);
   return (
     <>
-      <Hero />
+      <Hero stats={stats} />
       <TrustStrip />
       <ServicesSection />
       <HowItWorks />
       <FeaturedCaregivers />
-      <WhyUs />
+      <WhyUs stats={stats} />
       <div className={reviews.length ? "min-h-[420px]" : undefined}>
         <TestimonialsLazy reviews={reviews} />
       </div>

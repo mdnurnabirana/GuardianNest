@@ -5,8 +5,9 @@ import { HeroVisual } from "@/components/home/hero-visual";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
+import type { TrustStats } from "@/lib/caregivers/public";
 
-export function Hero() {
+export function Hero({ stats }: { stats: TrustStats }) {
   return (
     <section className="relative overflow-hidden">
       <div
@@ -64,19 +65,24 @@ export function Hero() {
 
           <Reveal delay={0.32}>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="flex text-warning" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="size-4 fill-current" />
-                  ))}
+              {stats.averageRating ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="flex text-warning" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="size-4 fill-current" />
+                    ))}
+                  </span>
+                  <span className="sr-only">Rated</span> {stats.averageRating.toFixed(1)} from {stats.reviewCount} review
+                  {stats.reviewCount === 1 ? "" : "s"}
                 </span>
-                <span className="sr-only">Rated</span> 4.9 from families
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <BadgeCheck className="size-4 text-primary" />
-                ID-verified &amp; trained
-              </span>
-              <span>500+ families served</span>
+              ) : null}
+              {stats.verifiedCaregivers > 0 ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <BadgeCheck className="size-4 text-primary" />
+                  {stats.verifiedCaregivers} verified caregivers
+                </span>
+              ) : null}
+              {stats.completedVisits > 0 ? <span>{stats.completedVisits} visits completed</span> : null}
             </div>
           </Reveal>
 

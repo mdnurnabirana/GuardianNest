@@ -188,3 +188,33 @@ export function filterCaregivers(
 
   return result;
 }
+
+export interface TrustStats {
+  verifiedCaregivers: number;
+  completedVisits: number;
+  averageRating: number | null;
+  reviewCount: number;
+}
+
+/** Real numbers for the home page; zeros when the database is unreachable. */
+export async function getTrustStats(): Promise<TrustStats> {
+  try {
+    await connectDB();
+    const [verifiedCaregivers, completedVisits, rating] = await Promise.all([
+      CaregiverProfile.countDocuments({ verified: true, isActive: true }),
+      Booking.countDocuments({ status: "Completed" }),
+      Review.aggregate<{ avg: number; n: number }>([
+        { $match: { isHidden: { $ne: true } } },
+        { $group: { _id: null, avg: { $avg: "$rating" }, n: { $sum: 1 } } },
+      ]),
+    ]);
+    return {
+      verifiedCaregivers,
+      completedVisits,
+      averageRating: rating[0] ? Math.round(rating[0].avg * 10) / 10 : null,
+      reviewCount: rating[0]?.n ?? 0,
+    };
+  } catch {
+    return { verifiedCaregivers: 0, completedVisits: 0, averageRating: null, reviewCount: 0 };
+  }
+}
