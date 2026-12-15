@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { apiError, requireSession } from "@/lib/auth-guard";
+import { recomputeCaregiverRating } from "@/lib/caregiver/ratings";
 import connectDB from "@/lib/mongodb";
 import { reviewCreateSchema } from "@/lib/validations/customer";
 import Booking from "@/models/Booking";
@@ -49,6 +50,10 @@ export async function POST(req: NextRequest) {
       rating,
       comment,
     });
+
+    await recomputeCaregiverRating(
+      booking.caregiverId ? String(booking.caregiverId) : null,
+    );
 
     return NextResponse.json(
       { success: true, review },

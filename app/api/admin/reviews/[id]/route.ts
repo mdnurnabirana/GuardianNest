@@ -2,6 +2,7 @@ import connectDB from "@/lib/mongodb";
 import { apiError, requireRole } from "@/lib/auth-guard";
 import { reviewPatchSchema } from "@/lib/validations/admin";
 import Review from "@/models/Review";
+import { recomputeCaregiverRating } from "@/lib/caregiver/ratings";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function PATCH(
@@ -23,6 +24,9 @@ export async function PATCH(
     if (!review) return apiError("Review not found", 404);
     review.isHidden = parsed.data.isHidden;
     await review.save();
+    await recomputeCaregiverRating(
+      review.caregiverId ? String(review.caregiverId) : null,
+    );
     return NextResponse.json({ success: true, review });
   } catch (error) {
     console.error("Admin review patch error:", error);
@@ -42,6 +46,9 @@ export async function DELETE(
     await connectDB();
     const deleted = await Review.findByIdAndDelete(id);
     if (!deleted) return apiError("Review not found", 404);
+    await recomputeCaregiverRating(
+      deleted.caregiverId ? String(deleted.caregiverId) : null,
+    );
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Admin review delete error:", error);

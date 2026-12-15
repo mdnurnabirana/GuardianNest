@@ -21,6 +21,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No image provided" }, { status: 400 })
     }
 
+    if (!image.type.startsWith("image/")) {
+      return NextResponse.json(
+        { error: "Please upload an image file" },
+        { status: 400 },
+      )
+    }
+
+    if (image.size > 5 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: "Image size must be less than 5MB" },
+        { status: 400 },
+      )
+    }
+
     // Convert image to base64
     const bytes = await image.arrayBuffer()
     const buffer = Buffer.from(bytes)

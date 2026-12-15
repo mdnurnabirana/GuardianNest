@@ -1,169 +1,177 @@
 /**
  * Bookings API Route
  *
- * Handles booking operations.
- *
- * POST /api/bookings - Create a new booking
- * GET /api/bookings - Get user's bookings
- *
- * Requires authentication via NextAuth
+ * POST /api/bookings - Create a new booking (price always recomputed server-side)
+ * GET /api/bookings - Get current user's bookings
  */
 
-import { areBookingsEnabled } from "@/lib/admin/data"
-import { auth } from "@/lib/auth"
-import { sendBookingConfirmationEmail } from "@/lib/email"
-import connectDB from "@/lib/mongodb"
-import type { BookingLocation } from "@/lib/types"
-import Booking from "@/models/Booking"
-import { NextResponse, type NextRequest } from "next/server"
+import { areBookingsEnabled, getAdminSettings } from "@/lib/admin/data";
+import { auth } from "@/lib/auth";
+import { sendBookingConfirmationEmail } from "@/lib/email";
+import connectDB from "@/lib/mongodb";
+import {
+  bookingCreateSchema,
+  calculateBookingTotal,
+  isPastScheduledDate,
+  parseScheduledDate,
+} from "@/lib/validations/booking";
+import Booking from "@/models/Booking";
+import CaregiverProfile from "@/models/CaregiverProfile";
+import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * POST - Create New Booking
- */
 export async function POST(req: NextRequest) {
   try {
-    console.log("=== BOOKING API START ===")
-
-    // Check authentication
-    const session = await auth()
-    console.log("Session:", session ? "Authenticated" : "Not authenticated")
+    const session = await auth();
     if (!session) {
       return NextResponse.json(
         { error: "Unauthorized. Please login." },
-        { status: 401 }
-      )
+        { status: 401 },
+      );
     }
 
     if (!(await areBookingsEnabled())) {
       return NextResponse.json(
         { error: "Bookings are temporarily paused. Please contact support." },
         { status: 503 },
-      )
+      );
     }
 
-    // Parse request body
-    const body = (await req.json()) as {
-      serviceId: string;
-      duration: { value: number; unit: "hours" | "days" };
-      location: BookingLocation;
-      totalCost: number;
-    };
-    console.log("Request body:", JSON.stringify(body, null, 2))
-    const { serviceId, duration, location, totalCost } = body
-
-    // Validate required fields
-    if (!serviceId || !duration || !location || !totalCost) {
-      console.log("Missing fields:", {
-        serviceId,
-        duration,
-        location,
-        totalCost,
-      })
+    const parsed = bookingCreateSchema.safeParse(await req.json());
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      )
+        { error: parsed.error.issues[0]?.message ?? "Invalid booking details" },
+        { status: 400 },
+      );
     }
+    const { serviceId, caregiverId, duration, scheduledDate, location, careNotes } =
+      parsed.data;
 
-    // Connect to database
-    console.log("Connecting to database...")
-    await connectDB()
-    console.log("Database connected")
+    if (scheduledDate && isPastScheduledDate(scheduledDate)) {
+      return NextResponse.json(
+        { error: "Please choose a date that is today or in the future" },
+        { status: 400 },
+      );
+    }
+    const scheduled = scheduledDate ? parseScheduledDate(scheduledDate) : null;
 
-    // Get service details from JSON file (services are not in database)
-    console.log("Importing services.json...")
-    const servicesData = (await import("@/data/services.json")).default
-    console.log("Services imported, total:", servicesData.length)
+    await connectDB();
 
-    const service = servicesData.find((s) => s.service_id === serviceId)
-    console.log("Service found:", service ? service.name : "NOT FOUND")
-
+    const servicesData = (await import("@/data/services.json")).default;
+    const service = servicesData.find((s) => s.service_id === serviceId);
     if (!service) {
-      return NextResponse.json({ error: "Service not found" }, { status: 404 })
+      return NextResponse.json({ error: "Service not found" }, { status: 404 });
     }
 
-    // Check for duplicate booking - same service on the same day
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-    const tomorrow = new Date(today)
-    tomorrow.setDate(tomorrow.getDate() + 1)
+    // Server-side pricing: catalogue rate + platform fee (client total ignored)
+    const settings = await getAdminSettings();
+    const { subtotal, fee, total } = calculateBookingTotal(
+      service,
+      duration,
+      settings.bookingFeePercent,
+    );
 
-    const existingBooking = await Booking.findOne({
-      userId: session.user.id,
-      serviceId: service.service_id,
-      createdAt: {
-        $gte: today,
-        $lt: tomorrow,
-      },
-      status: { $ne: "Cancelled" },
-    })
+    // Direct caregiver booking validation
+    if (caregiverId) {
+      const profile = await CaregiverProfile.findOne({ userId: caregiverId });
+      if (!profile || !profile.isActive) {
+        return NextResponse.json(
+          { error: "This caregiver is not accepting bookings right now" },
+          { status: 400 },
+        );
+      }
+      if (scheduled) {
+        const dayStart = new Date(scheduled);
+        dayStart.setHours(0, 0, 0, 0);
+        const dayEnd = new Date(scheduled);
+        dayEnd.setHours(23, 59, 59, 999);
+        const conflict = await Booking.findOne({
+          caregiverId,
+          scheduledDate: { $gte: dayStart, $lte: dayEnd },
+          status: { $in: ["Pending", "Confirmed"] },
+        });
+        if (conflict) {
+          return NextResponse.json(
+            {
+              error:
+                "This caregiver already has a booking that day. Please pick another date.",
+            },
+            { status: 409 },
+          );
+        }
+      }
+    }
+
+    // Duplicate check: same customer + service on the same day
+    const dayForDuplicate = scheduled ?? new Date();
+    const dupStart = new Date(dayForDuplicate);
+    dupStart.setHours(0, 0, 0, 0);
+    const dupEnd = new Date(dayForDuplicate);
+    dupEnd.setHours(23, 59, 59, 999);
+
+    const existingBooking = scheduled
+      ? await Booking.findOne({
+          userId: session.user.id,
+          serviceId: service.service_id,
+          scheduledDate: { $gte: dupStart, $lte: dupEnd },
+          status: { $ne: "Cancelled" },
+        })
+      : await Booking.findOne({
+          userId: session.user.id,
+          serviceId: service.service_id,
+          createdAt: { $gte: dupStart, $lte: dupEnd },
+          status: { $ne: "Cancelled" },
+        });
 
     if (existingBooking) {
       return NextResponse.json(
         {
           error:
-            "You already have a booking for this service today. Please try again tomorrow or cancel your existing booking.",
+            "You already have a booking for this service that day. Please try another day or cancel your existing booking.",
         },
-        { status: 400 }
-      )
+        { status: 400 },
+      );
     }
-
-    // Create booking
-    console.log("Creating booking with data:", {
-      userId: session.user.id,
-      serviceId: service.service_id,
-      serviceName: service.name,
-      duration,
-      location,
-      totalCost,
-      status: "Pending",
-      paymentStatus: "Unpaid",
-    })
 
     const booking = await Booking.create({
       userId: session.user.id,
+      caregiverId: caregiverId ?? null,
       serviceId: service.service_id,
       serviceName: service.name,
       duration,
       location,
-      totalCost,
+      totalCost: total,
+      scheduledDate: scheduled,
+      careNotes: careNotes ?? null,
       status: "Pending",
       paymentStatus: "Unpaid",
-    })
-    console.log("Booking created successfully:", booking._id)
+    });
 
-    // Send email invoice to user
+    // Confirmation email — failures never fail the booking
     try {
-      console.log("📧 Sending booking confirmation email...")
-
-      // Use session data directly - session already has email from auth
-      const userEmail = session.user.email
-      const userName = session.user.name || "Valued Customer"
-
-      console.log("📝 Email recipient:", userEmail)
-      console.log("👤 User name:", userName)
-
+      const userEmail = session.user.email;
       if (userEmail) {
         await sendBookingConfirmationEmail({
           to: userEmail,
-          userName: userName,
+          userName: session.user.name || "Valued Customer",
           bookingDetails: {
             serviceName: booking.serviceName,
-            duration: booking.duration,
-            location: booking.location,
+            duration: booking.duration as { value: number; unit: string },
+            location: booking.location as {
+              area: string;
+              city: string;
+              district: string;
+              division: string;
+              address: string;
+            },
             totalCost: booking.totalCost,
             bookingId: booking._id.toString(),
             status: booking.status,
             createdAt: booking.createdAt ?? new Date(),
           },
-        })
-        console.log("✅ Email sent successfully to:", userEmail)
-      } else {
-        console.log("⚠️ No email in session - skipping email")
+        });
       }
     } catch (emailError) {
-      // Log email error but don't fail the booking
-      console.error("❌ Email send failed:", emailError)
+      console.error("Booking confirmation email failed:", emailError);
     }
 
     return NextResponse.json(
@@ -174,55 +182,46 @@ export async function POST(req: NextRequest) {
           id: booking._id,
           serviceName: booking.serviceName,
           totalCost: booking.totalCost,
+          subtotal,
+          fee,
           status: booking.status,
+          scheduledDate: booking.scheduledDate,
         },
       },
-      { status: 201 }
-    )
+      { status: 201 },
+    );
   } catch (error) {
-    const err = error instanceof Error ? error : new Error("Unknown error")
-    console.error("=== BOOKING ERROR ===")
-    console.error("Error name:", err.name)
-    console.error("Error message:", err.message)
-    console.error("Error stack:", err.stack)
+    const err = error instanceof Error ? error : new Error("Unknown error");
+    console.error("Booking creation error:", err.message);
     return NextResponse.json(
       { error: "Failed to create booking", details: err.message },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }
 
-/**
- * GET - Fetch User's Bookings
- */
 export async function GET() {
   try {
-    // Check authentication
-    const session = await auth()
+    const session = await auth();
     if (!session) {
       return NextResponse.json(
         { error: "Unauthorized. Please login." },
-        { status: 401 }
-      )
+        { status: 401 },
+      );
     }
 
-    // Connect to database
-    await connectDB()
+    await connectDB();
 
-    // Fetch user's bookings
     const bookings = await Booking.find({ userId: session.user.id })
-      .populate("serviceId")
-      .sort({ createdAt: -1 }) // Most recent first
+      .populate("caregiverId", "name email")
+      .sort({ createdAt: -1 });
 
-    return NextResponse.json({
-      success: true,
-      bookings,
-    })
+    return NextResponse.json({ success: true, bookings });
   } catch (error) {
-    console.error("Fetch bookings error:", error)
+    console.error("Fetch bookings error:", error);
     return NextResponse.json(
       { error: "Failed to fetch bookings" },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }

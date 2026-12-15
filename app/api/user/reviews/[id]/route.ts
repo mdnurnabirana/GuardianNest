@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { apiError, requireSession } from "@/lib/auth-guard";
+import { recomputeCaregiverRating } from "@/lib/caregiver/ratings";
 import connectDB from "@/lib/mongodb";
 import { reviewPatchSchema } from "@/lib/validations/customer";
 import Review from "@/models/Review";
@@ -27,6 +28,9 @@ export async function PATCH(
     review.rating = parsed.data.rating;
     review.comment = parsed.data.comment;
     await review.save();
+    await recomputeCaregiverRating(
+      review.caregiverId ? String(review.caregiverId) : null,
+    );
     return NextResponse.json({ success: true, review });
   } catch (error) {
     console.error("Review patch error:", error);
@@ -49,6 +53,9 @@ export async function DELETE(
       customerId: session.user.id,
     });
     if (!deleted) return apiError("Review not found", 404);
+    await recomputeCaregiverRating(
+      deleted.caregiverId ? String(deleted.caregiverId) : null,
+    );
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Review delete error:", error);

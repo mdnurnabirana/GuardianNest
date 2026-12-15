@@ -38,7 +38,15 @@ export function CaregiverBookingCard({
         <p className="tabular-nums">
           <span className="font-medium text-ink">Duration:</span> {booking.duration.value}{" "}
           {booking.duration.unit}
+          {booking.scheduledDate
+            ? ` · ${formatDate(booking.scheduledDate)}`
+            : ""}
         </p>
+        {booking.careNotes ? (
+          <p>
+            <span className="font-medium text-ink">Care notes:</span> {booking.careNotes}
+          </p>
+        ) : null}
         <p className="flex items-center gap-1.5">
           <MapPin className="size-4 shrink-0" />
           {booking.location.address}, {booking.location.area},{" "}

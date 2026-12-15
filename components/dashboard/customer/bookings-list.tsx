@@ -158,6 +158,9 @@ export function BookingsList({
                 <p className="flex items-center gap-2">
                   <CalendarClock className="size-4 shrink-0" />
                   {booking.duration.value} {booking.duration.unit}
+                  {booking.scheduledDate
+                    ? ` · ${formatDate(booking.scheduledDate)}`
+                    : ""}
                   {booking.caregiverId?.name
                     ? ` · with ${booking.caregiverId.name}`
                     : ""}

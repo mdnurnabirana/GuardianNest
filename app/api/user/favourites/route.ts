@@ -31,8 +31,20 @@ export async function POST(req: NextRequest) {
   }
   const { caregiverId, favourite } = parsed.data;
 
-  if (!featuredCaregivers.some((c) => c.id === caregiverId)) {
-    return apiError("Caregiver not found", 404);
+  await connectDB();
+  const isConstant = featuredCaregivers.some((c) => c.id === caregiverId);
+  if (!isConstant) {
+    // Real caregiver accounts (ObjectId) with an active profile are allowed.
+    const { default: CaregiverProfile } = await import(
+      "@/models/CaregiverProfile"
+    );
+    const profile = await CaregiverProfile.findOne({
+      userId: caregiverId,
+      isActive: true,
+    });
+    if (!profile) {
+      return apiError("Caregiver not found", 404);
+    }
   }
 
   try {

@@ -47,7 +47,13 @@ export const reviewPatchSchema = z.object({
   comment: z.string().trim().max(1000, "Review is too long").default(""),
 });
 
-export const customerBookingUpdateSchema = z.object({
-  status: z.enum(["Cancelled"]),
-  reason: z.string().trim().max(500, "Reason is too long").optional(),
-});
+export const customerBookingUpdateSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("cancel"),
+    reason: z.string().trim().max(500, "Reason is too long").optional(),
+  }),
+  z.object({
+    action: z.literal("reschedule"),
+    scheduledDate: z.string().min(1, "Please choose a new date"),
+  }),
+]);

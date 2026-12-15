@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FavouriteButton } from "@/components/dashboard/customer/favourite-button";
 import { Reveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import {
@@ -10,7 +11,15 @@ import {
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-export function CaregiverCard({ caregiver }: { caregiver: FeaturedCaregiver }) {
+export function CaregiverCard({
+  caregiver,
+  showFavouriteToggle = false,
+  favouriteInitial = false,
+}: {
+  caregiver: FeaturedCaregiver;
+  showFavouriteToggle?: boolean;
+  favouriteInitial?: boolean;
+}) {
   return (
     <SpotlightCard className="flex h-full flex-col">
       <div className="relative h-60 overflow-hidden">
@@ -44,9 +53,18 @@ export function CaregiverCard({ caregiver }: { caregiver: FeaturedCaregiver }) {
             </span>
             /hr
           </p>
-          <Button asChild size="sm" className="min-h-10">
-            <Link href={`/caregivers/${caregiver.id}`}>View profile</Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            {showFavouriteToggle ? (
+              <FavouriteButton
+                caregiverId={caregiver.id}
+                caregiverName={caregiver.name}
+                initialFavourite={favouriteInitial}
+              />
+            ) : null}
+            <Button asChild size="sm" className="min-h-10">
+              <Link href={`/caregivers/${caregiver.id}`}>View profile</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </SpotlightCard>

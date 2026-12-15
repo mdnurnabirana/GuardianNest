@@ -253,7 +253,10 @@ export function BookingsTable({
               <div className="grid gap-2 text-sm sm:grid-cols-2">
                 <p><span className="font-medium text-ink">Customer:</span> {selected.userId?.name ?? "—"} ({selected.userId?.email ?? ""})</p>
                 <p><span className="font-medium text-ink">Contact:</span> {selected.userId?.contact ?? "—"}</p>
-                <p><span className="font-medium text-ink">Duration:</span> {selected.duration.value} {selected.duration.unit}</p>
+                <p><span className="font-medium text-ink">Duration:</span> {selected.duration.value} {selected.duration.unit}{selected.scheduledDate ? ` · ${formatDate(selected.scheduledDate)}` : ""}</p>
+                {selected.careNotes ? (
+                  <p className="sm:col-span-2"><span className="font-medium text-ink">Care notes:</span> {selected.careNotes}</p>
+                ) : null}
                 <p><span className="font-medium text-ink">Total:</span> {formatPrice(selected.totalCost)}</p>
                 <p className="sm:col-span-2">
                   <span className="font-medium text-ink">Address:</span> {selected.location.address},{" "}

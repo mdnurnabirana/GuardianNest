@@ -42,6 +42,8 @@ export interface IBooking {
   stripeSessionId?: string | null;
   paidAt?: Date | null;
   cancelReason?: string | null;
+  scheduledDate?: Date | null;
+  careNotes?: string | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -128,6 +130,14 @@ const BookingSchema = new mongoose.Schema<IBooking>(
       default: null,
     },
     cancelReason: {
+      type: String,
+      default: null,
+    },
+    scheduledDate: {
+      type: Date,
+      default: null,
+    },
+    careNotes: {
       type: String,
       default: null,
     },

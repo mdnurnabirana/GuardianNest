@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, CalendarCheck, CircleCheck, Clock, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, CircleCheck, Clock, HeartHandshake, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -158,6 +158,12 @@ export default async function ServiceDetailPage({ params }: ServicePageParams) {
             <p className="mt-3 text-center text-xs text-ink-muted">
               No payment is taken until you confirm the booking details.
             </p>
+            <Button asChild variant="outline" className="mt-4 min-h-11 w-full">
+              <Link href={`/caregivers?type=${service.category}`}>
+                <HeartHandshake />
+                Meet {service.category} caregivers
+              </Link>
+            </Button>
           </div>
         </Reveal>
       </div>

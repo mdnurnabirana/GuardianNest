@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Star, X } from "lucide-react";
+import { CalendarClock, CreditCard, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -38,6 +39,8 @@ export function BookingActions({
 }: BookingActionsProps) {
   const router = useRouter();
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [rescheduleOpen, setRescheduleOpen] = useState(false);
+  const [newDate, setNewDate] = useState("");
   const [reason, setReason] = useState("");
   const [reviewOpen, setReviewOpen] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -46,6 +49,7 @@ export function BookingActions({
   const canPay =
     paymentStatus !== "Paid" && (status === "Pending" || status === "Confirmed");
   const canCancel = status === "Pending" || status === "Confirmed";
+  const canReschedule = canCancel;
   const canReview = status === "Completed" && !reviewed;
 
   const payNow = async () => {
@@ -69,13 +73,37 @@ export function BookingActions({
     }
   };
 
+  const rescheduleBooking = async () => {
+    if (!newDate) {
+      toast.error("Please choose a new date");
+      return;
+    }
+    setCancelling(true);
+    try {
+      const res = await fetch(`/api/bookings/${bookingId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reschedule", scheduledDate: newDate }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not reschedule booking");
+      toast.success("Booking rescheduled");
+      setRescheduleOpen(false);
+      router.refresh();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not reschedule booking");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   const cancelBooking = async () => {
     setCancelling(true);
     try {
       const res = await fetch(`/api/bookings/${bookingId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "Cancelled", reason: reason.trim() || undefined }),
+        body: JSON.stringify({ action: "cancel", reason: reason.trim() || undefined }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not cancel booking");
@@ -118,6 +146,19 @@ export function BookingActions({
           </Button>
         ) : null}
 
+        {canReschedule ? (
+          <Button
+            type="button"
+            variant="outline"
+            size={compact ? "sm" : "default"}
+            className="min-h-10"
+            onClick={() => setRescheduleOpen(true)}
+          >
+            <CalendarClock />
+            Reschedule
+          </Button>
+        ) : null}
+
         {canCancel ? (
           <Button
             type="button"
@@ -131,6 +172,45 @@ export function BookingActions({
           </Button>
         ) : null}
       </div>
+
+      <Dialog open={rescheduleOpen} onOpenChange={setRescheduleOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Reschedule this booking?</DialogTitle>
+            <DialogDescription>
+              Pick a new date for your {serviceName.toLowerCase()} booking. Price
+              and payment status stay the same.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-1.5">
+            <Label htmlFor={`reschedule-date-${bookingId}`}>New date</Label>
+            <Input
+              id={`reschedule-date-${bookingId}`}
+              type="date"
+              value={newDate}
+              min={new Date().toLocaleDateString("en-CA")}
+              onChange={(e) => setNewDate(e.target.value)}
+            />
+          </div>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={cancelling}
+              onClick={() => setRescheduleOpen(false)}
+            >
+              Keep date
+            </Button>
+            <Button
+              type="button"
+              disabled={cancelling || !newDate}
+              onClick={rescheduleBooking}
+            >
+              {cancelling ? "Rescheduling…" : "Reschedule"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <DialogContent>

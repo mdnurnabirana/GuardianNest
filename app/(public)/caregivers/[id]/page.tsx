@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FavouriteButton } from "@/components/dashboard/customer/favourite-button";
 import { Reveal } from "@/components/motion/reveal";
-import {
-  featuredCaregivers,
-  type FeaturedCaregiver,
-} from "@/lib/constants/caregivers";
+import { auth } from "@/lib/auth";
+import { getPublicCaregiver } from "@/lib/caregivers/public";
 import connectDB from "@/lib/mongodb";
-import { formatPrice } from "@/lib/utils";
-import Booking from "@/models/Booking";
-import CaregiverProfile from "@/models/CaregiverProfile";
+import { formatDate, formatPrice } from "@/lib/utils";
+import Review from "@/models/Review";
+import User from "@/models/User";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -21,61 +20,13 @@ const CATEGORY_SERVICE: Record<string, string> = {
   sick: "sick-care",
 };
 
-const CATEGORY_ROLE: Record<string, string> = {
-  child: "Baby Care Specialist",
-  elderly: "Elderly Care Companion",
-  sick: "Sick Care Assistant",
-};
-
-/**
- * Resolves a public caregiver by slug (placeholder data) or by user id
- * (real CaregiverProfile records edited in the caregiver dashboard).
- */
-async function getCaregiver(id: string): Promise<FeaturedCaregiver | null> {
-  const fromConstants = featuredCaregivers.find((c) => c.id === id);
-  if (fromConstants) return fromConstants;
-  if (!/^[0-9a-f]{24}$/i.test(id)) return null;
-
-  await connectDB();
-  const profile = await CaregiverProfile.findOne({ userId: id })
-    .populate("userId", "name profileImage")
-    .lean();
-  if (!profile) return null;
-
-  const bookings = await Booking.countDocuments({ caregiverId: id });
-  const user = profile.userId as unknown as {
-    name?: string;
-    profileImage?: string | null;
-  };
-  const services = (profile.services ?? []) as string[];
-  const category = (["child", "elderly", "sick"] as const).find((s) =>
-    services.includes(s),
-  ) ?? "elderly";
-
-  return {
-    id,
-    name: user?.name ?? "GuardianNest Caregiver",
-    role: CATEGORY_ROLE[category],
-    category,
-    rating: profile.ratingAvg ?? 0,
-    reviews: profile.reviewCount ?? 0,
-    bookings,
-    location: profile.location || "Bangladesh",
-    hourlyRate: profile.hourlyRate ?? 0,
-    experienceYears: profile.experienceYears ?? 0,
-    languages: profile.languages ?? [],
-    image: user?.profileImage || featuredCaregivers[0].image,
-    bio: profile.bio || "GuardianNest verified caregiver.",
-  };
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const caregiver = await getCaregiver(id);
+  const caregiver = await getPublicCaregiver(id);
   if (!caregiver) return { title: "Caregiver Not Found — GuardianNest" };
   return {
     title: `${caregiver.name} — ${caregiver.role} | GuardianNest`,
@@ -89,10 +40,35 @@ export default async function CaregiverProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const caregiver = await getCaregiver(id);
+  const caregiver = await getPublicCaregiver(id);
   if (!caregiver) notFound();
 
+  const isDbCaregiver = /^[0-9a-f]{24}$/i.test(id);
   const serviceId = CATEGORY_SERVICE[caregiver.category];
+  const bookingHref = isDbCaregiver
+    ? `/booking/${serviceId}?caregiverId=${id}`
+    : `/service/${serviceId}`;
+  const bookingLabel = isDbCaregiver
+    ? `Book ${caregiver.name.split(" ")[0]}`
+    : "Book this service";
+
+  const session = await auth();
+  let isFavourite = false;
+  if (session?.user?.id) {
+    await connectDB();
+    const user = await User.findById(session.user.id)
+      .select("favouriteCaregiverIds")
+      .lean();
+    isFavourite = (user?.favouriteCaregiverIds ?? []).includes(id);
+  }
+
+  const reviews = isDbCaregiver
+    ? await Review.find({ caregiverId: id, isHidden: { $ne: true } })
+        .populate("customerId", "name")
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .lean()
+    : [];
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
@@ -168,15 +144,76 @@ export default async function CaregiverProfilePage({
                   <span className="text-base font-normal text-ink-muted">/hour</span>
                 </p>
               </div>
-              <Button asChild size="lg" className="min-h-12">
-                <Link href={`/service/${serviceId}`}>Book this service</Link>
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                {session ? (
+                  <FavouriteButton
+                    caregiverId={id}
+                    caregiverName={caregiver.name}
+                    initialFavourite={isFavourite}
+                  />
+                ) : (
+                  <Button asChild variant="outline" size="lg" className="min-h-12">
+                    <Link href={`/login?callbackUrl=${encodeURIComponent(`/caregivers/${id}`)}`}>
+                      Login to save
+                    </Link>
+                  </Button>
+                )}
+                <Button asChild size="lg" className="min-h-12">
+                  <Link href={bookingHref}>{bookingLabel}</Link>
+                </Button>
+              </div>
             </div>
             <p className="mt-3 text-xs text-ink-muted">
-              Rates vary by hours and duration — you confirm the exact total
-              before paying.
+              You confirm the exact total (service + platform fee) before
+              paying. No payment is taken when you request the booking.
             </p>
           </div>
+
+          {isDbCaregiver ? (
+            <section aria-label="Family reviews" className="mt-10">
+              <h2 className="font-serif text-xl font-semibold text-ink">Family reviews</h2>
+              {reviews.length === 0 ? (
+                <p className="mt-2 text-sm text-ink-muted">
+                  No reviews yet — completed bookings can be rated by families.
+                </p>
+              ) : (
+                <ul className="mt-4 space-y-4">
+                  {reviews.map((review) => {
+                    const customer = review.customerId as unknown as
+                      | { name?: string }
+                      | undefined;
+                    return (
+                      <li key={String(review._id)} className="rounded-lg border border-border bg-surface p-4">
+                        <p className="flex items-center gap-2 text-sm font-medium text-ink">
+                          <span className="flex text-warning" aria-label={`Rated ${review.rating} out of 5`}>
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={
+                                  i < review.rating
+                                    ? "size-3.5 fill-current"
+                                    : "size-3.5 text-ink-muted/40"
+                                }
+                              />
+                            ))}
+                          </span>
+                          {customer?.name ?? "A family"}
+                          <span className="font-normal text-ink-muted">
+                            · {formatDate(String(review.createdAt))}
+                          </span>
+                        </p>
+                        {review.comment ? (
+                          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                            “{review.comment}”
+                          </p>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          ) : null}
         </Reveal>
       </div>
     </div>

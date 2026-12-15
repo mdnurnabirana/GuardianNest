@@ -45,6 +45,8 @@ export interface BookingItem {
   stripeSessionId?: string | null;
   paidAt?: string | null;
   cancelReason?: string | null;
+  scheduledDate?: string | null;
+  careNotes?: string | null;
   createdAt: string;
   updatedAt?: string;
 }
