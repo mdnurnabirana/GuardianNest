@@ -142,7 +142,7 @@ export default async function CustomerOverviewPage() {
       </div>
     ) },
     { id: "activity", label: "Activity", node: (
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <section aria-label="Open requests" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-xl font-semibold text-ink">Open requests</h2>
