@@ -367,9 +367,9 @@ export function BookingsTable({
                   <span className="font-medium text-ink">Assigned caregiver:</span>{" "}
                   {selected.caregiverId?.name ?? "Unassigned"}
                 </p>
-                {selected.stripeSessionId ? (
+                {selected.moneybagTransactionId || selected.stripeSessionId ? (
                   <p className="truncate text-xs text-ink-muted sm:col-span-2">
-                    Stripe session: {selected.stripeSessionId}
+                    {selected.moneybagTransactionId ? `Moneybag: ${selected.moneybagTransactionId}` : `Stripe session: ${selected.stripeSessionId}`}
                   </p>
                 ) : null}
               </div>

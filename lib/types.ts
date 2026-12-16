@@ -43,6 +43,7 @@ export interface BookingItem {
   paymentStatus: string;
   paymentIntentId?: string | null;
   stripeSessionId?: string | null;
+  moneybagTransactionId?: string | null;
   paidAt?: string | null;
   cancelReason?: string | null;
   scheduledDate?: string | null;

@@ -40,6 +40,7 @@ export interface IBooking {
   paymentStatus: "Unpaid" | "Paid";
   paymentIntentId?: string | null;
   stripeSessionId?: string | null;
+  moneybagTransactionId?: string | null;
   paidAt?: Date | null;
   cancelReason?: string | null;
   scheduledDate?: Date | null;
@@ -122,6 +123,10 @@ const BookingSchema = new mongoose.Schema<IBooking>(
       default: null,
     },
     stripeSessionId: {
+      type: String,
+      default: null,
+    },
+    moneybagTransactionId: {
       type: String,
       default: null,
     },

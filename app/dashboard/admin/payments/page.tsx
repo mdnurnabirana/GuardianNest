@@ -20,7 +20,7 @@ export default async function AdminPaymentsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Payments"
-        description="Card payments via Stripe. A booking shows as Paid only after Stripe verifies it on our server (webhook / verify endpoint) — never from the success page alone."
+        description="Payments via Moneybag and Stripe. A booking shows as Paid only after the provider confirms it to our server — never from the success page alone."
       />
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -49,7 +49,7 @@ export default async function AdminPaymentsPage() {
       {bookings.length === 0 ? (
         <EmptyState
           title="No payments yet"
-          description="Payments from paid bookings will be listed here with their Stripe references."
+          description="Payments from paid bookings will be listed here with their provider references."
         />
       ) : (
         <PaymentsTable bookings={bookings} />

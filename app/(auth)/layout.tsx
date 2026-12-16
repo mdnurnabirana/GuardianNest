@@ -50,7 +50,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               </li>
               <li className="flex items-center gap-2">
                 <ShieldCheck className="size-4 shrink-0 text-sidebar-primary" />
-                Secure Stripe payments with receipts
+                Secure payments with receipts
               </li>
             </ul>
             <div className="mt-10 border-t border-white/15 pt-4" aria-hidden="true">

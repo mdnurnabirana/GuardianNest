@@ -30,7 +30,7 @@ const ITEMS = [
   {
     icon: CreditCard,
     title: "Secure payments, clear receipts",
-    text: "Pay by card through Stripe. Every payment gets a printable receipt and an email invoice.",
+    text: "Pay by card or mobile wallet. Every payment gets a printable receipt and an email invoice.",
   },
   {
     icon: Star,

@@ -33,9 +33,9 @@ const columns: GridColumn<AdminBooking>[] = [
   { key: "paidAt", header: "Paid date", value: (b) => b.paidAt ?? "", cell: (b) => (b.paidAt ? formatDate(b.paidAt) : "—") },
   {
     key: "stripe",
-    header: "Stripe session",
-    value: (b) => b.stripeSessionId ?? "",
-    cell: (b) => <span className="block max-w-44 truncate font-mono text-xs text-ink-muted">{b.stripeSessionId ?? "—"}</span>,
+    header: "Reference",
+    value: (b) => b.moneybagTransactionId ?? b.stripeSessionId ?? "",
+    cell: (b) => <span className="block max-w-44 truncate font-mono text-xs text-ink-muted">{b.moneybagTransactionId ?? b.stripeSessionId ?? "—"}</span>,
   },
 ];
 const defs = toColumnDefs(columns);
@@ -46,8 +46,8 @@ export function PaymentsTable({ bookings }: { bookings: AdminBooking[] }) {
       columns={defs}
       data={bookings}
       getRowId={(b) => b._id}
-      searchText={(b) => [b.serviceName, b._id, b.userId?.name, b.userId?.email, b.stripeSessionId].join(" ")}
-      searchPlaceholder="Search booking, customer, Stripe session…"
+      searchText={(b) => [b.serviceName, b._id, b.userId?.name, b.userId?.email, b.stripeSessionId, b.moneybagTransactionId].join(" ")}
+      searchPlaceholder="Search booking, customer, reference…"
       exportFileName="payments"
       emptyTitle="No payments yet"
     />

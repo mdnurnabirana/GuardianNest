@@ -33,6 +33,11 @@ export async function POST(req: NextRequest) {
     // Verify the Stripe session
     const stripeSession = await stripe.checkout.sessions.retrieve(sessionId)
 
+    // The paid session must belong to this booking and this user.
+    if (stripeSession.metadata?.bookingId !== bookingId || stripeSession.metadata?.userId !== session.user.id) {
+      return NextResponse.json({ error: "Payment does not match this booking" }, { status: 403 })
+    }
+
     if (stripeSession.payment_status !== "paid") {
       return NextResponse.json(
         { error: "Payment not completed" },

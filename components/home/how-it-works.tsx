@@ -17,7 +17,7 @@ const STEPS = [
   {
     icon: CalendarCheck,
     title: "Book and pay securely",
-    text: "Confirm the details and pay by card through Stripe. You get an email invoice and a receipt you can print anytime.",
+    text: "Confirm the details and pay by card or mobile wallet. You get an email invoice and a receipt you can print anytime.",
     note: "Receipt by email",
   },
   {

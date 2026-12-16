@@ -415,7 +415,7 @@ export default function BookingPageClient({
 
         <p className="mt-4 flex items-start gap-2 text-xs text-ink-muted">
           <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-          Background-checked caregiver · Secure Stripe payment · Email invoice &amp; printable receipt
+          Background-checked caregiver · Secure payment · Email invoice &amp; printable receipt
         </p>
       </form>
     </div>

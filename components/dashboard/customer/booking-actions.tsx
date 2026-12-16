@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, CreditCard, EllipsisVertical, Star, X } from "lucide-react";
+import { CalendarClock, CreditCard, EllipsisVertical, Smartphone, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -53,6 +53,7 @@ export function BookingActions({
   const [reason, setReason] = useState("");
   const [reviewOpen, setReviewOpen] = useState(false);
   const [paying, setPaying] = useState(false);
+  const [payOpen, setPayOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
   const canPay =
@@ -61,10 +62,10 @@ export function BookingActions({
   const canReschedule = canCancel;
   const canReview = status === "Completed" && !reviewed;
 
-  const payNow = async () => {
+  const payWith = async (provider: "moneybag" | "stripe") => {
     setPaying(true);
     try {
-      const res = await fetch("/api/payment/create-checkout", {
+      const res = await fetch(provider === "moneybag" ? "/api/payment/moneybag/checkout" : "/api/payment/create-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ bookingId }),
@@ -138,7 +139,7 @@ export function BookingActions({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {canPay ? (
-                <DropdownMenuItem disabled={paying} onClick={payNow}>
+                <DropdownMenuItem disabled={paying} onClick={() => setPayOpen(true)}>
                   <CreditCard /> {paying ? "Redirecting…" : "Pay now"}
                 </DropdownMenuItem>
               ) : null}
@@ -170,7 +171,7 @@ export function BookingActions({
             size={compact ? "sm" : "default"}
             className="min-h-10"
             disabled={paying}
-            onClick={payNow}
+            onClick={() => setPayOpen(true)}
           >
             <CreditCard />
             {paying ? "Redirecting…" : "Pay now"}
@@ -217,6 +218,38 @@ export function BookingActions({
         ) : null}
       </div>
       )}
+
+      <Dialog open={payOpen} onOpenChange={setPayOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>How do you want to pay?</DialogTitle>
+            <DialogDescription>
+              You will finish on the payment provider&apos;s secure page.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-3">
+            {[
+              { id: "moneybag" as const, icon: Smartphone, title: "Moneybag", text: "Mobile wallets and local cards, in BDT" },
+              { id: "stripe" as const, icon: CreditCard, title: "Card (Stripe)", text: "International debit and credit cards" },
+            ].map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                disabled={paying}
+                onClick={() => payWith(option.id)}
+                className="flex items-center gap-4 rounded-lg border border-border bg-surface p-4 text-left transition-colors hover:border-primary hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+              >
+                <option.icon className="size-6 shrink-0 text-primary" />
+                <span>
+                  <span className="block font-semibold text-ink">{option.title}</span>
+                  <span className="block text-sm text-ink-muted">{option.text}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+          {paying ? <p role="status" className="text-sm text-ink-muted">Redirecting…</p> : null}
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={rescheduleOpen} onOpenChange={setRescheduleOpen}>
         <DialogContent>
