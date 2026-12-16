@@ -112,7 +112,7 @@ export function Testimonials({ reviewsData }: { reviewsData: PublicReview[] }) {
             </Carousel>
             </div>
 
-            <div className="mt-6 flex justify-center gap-2">
+            <div className="mt-6 flex flex-wrap justify-center gap-x-1">
               {reviewsData.map((review, i) => (
                 <button
                   key={review.id}

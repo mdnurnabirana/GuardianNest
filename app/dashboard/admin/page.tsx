@@ -61,7 +61,7 @@ export default async function AdminOverviewPage() {
         title="Overview"
         description={
           stats.pendingBookings > 0
-            ? `${stats.pendingBookings} pending booking${stats.pendingBookings === 1 ? "" : "s"} need confirming.`
+            ? `${stats.pendingBookings} pending booking${stats.pendingBookings === 1 ? " needs" : "s need"} confirming.`
             : "Nothing is waiting on you. Bookings, revenue and people at a glance."
         }
         actions={
@@ -114,7 +114,7 @@ export default async function AdminOverviewPage() {
       </div>
     ) },
     { id: "trends", label: "Revenue and attention", node: (
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr_1fr]">
         <section aria-label="Revenue chart" className="rounded-lg border border-border bg-surface p-6">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-semibold text-ink">Revenue</h2>
@@ -165,7 +165,7 @@ export default async function AdminOverviewPage() {
       </div>
     ) },
     { id: "breakdown", label: "Breakdowns", node: (
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section aria-label="Bookings by status" className="rounded-lg border border-border bg-surface p-6">
           <h2 className="text-base font-semibold text-ink">Bookings by status</h2>
           <div className="mt-4"><StatusDonut data={stats.bookingsByStatus} /></div>
