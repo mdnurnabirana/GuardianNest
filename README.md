@@ -10,7 +10,7 @@ This is a demo project. Payments run in **test / sandbox mode**, and the login p
 
 **Public site**
 - Services, caregiver directory with search and filters, caregiver profiles with reviews
-- About, contact and FAQ pages
+- About and contact pages, FAQ on the home page
 - Light and dark themes, responsive from 375px up
 
 **Customers**
