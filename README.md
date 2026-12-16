@@ -1,119 +1,137 @@
 # GuardianNest
 
-Trusted caregiver booking for families in Bangladesh — baby care, elderly
-companionship, and sick care at home. Customers book hourly or daily care for
-background-checked, ID-verified caregivers, pay securely via Stripe, and
-track everything from booking to printable receipt.
+Caregiver booking for families in Bangladesh: baby care, elderly companionship and sick care at home. Families book verified caregivers by the hour or day, pay online, and follow each booking from request to receipt.
 
-**Stack:** TypeScript (strict) · Next.js 16 (App Router) · React 19 ·
-Tailwind CSS v4 · shadcn/ui + Radix · Motion · MongoDB/Mongoose · NextAuth v5
-(Credentials + Google) · Stripe · Resend · imgBB uploads.
+**Live:** https://guardiannest.vercel.app
 
-> This branch (`redesign/next16-typescript`) is a full rebuild/migration of
-> the legacy Next 15/JavaScript app (`origin/main`, kept locally on
-> `archive/next15-js`). Live legacy product: https://guardiannest.vercel.app
+This is a demo project. Payments run in **test / sandbox mode**, and the login page has one-tap demo accounts for all three roles.
 
-## Quick start
+## Features
+
+**Public site**
+- Services, caregiver directory with search and filters, caregiver profiles with reviews
+- About, contact and FAQ pages
+- Light and dark themes, responsive from 375px up
+
+**Customers**
+- Step-by-step booking with date, location (division, district, city, area) and care notes
+- Pay with **Moneybag** (mobile wallets and local cards, BDT) or **Stripe** (cards)
+- Booking timeline, reschedule, cancel, printable receipt, email confirmation
+- Reviews, favourite caregivers, profile and password settings
+
+**Caregivers**
+- Accept or decline requests, schedule, earnings, received reviews
+- Public profile editor, availability and payout settings
+
+**Admins**
+- Overview with revenue and booking charts
+- Bookings as a table or a drag-and-drop board that only allows legal status changes
+- Caregiver verification, customer management, review moderation, payments
+- Command palette (`Ctrl/Cmd + K`) to jump to pages, actions and records
+- Appearance settings applied site-wide: brand colours, corner radius, sidebar style, colour mode, text size, heading font, table density, animations
+- Platform settings, including a switch that pauses new bookings
+
+**Accounts and security**
+- Email/password and Google sign-in, password reset by email
+- Role-based route protection, sign-in rate limiting
+- A booking is marked Paid only after the payment provider confirms it to the server
+
+## Tech stack
+
+| Area | Used |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript (strict) |
+| Styling and UI | Tailwind CSS 4, shadcn/ui on Radix, Lucide icons, Motion |
+| Data | MongoDB with Mongoose |
+| Auth | NextAuth v5 (credentials and Google) |
+| Forms and validation | React Hook Form, Zod |
+| Tables, charts, drag and drop | TanStack Table, Recharts, dnd-kit |
+| Payments | Stripe, Moneybag |
+| Email and uploads | Resend, imgBB |
+| Hosting | Vercel |
+
+## Getting started
+
+You need Node.js 20 or newer and a MongoDB database (a free Atlas cluster works).
 
 ```bash
+git clone https://github.com/mdnurnabirana/GuardianNest.git
+cd GuardianNest
 npm install
-cp .env.example .env   # then fill in real values (see below)
-npm run dev            # http://localhost:3000
+cp .env.example .env    # then fill in the values
+npm run dev             # http://localhost:3000
 ```
 
-Scripts: `dev` · `build` · `start` · `lint` · `seed` (guarded, see below) ·
-`node scripts/optimize-images.mjs` (re-optimize `public/images/`).
+### Demo data (optional, development databases only)
 
-Quality gates before committing: `npx tsc --noEmit`, `npm run lint`,
-`npm run build` — all must pass.
+The seed script creates the demo admin, customer and caregiver accounts plus sample caregivers, bookings and reviews. It refuses to run without `ALLOW_SEED=1`.
+
+```bash
+ALLOW_SEED=1 npm run seed                      # macOS, Linux, Git Bash
+$env:ALLOW_SEED="1"; npm run seed              # Windows PowerShell
+```
+
+The demo password is defined in [`scripts/seed.mjs`](scripts/seed.mjs). Because it is public, do not seed a database that holds real people's data.
+
+### Scripts
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run seed` | Demo data (see above) |
+| `node scripts/optimize-images.mjs` | Re-optimise `public/images/` |
 
 ## Environment variables
 
-Copy `.env.example` to `.env`. Never commit `.env`.
+Copy [`.env.example`](.env.example) to `.env`. Never commit `.env`.
 
-| Variable | Required for |
+| Variable | Needed for |
 |---|---|
-| `MONGODB_URI` | Database (Atlas) |
-| `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | Sessions. Note: `NEXTAUTH_URL` also sets the OAuth callback + email links — localhost sign-out redirects use it, so keep it matching your deployment |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google login |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Booking confirmations + password-reset mail |
-| `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` | Checkout + webhook-verified payments (test keys work locally; webhook needs `stripe listen` or a deployed endpoint) |
-| `IMGBB_API_KEY` | Profile-photo uploads (`/api/upload/image`) |
+| `MONGODB_URI` | Database |
+| `NEXTAUTH_SECRET` | Signing sessions (any long random string) |
+| `NEXTAUTH_URL` | The app's own address. Use `http://localhost:3000` locally; payment providers send customers back here |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Booking confirmations and password reset email |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | Stripe checkout |
+| `STRIPE_WEBHOOK_SECRET` | Verifying Stripe webhooks |
+| `MONEYBAG_API_KEY` | Moneybag checkout |
+| `MONEYBAG_BASE_URL` | Defaults to the sandbox API |
+| `MONEYBAG_WEBHOOK_SECRET` | Verifying Moneybag webhooks |
+| `IMGBB_API_KEY` | Profile photo uploads |
 
-## Accounts & roles
+## Payments
 
-Three roles with separate dashboards under `/dashboard`:
+Webhooks need a public HTTPS address, so they are registered against the deployed site.
 
-- **Customer** — browse services/caregivers, book, pay, cancel/reschedule,
-  review, favourites, profile & settings
-- **Caregiver** — booking requests (accept/decline), schedule, earnings,
-  received reviews, public-profile editor, availability/payout settings
-- **Admin** — overview stats + revenue, all bookings (assign caregivers,
-  status changes incl. Disputed), caregiver verification, customer
-  management (deactivate, promote/demote), review moderation, payments,
-  platform settings (incl. the bookings on/off switch)
+| Provider | Webhook URL | Events | Dashboard |
+|---|---|---|---|
+| Stripe | `/api/payment/webhook` | `checkout.session.completed` | [Stripe](https://dashboard.stripe.com/test/workbench/webhooks) |
+| Moneybag | `/api/payment/moneybag/webhook` | `payment.success`, `payment.failed` | [Moneybag](https://developers.moneybag.com.bd/dashboard) |
 
-Legacy accounts with role `user` are treated as customers. New signups are
-`customer`. Admins can promote an account to `caregiver` from the admin
-Customers page.
+To test Stripe webhooks on your machine, run `stripe listen --forward-to localhost:3000/api/payment/webhook` and use the secret it prints. Stripe's test card is `4242 4242 4242 4242` with any future date and CVC.
 
-**Seeding (dev databases only):** `npm run seed` refuses to run unless
-`ALLOW_SEED=1` is set and `NODE_ENV` is not production. It upserts demo
-admin/customer/caregiver accounts. Never seed a production database.
+Going live needs live keys from both providers, and Moneybag's production API address in `MONEYBAG_BASE_URL`.
 
-## Routes map
+## Project structure
 
-Public: `/`, `/services`, `/service/[service_id]`, `/caregivers`,
-`/caregivers/[id]`, `/about`, `/contact`, `/login`, `/register`,
-`/forgot-password`, `/reset-password`.
-
-Dashboards: `/dashboard/admin/*` (overview, bookings, caregivers, customers,
-reviews, payments, settings) · `/dashboard/customer/*` (overview, bookings,
-favourites, reviews, settings) · `/dashboard/caregiver/*` (overview,
-requests, schedule, earnings, reviews, profile, settings).
-
-Legacy URLs redirect into the dashboards: `/my-bookings` →
-`/dashboard/customer/bookings`, `/profile` →
-`/dashboard/customer/settings`, `/admin/bookings` →
-`/dashboard/admin/bookings`. Booking/payment/receipt flow:
-`/booking/[service_id]` → Stripe Checkout → `/payment/success` + `/receipt`.
-
-## Design system
-
-Tokens live in `app/globals.css` (Tailwind v4 `@theme`): trust navy + teal,
-light-first with dark tokens, Fraunces display serif + Inter, Lucide icons
-only. UI primitives are shadcn/ui in `components/ui/` (Radix base, CSS
-variables mapped onto the GuardianNest palette) plus Animate UI registry
-pieces in `components/animate-ui/`. Motion patterns live in
-`components/motion/` (Reveal, CountUp, SpotlightCard, Magnetic, custom
-cursor, scroll progress) — all restrained, transform/opacity only, and
-`prefers-reduced-motion` safe. Component libraries: shadcn MCP
-(`opencode.json`, local-only) and the 21st.dev MCP/CLI for reference finds.
-A dev-only `/design-system` showcase existed during development and was
-removed before launch.
-
-## Imagery & demo data
-
-All site imagery in `public/images/` is AI-generated (Gemini) for this demo
-build and optimized by `scripts/optimize-images.mjs`. Featured caregivers in
-`lib/constants/caregivers.ts` and testimonial quotes in `data/reviews.json`
-are **placeholder demo data** — real caregiver profiles (database-backed)
-appear first in listings as they are created/verified; replace the
-placeholder entries before production launch.
+```
+app/            routes: (public), (auth), (protected), dashboard, api
+components/     ui primitives, dashboard, home, layout, motion
+lib/            auth, data access, payments, email, theme, validation
+models/         Mongoose models
+data/           service catalogue and location data
+scripts/        seed and image optimisation
+proxy.ts        route protection
+```
 
 ## Deployment
 
-Vercel-ready: set every variable from `.env.example` in the project, use
-live Stripe keys + webhook secret pointing at `/api/payment/webhook`, and a
-verified Resend sending domain for `EMAIL_FROM`. Run `npm run build` as the
-build command.
+Import the repository into Vercel, add every variable above to the project, and set `NEXTAUTH_URL` to the production address. Then register the two webhooks and redeploy so the new secrets take effect.
 
 ## Known limitations
 
-- Lighthouse performance (simulated Moto G, localhost): ~70–82 across
-  home/caregivers/login (TBT-bound React hydration); accessibility 97–100,
-  SEO/Best Practices 100, CLS ≈ 0. See repo history (Step 13) for detail.
-- No messaging/chat, maps, or calendar sync (by design).
-- imgBB still hosts uploaded profile photos; swap `POST /api/upload/image`
-  for object storage when ready (clients already tolerate failures with
-  fallback avatars).
+- No chat, maps or calendar sync.
+- Sign-in rate limiting is held in memory, per server instance.
+- Images and testimonials are demo content; replace them before a real launch.
