@@ -11,6 +11,9 @@ import {
   useSensors,
   type DragEndEvent,
   type DragStartEvent,
+  pointerWithin,
+  rectIntersection,
+  type CollisionDetection,
 } from "@dnd-kit/core";
 import { GripVertical, MapPin } from "lucide-react";
 import { useState } from "react";
@@ -93,6 +96,12 @@ function Column({ status, items, onOpen, dragFrom }: { status: BoardStatus; item
   );
 }
 
+/** Drop where the pointer is; fall back to overlap for keyboard dragging. */
+const underPointer: CollisionDetection = (args) => {
+  const hits = pointerWithin(args);
+  return hits.length ? hits : rectIntersection(args);
+};
+
 export function BookingsBoard({
   bookings,
   onOpen,
@@ -119,7 +128,7 @@ export function BookingsBoard({
   };
 
   return (
-    <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
+    <DndContext sensors={sensors} collisionDetection={underPointer} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
       <div className="flex gap-3 overflow-x-auto pb-2">
         {BOARD_STATUSES.map((s) => (
           <Column key={s} status={s} items={bookings.filter((b) => b.status === s)} onOpen={onOpen} dragFrom={active?.status ?? null} />

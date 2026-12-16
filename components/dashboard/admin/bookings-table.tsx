@@ -455,7 +455,11 @@ export function BookingsTable({
           if (move) void persistMove(move.booking, move.to);
         }}
         title={`Move to ${pendingMove?.to}?`}
-        description="The customer will see this status in My Bookings. You can move it again later."
+        description={
+          pendingMove?.to === "Cancelled"
+            ? "The customer will see this status in My Bookings. A cancelled booking cannot be reopened."
+            : "The customer will see this status in My Bookings. You can move it again later."
+        }
         confirmLabel={`Mark ${pendingMove?.to.toLowerCase()}`}
         destructive
       />
