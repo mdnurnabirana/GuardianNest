@@ -27,7 +27,7 @@ function CardBody({ b }: { b: AdminBooking }) {
   return (
     <>
       <p className="truncate text-sm font-medium text-ink">{b.serviceName}</p>
-      <p className="truncate text-xs text-ink-muted">{b.userId?.name ?? "Unknown"} · #{b._id.slice(-6).toUpperCase()}</p>
+      <p className="truncate text-xs text-ink-muted">{b.userId?.name ?? "Unknown"} · #{b._id.slice(-8).toUpperCase()}</p>
       <p className="mt-2 flex items-center gap-1 text-xs text-ink-muted">
         <MapPin className="size-3" />
         {b.location.city}

@@ -286,7 +286,7 @@ export function BookingsTable({
                 : "text-ink-muted hover:bg-accent-soft hover:text-ink",
             )}
           >
-            {value === "all" ? "All" : value} ({countFor(value)})
+            {value === "all" ? "All" : value.charAt(0).toUpperCase() + value.slice(1)} ({countFor(value)})
           </button>
         ))}
       </div>
@@ -448,9 +448,11 @@ export function BookingsTable({
       <ConfirmDialog
         open={!!pendingMove}
         onOpenChange={(open) => !open && setPendingMove(null)}
-        onConfirm={async () => {
-          if (pendingMove) await persistMove(pendingMove.booking, pendingMove.to);
+        onConfirm={() => {
+          // Close at once: persistMove already updates the board optimistically and rolls back on error.
+          const move = pendingMove;
           setPendingMove(null);
+          if (move) void persistMove(move.booking, move.to);
         }}
         title={`Move to ${pendingMove?.to}?`}
         description="The customer will see this status in My Bookings. You can move it again later."
