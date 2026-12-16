@@ -20,7 +20,8 @@ const load = unstable_cache(
   { tags: ["theme"] },
 );
 
-export const getTheme = () => load();
+// Merge outside the cache: an entry cached before a new field existed would otherwise lack it.
+export const getTheme = async (): Promise<ThemeSettings> => ({ ...DEFAULT_THEME, ...(await load()) });
 
 export async function saveTheme(theme: ThemeSettings) {
   await connectDB();
