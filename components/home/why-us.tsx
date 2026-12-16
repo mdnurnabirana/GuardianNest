@@ -56,7 +56,7 @@ export function WhyUs({ stats }: { stats: TrustStats }) {
     <section aria-label="Why GuardianNest" className="bg-surface py-14 md:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-ink p-8 text-white md:p-10">
+          <div className="rounded-2xl bg-ink p-8 text-white md:p-10 dark:bg-surface dark:ring-1 dark:ring-border">
             <h2 className="font-serif text-3xl font-semibold text-balance md:text-4xl">Built for trust, not just bookings</h2>
             <p className="mt-4 text-secondary-200">
               Every number here is counted from real bookings and reviews on GuardianNest.

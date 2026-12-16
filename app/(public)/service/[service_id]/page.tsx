@@ -186,7 +186,7 @@ export default async function ServiceDetailPage({ params }: ServicePageParams) {
       ) : null}
 
       <Reveal className="mt-20">
-        <SpotlightCard className="bg-ink p-8 text-center md:p-12 [&_h2]:text-white">
+        <SpotlightCard className="bg-ink dark:bg-surface p-8 text-center md:p-12 [&_h2]:text-white">
           <h2 className="font-serif text-3xl font-semibold text-white">
             Ready to book {service.name.replace(" Service", "").toLowerCase()} care?
           </h2>

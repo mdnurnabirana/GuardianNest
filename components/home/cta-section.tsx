@@ -10,7 +10,7 @@ export function CtaSection() {
     <section aria-label="Get started" className="pb-14 md:pb-20 lg:pb-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="rounded-xl bg-ink px-6 py-12 text-center md:px-12 md:py-16">
+          <div className="rounded-xl bg-ink dark:bg-surface dark:ring-1 dark:ring-border px-6 py-12 text-center md:px-12 md:py-16">
             <p className="text-sm font-semibold tracking-wide text-primary-300 uppercase">
               Transparent pricing
             </p>

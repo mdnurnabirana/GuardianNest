@@ -106,7 +106,7 @@ export default function AboutPage() {
 
       <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="rounded-xl bg-ink px-6 py-12 text-center md:px-12">
+          <div className="rounded-xl bg-ink dark:bg-surface dark:ring-1 dark:ring-border px-6 py-12 text-center md:px-12">
             <h2 className="font-serif text-3xl font-semibold text-white">
               Ready to meet your caregiver?
             </h2>
