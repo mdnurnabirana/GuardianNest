@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/home/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/ui/page-header";
+import { getSupport } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Contact Us — GuardianNest",
@@ -10,20 +11,20 @@ export const metadata: Metadata = {
     "Talk to GuardianNest support any time — phone, email, or message. 24/7 help finding and booking trusted caregivers across Bangladesh.",
 };
 
-const CHANNELS = [
+const channels = (support: { email: string; phone: string; phoneHref: string }) => [
   {
     icon: Phone,
     title: "Call us (24/7)",
-    lines: ["+880 1234-567890"],
-    href: "tel:+8801234567890",
-    label: "Call +880 1234-567890",
+    lines: [support.phone],
+    href: support.phoneHref,
+    label: `Call ${support.phone}`,
   },
   {
     icon: Mail,
     title: "Email",
-    lines: ["info@guardiannest.app"],
-    href: "mailto:info@guardiannest.app",
-    label: "Email info@guardiannest.app",
+    lines: [support.email],
+    href: `mailto:${support.email}`,
+    label: `Email ${support.email}`,
   },
   {
     icon: MapPin,
@@ -41,7 +42,8 @@ const CHANNELS = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const support = await getSupport();
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
       <PageHeader
@@ -53,7 +55,7 @@ export default function ContactPage() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <ul className="space-y-4">
-            {CHANNELS.map((channel) => (
+            {channels(support).map((channel) => (
               <li key={channel.title}>
                 <a
                   href={channel.href}

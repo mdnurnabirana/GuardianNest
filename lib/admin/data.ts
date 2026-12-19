@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import connectDB from "@/lib/mongodb";
 import type {
   BookingItem,
@@ -278,6 +279,7 @@ export async function saveAdminSettings(input: SettingsInput): Promise<void> {
       ),
     ),
   );
+  revalidateTag("support", { expire: 0 });
 }
 
 /** Booking-creation gate (used by POST /api/bookings). */

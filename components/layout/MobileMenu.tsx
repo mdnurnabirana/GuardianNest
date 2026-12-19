@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/layout/Logo";
 import { isNavActive, NAV_LINKS } from "@/components/layout/NavLinks";
+import { useSupport } from "@/components/support-context";
 import { signOutToHome } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +20,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export function MobileMenu({ userRole }: { userRole: string | null }) {
+  const support = useSupport();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const isAdmin = userRole === "admin";
@@ -63,10 +65,10 @@ export function MobileMenu({ userRole }: { userRole: string | null }) {
             );
           })}
           <a
-            href="tel:+8801234567890"
+            href={support.phoneHref}
             className="flex items-center gap-2 px-3 py-3 text-base font-medium text-ink-muted"
           >
-            <Phone className="size-4" /> +880 1234-567890
+            <Phone className="size-4" /> {support.phone}
           </a>
           <div className="mt-4 space-y-2">
             {userRole ? (

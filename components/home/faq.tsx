@@ -1,6 +1,7 @@
 "use client";
 
 import { Headset } from "lucide-react";
+import { useSupport } from "@/components/support-context";
 import { Reveal } from "@/components/motion/reveal";
 import {
   Accordion,
@@ -33,6 +34,7 @@ const FAQS = [
 ];
 
 export function Faq() {
+  const support = useSupport();
   return (
     <section aria-label="Frequently asked questions" className="py-14 md:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8">
@@ -49,8 +51,8 @@ export function Faq() {
             </span>
             <div className="min-w-0">
               <p className="font-semibold text-ink">Talk to support, 24/7</p>
-              <a href="tel:+8801234567890" className="text-primary hover:underline">
-                +880 1234-567890
+              <a href={support.phoneHref} className="text-primary hover:underline">
+                {support.phone}
               </a>
             </div>
           </div>

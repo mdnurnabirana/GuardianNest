@@ -19,6 +19,8 @@ import Providers from "@/components/Providers"
 import type { Metadata } from "next"
 import { Fraunces, Inter } from "next/font/google"
 import { buildThemeCss, themeBootScript } from "@/lib/theme"
+import { SupportProvider } from "@/components/support-context"
+import { getSupport } from "@/lib/support"
 import { getTheme } from "@/lib/theme-server"
 import "./globals.css"
 
@@ -70,7 +72,7 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const theme = await getTheme()
+  const [theme, support] = await Promise.all([getTheme(), getSupport()])
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -80,6 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body
         className={`${inter.variable} ${fraunces.variable} bg-background font-sans text-ink antialiased`}>
         <Providers>
+          <SupportProvider value={support}>
           <ScrollProgress />
           {/* Toasts: Sonner mounts per surface (auth layout, dashboard shell). */}
 
@@ -97,6 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
           {/* Site footer */}
           <SiteFooter />
+          </SupportProvider>
         </Providers>
       </body>
     </html>

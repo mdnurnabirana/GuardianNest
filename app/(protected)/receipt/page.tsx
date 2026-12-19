@@ -7,12 +7,14 @@
 "use client"
 
 import type { BookingItem } from "@/lib/types"
+import { useSupport } from "@/components/support-context"
 import { formatDate, formatPrice } from "@/lib/utils"
 import { useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useState } from "react"
 import { CircleCheck, Printer } from "lucide-react"
 
 function ReceiptContent() {
+  const support = useSupport()
   const searchParams = useSearchParams()
   const bookingId = searchParams.get("id")
   const [booking, setBooking] = useState<BookingItem | null>(null)
@@ -174,10 +176,10 @@ function ReceiptContent() {
                   Thank you for choosing GuardianNest! For any questions or
                   concerns, please contact us at{" "}
                   <a
-                    href="mailto:support@GuardianNest"
+                    href={`mailto:${support.email}`}
                     className="text-[#C92C5C] hover:underline"
                   >
-                    support@GuardianNest
+                    {support.email}
                   </a>
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-500 text-center mt-4">

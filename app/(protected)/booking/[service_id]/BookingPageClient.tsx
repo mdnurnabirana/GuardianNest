@@ -15,6 +15,7 @@ import {
   type BookingFormInput,
 } from "@/lib/validations/booking";
 import { Toaster } from "@/components/ui/sonner";
+import { useSupport } from "@/components/support-context";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -50,6 +51,7 @@ export default function BookingPageClient({
   bookingFeePercent,
   bookingsEnabled,
 }: BookingPageClientProps) {
+  const support = useSupport();
   const router = useRouter();
   const [step, setStep] = useState(0);
 
@@ -153,7 +155,7 @@ export default function BookingPageClient({
           support and we will help you arrange care.
         </p>
         <Button asChild className="mt-6 min-h-11">
-          <a href="tel:+8801234567890">Call +880 1234-567890</a>
+          <a href={support.phoneHref}>Call {support.phone}</a>
         </Button>
       </div>
     );

@@ -6,6 +6,7 @@ import servicesData from "@/data/services.json";
 import type { ServiceItem } from "@/lib/types";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { getSupport } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Our Services — GuardianNest",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
     "Browse professional caregiving services including baby care, elderly care, and sick people care across Bangladesh. Hourly and daily rates, secure booking.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const support = await getSupport();
   const activeServices = servicesData.filter(
     (service) => service.isActive,
   ) as ServiceItem[];
@@ -55,7 +57,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <a
-            href="tel:+8801234567890"
+            href={support.phoneHref}
             className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             <Headset className="size-4" />

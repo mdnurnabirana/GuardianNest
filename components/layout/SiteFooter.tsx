@@ -3,6 +3,7 @@
 import { Headset, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSupport } from "@/components/support-context";
 import { isAuthRoute } from "@/lib/auth-routes";
 import {
   FacebookIcon,
@@ -30,6 +31,7 @@ const SUPPORT_LINKS = [
 ];
 
 export function SiteFooter() {
+  const support = useSupport();
   const pathname = usePathname();
   const year = new Date().getFullYear();
 
@@ -123,13 +125,13 @@ export function SiteFooter() {
             </ul>
             <ul className="mt-5 space-y-2 text-sm text-secondary-200">
               <li>
-                <a href="mailto:info@guardiannest.app" className="flex items-center gap-2 hover:text-white">
-                  <Mail className="size-4" /> info@guardiannest.app
+                <a href={`mailto:${support.email}`} className="flex items-center gap-2 hover:text-white">
+                  <Mail className="size-4" /> {support.email}
                 </a>
               </li>
               <li>
-                <a href="tel:+8801234567890" className="flex items-center gap-2 hover:text-white">
-                  <Phone className="size-4" /> +880 1234-567890
+                <a href={support.phoneHref} className="flex items-center gap-2 hover:text-white">
+                  <Phone className="size-4" /> {support.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2">

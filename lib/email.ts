@@ -1,3 +1,4 @@
+import { getSupport } from "@/lib/support"
 import { Resend } from "resend"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -27,6 +28,7 @@ export async function sendBookingConfirmationEmail({
   userName: string
   bookingDetails: BookingEmailDetails
 }) {
+  const support = await getSupport()
   const {
     serviceName,
     duration,
@@ -247,7 +249,7 @@ export async function sendBookingConfirmationEmail({
     </div>
     
     <div class="footer">
-      <p>If you have any questions, please contact us at <a href="mailto:support@GuardianNest">support@GuardianNest</a></p>
+      <p>If you have any questions, please contact us at <a href="mailto:${support.email}">${support.email}</a></p>
       <p>&copy; ${new Date().getFullYear()} GuardianNest. All rights reserved.</p>
     </div>
   </div>

@@ -6,6 +6,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLinks } from "@/components/layout/NavLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { auth } from "@/lib/auth";
+import { getSupport } from "@/lib/support";
 
 /**
  * Server-rendered site header (Step 13): session comes from the server
@@ -15,6 +16,7 @@ import { auth } from "@/lib/auth";
 export async function SiteHeader() {
   const session = await auth();
   const userRole = session?.user?.role ?? null;
+  const support = await getSupport();
 
   return (
     <HeaderFrame>
@@ -25,11 +27,11 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <a
-            href="tel:+8801234567890"
+            href={support.phoneHref}
             className="mr-1 hidden items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-primary xl:flex"
           >
             <Phone className="size-4" />
-            +880 1234-567890
+            {support.phone}
           </a>
 
           <ThemeToggle />
