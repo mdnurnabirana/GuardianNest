@@ -1,6 +1,9 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
+import { useBranding } from "@/components/brand/branding-context";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -28,6 +31,8 @@ export function AppSidebar({
   user: DashboardUser;
 }) {
   const pathname = usePathname();
+  const { light, dark } = useBranding();
+  const hasLogo = Boolean(light || dark);
   const items = ROLE_NAV[role];
   const active = activeNavItem(role, pathname ?? "");
 
@@ -38,11 +43,24 @@ export function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip="GuardianNest">
               <Link href="/" aria-label="GuardianNest home">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                <span
+                  className={cn(
+                    "flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground",
+                    hasLogo && "hidden group-data-[collapsible=icon]:flex",
+                  )}
+                >
                   <ShieldCheck className="size-4.5" strokeWidth={1.75} />
                 </span>
-                <span className="text-base font-semibold tracking-tight text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-                  Guardian<span className="text-sidebar-primary">Nest</span>
+                <span className="group-data-[collapsible=icon]:hidden">
+                  <BrandLogo
+                    surface="dark"
+                    className="h-9"
+                    fallback={
+                      <span className="text-base font-semibold tracking-tight text-sidebar-foreground">
+                        Guardian<span className="text-sidebar-primary">Nest</span>
+                      </span>
+                    }
+                  />
                 </span>
               </Link>
             </SidebarMenuButton>

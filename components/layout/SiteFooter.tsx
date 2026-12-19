@@ -3,6 +3,7 @@
 import { Headset, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { useSupport } from "@/components/support-context";
 import { isAuthRoute } from "@/lib/auth-routes";
 import {
@@ -43,9 +44,14 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <p className="font-serif text-2xl font-semibold text-white">
-              Guardian<span className="text-primary-300">Nest</span>
-            </p>
+            <BrandLogo
+              surface="dark"
+              fallback={
+                <p className="font-serif text-2xl font-semibold text-white">
+                  Guardian<span className="text-primary-300">Nest</span>
+                </p>
+              }
+            />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-secondary-200">
               Professional, background-checked caregiving for babies, elderly,
               and sick family members — across Bangladesh.
